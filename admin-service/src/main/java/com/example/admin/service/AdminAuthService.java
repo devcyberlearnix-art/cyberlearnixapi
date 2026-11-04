@@ -36,6 +36,7 @@ public class AdminAuthService {
     private final EmailService emailService;
     private final AdminPermissionService adminPermissionService;
     private final OtpService otpService;
+    private final GoogleDriveService googleDriveService;
     private String otp;
 
     public AdminLoginResponse login(AdminLoginRequest request,
@@ -163,6 +164,16 @@ public class AdminAuthService {
             updatedFields.add("profilePhoto");
         }
 
+        if (request.getCoverPhoto() != null) {
+            admin.setCoverPhoto(request.getCoverPhoto().trim());
+            updatedFields.add("coverPhoto");
+        }
+
+        if (request.getMobileNumber() != null) {
+            admin.setMobileNumber(sanitizeInput(request.getMobileNumber()));
+            updatedFields.add("mobileNumber");
+        }
+
         if (request.getPreferredLanguage() != null && !request.getPreferredLanguage().trim().isEmpty()) {
             admin.setPreferredLanguage(request.getPreferredLanguage().trim().toUpperCase());
             updatedFields.add("preferredLanguage");
@@ -241,6 +252,8 @@ public class AdminAuthService {
                 .firstName(admin.getFirstName())
                 .lastName(admin.getLastName())
                 .profilePhoto(admin.getProfilePhoto())
+                .coverPhoto(admin.getCoverPhoto())
+                .mobileNumber(admin.getMobileNumber())
                 .preferredLanguage(admin.getPreferredLanguage())
                 .city(admin.getCity())
                 .state(admin.getState())
@@ -1234,4 +1247,128 @@ public class AdminAuthService {
             return value;
         }
     }
+
+    public AdminProfileResponse uploadProfilePhoto(UUID adminId,
+                                                   org.springframework.web.multipart.MultipartFile file,
+                                                   HttpServletRequest httpRequest) {
+        validateImageFile(file);
+        Admin admin = adminRepository.findById(adminId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Admin not found with ID: " + adminId));
+
+        String photoUrl = googleDriveService.uploadFile(file);
+        admin.setProfilePhoto(photoUrl);
+        Admin savedAdmin = adminRepository.save(admin);
+
+        String ipAddress = extractClientIp(httpRequest);
+        String device = httpRequest != null && httpRequest.getHeader("User-Agent") != null
+                ? httpRequest.getHeader("User-Agent") : "Unknown Device";
+        auditService.logAction(adminId, "ADMIN_PROFILE_PHOTO_UPLOADED: " + photoUrl);
+
+        return AdminProfileResponse.builder()
+                .success(true)
+                .message("Profile photo uploaded successfully")
+                .timestamp(LocalDateTime.now().toString())
+                .data(AdminProfileResponse.DataInfo.builder()
+                        .admin(mapToAdminInfo(savedAdmin))
+                        .ipAddress(ipAddress)
+                        .device(device)
+                        .build())
+                .build();
+    }
+
+    public AdminProfileResponse deleteProfilePhoto(UUID adminId,
+                                                   HttpServletRequest httpRequest) {
+        Admin admin = adminRepository.findById(adminId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Admin not found with ID: " + adminId));
+
+        admin.setProfilePhoto(null);
+        Admin savedAdmin = adminRepository.save(admin);
+
+        String ipAddress = extractClientIp(httpRequest);
+        String device = httpRequest != null && httpRequest.getHeader("User-Agent") != null
+                ? httpRequest.getHeader("User-Agent") : "Unknown Device";
+        auditService.logAction(adminId, "ADMIN_PROFILE_PHOTO_DELETED");
+
+        return AdminProfileResponse.builder()
+                .success(true)
+                .message("Profile photo deleted successfully")
+                .timestamp(LocalDateTime.now().toString())
+                .data(AdminProfileResponse.DataInfo.builder()
+                        .admin(mapToAdminInfo(savedAdmin))
+                        .ipAddress(ipAddress)
+                        .device(device)
+                        .build())
+                .build();
+    }
+
+    public AdminProfileResponse uploadCoverPhoto(UUID adminId,
+                                                 org.springframework.web.multipart.MultipartFile file,
+                                                 HttpServletRequest httpRequest) {
+        validateImageFile(file);
+        Admin admin = adminRepository.findById(adminId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Admin not found with ID: " + adminId));
+
+        String coverUrl = googleDriveService.uploadFile(file);
+        admin.setCoverPhoto(coverUrl);
+        Admin savedAdmin = adminRepository.save(admin);
+
+        String ipAddress = extractClientIp(httpRequest);
+        String device = httpRequest != null && httpRequest.getHeader("User-Agent") != null
+                ? httpRequest.getHeader("User-Agent") : "Unknown Device";
+        auditService.logAction(adminId, "ADMIN_COVER_PHOTO_UPLOADED: " + coverUrl);
+
+        return AdminProfileResponse.builder()
+                .success(true)
+                .message("Cover photo uploaded successfully")
+                .timestamp(LocalDateTime.now().toString())
+                .data(AdminProfileResponse.DataInfo.builder()
+                        .admin(mapToAdminInfo(savedAdmin))
+                        .ipAddress(ipAddress)
+                        .device(device)
+                        .build())
+                .build();
+    }
+
+    public AdminProfileResponse deleteCoverPhoto(UUID adminId,
+                                                 HttpServletRequest httpRequest) {
+        Admin admin = adminRepository.findById(adminId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND, "Admin not found with ID: " + adminId));
+
+        admin.setCoverPhoto(null);
+        Admin savedAdmin = adminRepository.save(admin);
+
+        String ipAddress = extractClientIp(httpRequest);
+        String device = httpRequest != null && httpRequest.getHeader("User-Agent") != null
+                ? httpRequest.getHeader("User-Agent") : "Unknown Device";
+        auditService.logAction(adminId, "ADMIN_COVER_PHOTO_DELETED");
+
+        return AdminProfileResponse.builder()
+                .success(true)
+                .message("Cover photo deleted successfully")
+                .timestamp(LocalDateTime.now().toString())
+                .data(AdminProfileResponse.DataInfo.builder()
+                        .admin(mapToAdminInfo(savedAdmin))
+                        .ipAddress(ipAddress)
+                        .device(device)
+                        .build())
+                .build();
+    }
+
+    private void validateImageFile(org.springframework.web.multipart.MultipartFile file) {
+        if (file == null || file.isEmpty()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "File is required and cannot be empty");
+        }
+        String contentType = file.getContentType();
+        if (contentType == null || (!contentType.startsWith("image/") && !contentType.equals("application/octet-stream"))) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only image files (JPEG, PNG, WebP) are allowed");
+        }
+        if (file.getSize() > 10 * 1024 * 1024) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "File size exceeds 10MB limit");
+        }
+    }
+
 }

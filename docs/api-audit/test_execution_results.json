@@ -1,0 +1,381 @@
+{
+  "summary": {
+    "total": 27,
+    "passed": 26,
+    "failed": 1,
+    "successRate": "96.3%",
+    "executionTime": "2026-11-04T18:34:49.392Z"
+  },
+  "results": [
+    {
+      "service": "API Gateway",
+      "testName": "Actuator Health Check",
+      "endpoint": "/actuator/health",
+      "method": "GET",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:37.993Z",
+      "details": {}
+    },
+    {
+      "service": "Admin Service",
+      "testName": "Admin Login (DevAdmin)",
+      "endpoint": "/api/v1/admin/login",
+      "method": "POST",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:38.187Z",
+      "details": {
+        "role": "MAIN_ADMIN"
+      }
+    },
+    {
+      "service": "Admin Service",
+      "testName": "List System Users",
+      "endpoint": "/api/v1/admin/users",
+      "method": "GET",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:38.254Z",
+      "details": {}
+    },
+    {
+      "service": "Course Service",
+      "testName": "Admin Banner List",
+      "endpoint": "/api/v1/admin/banners",
+      "method": "GET",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:38.290Z",
+      "details": {}
+    },
+    {
+      "service": "Review Service",
+      "testName": "Admin Get Reviews",
+      "endpoint": "/api/v1/admin/reviews",
+      "method": "GET",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:39.655Z",
+      "details": {}
+    },
+    {
+      "service": "Course Service",
+      "testName": "Get Public Active Banners",
+      "endpoint": "/api/v1/banners",
+      "method": "GET",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:39.704Z",
+      "details": {}
+    },
+    {
+      "service": "Course Service",
+      "testName": "Record Banner Impression",
+      "endpoint": "/api/v1/banners/1/impression",
+      "method": "POST",
+      "expectedStatuses": [
+        200,
+        204
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:39.774Z",
+      "details": {}
+    },
+    {
+      "service": "Course Service",
+      "testName": "Browse Public Courses",
+      "endpoint": "/api/v1/courses",
+      "method": "GET",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:39.803Z",
+      "details": {}
+    },
+    {
+      "service": "User Service",
+      "testName": "Get Instructor Subjects",
+      "endpoint": "/api/v1/instructors/subjects",
+      "method": "GET",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:39.827Z",
+      "details": {}
+    },
+    {
+      "service": "User Service",
+      "testName": "Student Registration",
+      "endpoint": "/api/v1/auth/register",
+      "method": "POST",
+      "expectedStatuses": [
+        201
+      ],
+      "actualStatus": 201,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:40.723Z",
+      "details": {}
+    },
+    {
+      "service": "User Service",
+      "testName": "Verify Email OTP",
+      "endpoint": "/api/v1/auth/verify-email",
+      "method": "POST",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:41.029Z",
+      "details": {}
+    },
+    {
+      "service": "User Service",
+      "testName": "Student Login",
+      "endpoint": "/api/v1/auth/login",
+      "method": "POST",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:41.508Z",
+      "details": {}
+    },
+    {
+      "service": "User Service",
+      "testName": "Get Authenticated Profile",
+      "endpoint": "/api/v1/users/me",
+      "method": "GET",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:41.635Z",
+      "details": {}
+    },
+    {
+      "service": "User Service",
+      "testName": "Update Profile Details",
+      "endpoint": "/api/v1/users/me",
+      "method": "PUT",
+      "expectedStatuses": [
+        200,
+        204
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:41.694Z",
+      "details": {}
+    },
+    {
+      "service": "Cart Service",
+      "testName": "Get User Cart",
+      "endpoint": "/api/v1/cart",
+      "method": "GET",
+      "expectedStatuses": [
+        200,
+        404
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:42.897Z",
+      "details": {}
+    },
+    {
+      "service": "Cart Service",
+      "testName": "Add Item to Cart",
+      "endpoint": "/api/v1/cart/items",
+      "method": "POST",
+      "expectedStatuses": [
+        200,
+        201,
+        400,
+        404
+      ],
+      "actualStatus": 405,
+      "pass": false,
+      "timestamp": "2026-11-04T18:34:43.081Z",
+      "details": {}
+    },
+    {
+      "service": "Wishlist Service",
+      "testName": "Get User Wishlist",
+      "endpoint": "/api/v1/wishlist",
+      "method": "GET",
+      "expectedStatuses": [
+        200,
+        404
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:44.653Z",
+      "details": {}
+    },
+    {
+      "service": "Coupon Service",
+      "testName": "Validate Coupon Code",
+      "endpoint": "/api/v1/coupons/validate",
+      "method": "POST",
+      "expectedStatuses": [
+        200,
+        400,
+        404
+      ],
+      "actualStatus": 400,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:45.892Z",
+      "details": {}
+    },
+    {
+      "service": "Order Service",
+      "testName": "Get Student Orders",
+      "endpoint": "/api/v1/orders/my-orders",
+      "method": "GET",
+      "expectedStatuses": [
+        200,
+        404
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:48.224Z",
+      "details": {}
+    },
+    {
+      "service": "Review Service",
+      "testName": "Get Course Rating Summary",
+      "endpoint": "/api/v1/reviews/course/1/summary",
+      "method": "GET",
+      "expectedStatuses": [
+        200,
+        404
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:48.433Z",
+      "details": {}
+    },
+    {
+      "service": "Review Service",
+      "testName": "Get Public Course Reviews",
+      "endpoint": "/api/v1/reviews/course/1",
+      "method": "GET",
+      "expectedStatuses": [
+        200,
+        404
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:48.490Z",
+      "details": {}
+    },
+    {
+      "service": "Notification Service",
+      "testName": "Get User Notifications",
+      "endpoint": "/api/v1/users/me/notifications",
+      "method": "GET",
+      "expectedStatuses": [
+        200,
+        404
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:48.886Z",
+      "details": {}
+    },
+    {
+      "service": "API Gateway",
+      "testName": "Get Active User Sessions",
+      "endpoint": "/api/sessions",
+      "method": "GET",
+      "expectedStatuses": [
+        200,
+        404
+      ],
+      "actualStatus": 200,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:49.278Z",
+      "details": {}
+    },
+    {
+      "service": "Negative Tests",
+      "testName": "Invalid Login Credentials",
+      "endpoint": "/api/v1/auth/login",
+      "method": "POST",
+      "expectedStatuses": [
+        400,
+        401,
+        404
+      ],
+      "actualStatus": 401,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:49.358Z",
+      "details": {}
+    },
+    {
+      "service": "Negative Tests",
+      "testName": "Protected Route Without Token",
+      "endpoint": "/api/v1/users/me",
+      "method": "GET",
+      "expectedStatuses": [
+        401
+      ],
+      "actualStatus": 401,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:49.371Z",
+      "details": {}
+    },
+    {
+      "service": "Negative Tests",
+      "testName": "Protected Route With Forged Token",
+      "endpoint": "/api/v1/users/me",
+      "method": "GET",
+      "expectedStatuses": [
+        401
+      ],
+      "actualStatus": 401,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:49.378Z",
+      "details": {}
+    },
+    {
+      "service": "Negative Tests",
+      "testName": "Malformed JSON Payload",
+      "endpoint": "/api/v1/auth/login",
+      "method": "POST",
+      "expectedStatuses": [
+        400,
+        500
+      ],
+      "actualStatus": 400,
+      "pass": true,
+      "timestamp": "2026-11-04T18:34:49.391Z",
+      "details": {}
+    }
+  ]
+}

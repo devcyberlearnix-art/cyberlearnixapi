@@ -107,6 +107,42 @@ public class Banner {
     @Column(name = "last_click_at")
     private Instant lastClickAt;
 
+    @Column(name = "overlay_type", length = 20)
+    @Builder.Default
+    private String overlayType = "GRADIENT";
+
+    @Column(name = "overlay_color", length = 20)
+    @Builder.Default
+    private String overlayColor = "#070709";
+
+    @Column(name = "overlay_opacity")
+    @Builder.Default
+    private Integer overlayOpacity = 80;
+
+    @Column(name = "gradient_direction", length = 20)
+    @Builder.Default
+    private String gradientDirection = "LEFT_TO_RIGHT";
+
+    @Column(name = "heading_color", length = 20)
+    @Builder.Default
+    private String headingColor = "#FFFEFA";
+
+    @Column(name = "description_color", length = 20)
+    @Builder.Default
+    private String descriptionColor = "#EAE5DC";
+
+    @Column(name = "text_shadow_enabled")
+    @Builder.Default
+    private Boolean textShadowEnabled = true;
+
+    @Column(name = "content_alignment", length = 20)
+    @Builder.Default
+    private String contentAlignment = "LEFT";
+
+    @Column(name = "vertical_alignment", length = 20)
+    @Builder.Default
+    private String verticalAlignment = "CENTER";
+
     @PrePersist
     protected void onCreate() {
         createdAt = Instant.now();

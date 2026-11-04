@@ -58,4 +58,31 @@ public class BannerCreateRequest {
     private Instant startDate;
 
     private Instant endDate;
+
+    @Pattern(regexp = "^(?i)(NONE|SOLID|GRADIENT)$", message = "Overlay type must be NONE, SOLID, or GRADIENT")
+    private String overlayType;
+
+    @Pattern(regexp = "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3}|[A-Fa-f0-9]{8})$", message = "Overlay color must be a valid hex color code")
+    private String overlayColor;
+
+    @Min(value = 0, message = "Overlay opacity must be between 0 and 90")
+    @Max(value = 90, message = "Overlay opacity must be between 0 and 90")
+    private Integer overlayOpacity;
+
+    @Pattern(regexp = "^(?i)(LEFT_TO_RIGHT|RIGHT_TO_LEFT|TOP_TO_BOTTOM|BOTTOM_TO_TOP)$", message = "Gradient direction must be LEFT_TO_RIGHT, RIGHT_TO_LEFT, TOP_TO_BOTTOM, or BOTTOM_TO_TOP")
+    private String gradientDirection;
+
+    @Pattern(regexp = "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3}|[A-Fa-f0-9]{8})$", message = "Heading color must be a valid hex color code")
+    private String headingColor;
+
+    @Pattern(regexp = "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3}|[A-Fa-f0-9]{8})$", message = "Description color must be a valid hex color code")
+    private String descriptionColor;
+
+    private Boolean textShadowEnabled;
+
+    @Pattern(regexp = "^(?i)(LEFT|CENTER|RIGHT)$", message = "Content alignment must be LEFT, CENTER, or RIGHT")
+    private String contentAlignment;
+
+    @Pattern(regexp = "^(?i)(TOP|CENTER|BOTTOM)$", message = "Vertical alignment must be TOP, CENTER, or BOTTOM")
+    private String verticalAlignment;
 }

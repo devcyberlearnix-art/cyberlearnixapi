@@ -103,13 +103,19 @@ public class UserController {
         }
     }
 
-    @PutMapping("/me/photo")
+    @RequestMapping(value = "/me/photo", method = {RequestMethod.POST, RequestMethod.PUT}, consumes = org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ApiResponse<UserProfileResponse>> uploadProfilePhoto(
             HttpServletRequest request,
-            @RequestParam("file") MultipartFile file
+            @RequestParam(value = "file", required = false) MultipartFile file,
+            @RequestParam(value = "photo", required = false) MultipartFile photo
     ) {
+        MultipartFile uploadFile = file != null ? file : photo;
+        if (uploadFile == null || uploadFile.isEmpty()) {
+            return ResponseEntity.status(400)
+                    .body(new ApiResponse<>(false, "File is required and cannot be empty", null, LocalDateTime.now()));
+        }
         try {
-            UserProfileResponse updatedProfile = userService.uploadProfilePhoto(request, file);
+            UserProfileResponse updatedProfile = userService.uploadProfilePhoto(request, uploadFile);
             return ResponseEntity.ok(
                     new ApiResponse<>(true, "Profile photo updated successfully", updatedProfile, LocalDateTime.now())
             );
@@ -138,13 +144,19 @@ public class UserController {
         }
     }
 
-    @PutMapping("/me/cover-photo")
+    @RequestMapping(value = "/me/cover-photo", method = {RequestMethod.POST, RequestMethod.PUT}, consumes = org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<ApiResponse<UserProfileResponse>> uploadCoverPhoto(
             HttpServletRequest request,
-            @RequestParam("file") MultipartFile file
+            @RequestParam(value = "file", required = false) MultipartFile file,
+            @RequestParam(value = "coverPhoto", required = false) MultipartFile coverPhoto
     ) {
+        MultipartFile uploadFile = file != null ? file : coverPhoto;
+        if (uploadFile == null || uploadFile.isEmpty()) {
+            return ResponseEntity.status(400)
+                    .body(new ApiResponse<>(false, "File is required and cannot be empty", null, LocalDateTime.now()));
+        }
         try {
-            UserProfileResponse updatedProfile = userService.uploadCoverPhoto(request, file);
+            UserProfileResponse updatedProfile = userService.uploadCoverPhoto(request, uploadFile);
             return ResponseEntity.ok(
                     new ApiResponse<>(true, "Cover photo updated successfully", updatedProfile, LocalDateTime.now())
             );

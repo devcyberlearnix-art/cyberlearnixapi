@@ -71,6 +71,9 @@ public class Admin {
     @Column(length = 500)
     private String profilePhoto;
 
+    @Column(length = 500)
+    private String coverPhoto;
+
     @Column(length = 10)
     private String preferredLanguage;
 

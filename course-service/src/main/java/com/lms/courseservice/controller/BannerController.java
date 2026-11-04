@@ -307,6 +307,15 @@ public class BannerController {
                 .conversions(banner.getConversions())
                 .lastImpressionAt(banner.getLastImpressionAt())
                 .lastClickAt(banner.getLastClickAt())
+                .overlayType(banner.getOverlayType() != null ? banner.getOverlayType() : "GRADIENT")
+                .overlayColor(banner.getOverlayColor() != null ? banner.getOverlayColor() : "#070709")
+                .overlayOpacity(banner.getOverlayOpacity() != null ? banner.getOverlayOpacity() : 80)
+                .gradientDirection(banner.getGradientDirection() != null ? banner.getGradientDirection() : "LEFT_TO_RIGHT")
+                .headingColor(banner.getHeadingColor() != null ? banner.getHeadingColor() : "#FFFEFA")
+                .descriptionColor(banner.getDescriptionColor() != null ? banner.getDescriptionColor() : "#EAE5DC")
+                .textShadowEnabled(banner.getTextShadowEnabled() != null ? banner.getTextShadowEnabled() : true)
+                .contentAlignment(banner.getContentAlignment() != null ? banner.getContentAlignment() : "LEFT")
+                .verticalAlignment(banner.getVerticalAlignment() != null ? banner.getVerticalAlignment() : "CENTER")
                 .build();
     }
 }

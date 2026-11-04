@@ -9,6 +9,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/v1/admin")
@@ -209,4 +210,89 @@ public class AdminController {
 
         return ResponseEntity.ok(adminAuthService.getProfile(adminPrincipal.getAdminId(), httpRequest));
     }
+
+    /**
+     * Upload or update authenticated admin's profile photo.
+     */
+    @RequestMapping(value = {"/profile/photo", "/me/photo"}, method = {RequestMethod.POST, RequestMethod.PUT}, consumes = org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<AdminProfileResponse> uploadProfilePhoto(
+            @RequestParam(value = "photo", required = false) MultipartFile photo,
+            @RequestParam(value = "file", required = false) MultipartFile file,
+            @AuthenticationPrincipal AdminPrincipal adminPrincipal,
+            HttpServletRequest httpRequest) {
+
+        if (adminPrincipal == null || adminPrincipal.getAdminId() == null) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED, "Authentication token missing or invalid");
+        }
+
+        MultipartFile uploadFile = photo != null ? photo : file;
+        if (uploadFile == null || uploadFile.isEmpty()) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "File is required and cannot be empty");
+        }
+
+        adminProfileRateLimiter.checkLimit(adminPrincipal.getAdminId());
+        return ResponseEntity.ok(adminAuthService.uploadProfilePhoto(adminPrincipal.getAdminId(), uploadFile, httpRequest));
+    }
+
+    /**
+     * Delete authenticated admin's profile photo.
+     */
+    @DeleteMapping({"/profile/photo", "/me/photo"})
+    public ResponseEntity<AdminProfileResponse> deleteProfilePhoto(
+            @AuthenticationPrincipal AdminPrincipal adminPrincipal,
+            HttpServletRequest httpRequest) {
+
+        if (adminPrincipal == null || adminPrincipal.getAdminId() == null) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED, "Authentication token missing or invalid");
+        }
+
+        adminProfileRateLimiter.checkLimit(adminPrincipal.getAdminId());
+        return ResponseEntity.ok(adminAuthService.deleteProfilePhoto(adminPrincipal.getAdminId(), httpRequest));
+    }
+
+    /**
+     * Upload or update authenticated admin's cover photo.
+     */
+    @RequestMapping(value = {"/profile/cover-photo", "/me/cover-photo"}, method = {RequestMethod.POST, RequestMethod.PUT}, consumes = org.springframework.http.MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<AdminProfileResponse> uploadCoverPhoto(
+            @RequestParam(value = "coverPhoto", required = false) MultipartFile coverPhoto,
+            @RequestParam(value = "file", required = false) MultipartFile file,
+            @AuthenticationPrincipal AdminPrincipal adminPrincipal,
+            HttpServletRequest httpRequest) {
+
+        if (adminPrincipal == null || adminPrincipal.getAdminId() == null) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED, "Authentication token missing or invalid");
+        }
+
+        MultipartFile uploadFile = coverPhoto != null ? coverPhoto : file;
+        if (uploadFile == null || uploadFile.isEmpty()) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.BAD_REQUEST, "File is required and cannot be empty");
+        }
+
+        adminProfileRateLimiter.checkLimit(adminPrincipal.getAdminId());
+        return ResponseEntity.ok(adminAuthService.uploadCoverPhoto(adminPrincipal.getAdminId(), uploadFile, httpRequest));
+    }
+
+    /**
+     * Delete authenticated admin's cover photo.
+     */
+    @DeleteMapping({"/profile/cover-photo", "/me/cover-photo"})
+    public ResponseEntity<AdminProfileResponse> deleteCoverPhoto(
+            @AuthenticationPrincipal AdminPrincipal adminPrincipal,
+            HttpServletRequest httpRequest) {
+
+        if (adminPrincipal == null || adminPrincipal.getAdminId() == null) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED, "Authentication token missing or invalid");
+        }
+
+        adminProfileRateLimiter.checkLimit(adminPrincipal.getAdminId());
+        return ResponseEntity.ok(adminAuthService.deleteCoverPhoto(adminPrincipal.getAdminId(), httpRequest));
+    }
+
 }

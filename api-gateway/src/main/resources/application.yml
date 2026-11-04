@@ -319,7 +319,7 @@ spring:
         - id: userservice-instructors-profile
           uri: ${USER_SERVICE_URL:http://localhost:8091}
           predicates:
-            - Path=/api/v1/instructors/*/profile,/api/v1/instructors/{instructorId}/profile
+            - Path=/api/v1/instructors/profile,/api/v1/instructors/profile/**,/api/v1/instructors/*/profile,/api/v1/instructors/{instructorId}/profile
           filters:
             - StripPrefix=0
 

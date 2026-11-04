@@ -64,6 +64,12 @@ dependencies {
     // Mail
     implementation 'org.springframework.boot:spring-boot-starter-mail'
 
+    // Google Drive API
+    implementation 'com.google.api-client:google-api-client:2.7.2'
+    implementation 'com.google.oauth-client:google-oauth-client:1.36.0'
+    implementation 'com.google.apis:google-api-services-drive:v3-rev20241027-2.0.0'
+    implementation 'com.google.http-client:google-http-client-jackson2:1.45.3'
+
     // SpringDoc OpenAPI
     implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
 

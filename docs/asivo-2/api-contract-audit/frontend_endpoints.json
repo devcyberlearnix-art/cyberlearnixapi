@@ -1,0 +1,2434 @@
+[
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/login",
+    "normalized": "/api/v1/auth/login",
+    "files": [
+      "api\\adminApi.js",
+      "api\\authApi.js",
+      "services\\authService.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/me",
+    "normalized": "/api/v1/admin/me",
+    "files": [
+      "api\\adminApi.js",
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/me/photo",
+    "normalized": "/api/v1/admin/me/photo",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/me/cover-photo",
+    "normalized": "/api/v1/admin/me/cover-photo",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/register",
+    "normalized": "/api/v1/admin/register",
+    "files": [
+      "api\\adminApi.js",
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/reports/users",
+    "normalized": "/api/v1/admin/reports/users",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/reports/orders",
+    "normalized": "/api/v1/admin/reports/orders",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/reports/revenue",
+    "normalized": "/api/v1/admin/reports/revenue",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/reports/courses",
+    "normalized": "/api/v1/admin/reports/courses",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/users",
+    "normalized": "/api/v1/admin/users",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/users/${userId}",
+    "normalized": "/api/v1/admin/users/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/users/${userId}/status",
+    "normalized": "/api/v1/admin/users/{param}/status",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/instructors",
+    "normalized": "/api/v1/admin/instructors",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/instructors/applications",
+    "normalized": "/api/v1/admin/instructors/applications",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/instructors/applications/${applicationId}",
+    "normalized": "/api/v1/admin/instructors/applications/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/instructors/applications/status/${status}",
+    "normalized": "/api/v1/admin/instructors/applications/status/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/instructors/applications/${applicationId}/approve",
+    "normalized": "/api/v1/admin/instructors/applications/{param}/approve",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/instructors/applications/${applicationId}/reject",
+    "normalized": "/api/v1/admin/instructors/applications/{param}/reject",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/instructors/applications/${applicationId}/request-info",
+    "normalized": "/api/v1/admin/instructors/applications/{param}/request-info",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/instructors/${instructorId}/courses",
+    "normalized": "/api/v1/admin/instructors/{param}/courses",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/courses",
+    "normalized": "/api/v1/admin/courses",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/courses/${courseId}",
+    "normalized": "/api/v1/admin/courses/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/content/${courseId}",
+    "normalized": "/api/v1/admin/content/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/courses/${courseId}/approve",
+    "normalized": "/api/v1/admin/courses/{param}/approve",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/courses/${courseId}/reject",
+    "normalized": "/api/v1/admin/courses/{param}/reject",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/students",
+    "normalized": "/api/v1/courses/{param}/students",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/courses/${courseId}/sections",
+    "normalized": "/api/v1/admin/courses/{param}/sections",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/sections/${sectionId}",
+    "normalized": "/api/v1/admin/sections/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/sections/${sectionId}/lectures",
+    "normalized": "/api/v1/admin/sections/{param}/lectures",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/sections/${sectionId}/lectures/${lectureId}/approve",
+    "normalized": "/api/v1/admin/sections/{param}/lectures/{param}/approve",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/sections/${sectionId}/lectures/${lectureId}/reject",
+    "normalized": "/api/v1/admin/sections/{param}/lectures/{param}/reject",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/sections/${sectionId}/lectures/${lectureId}",
+    "normalized": "/api/v1/admin/sections/{param}/lectures/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/orders",
+    "normalized": "/api/v1/admin/orders",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/orders/${orderId}",
+    "normalized": "/api/v1/admin/orders/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/orders/${orderId}/status",
+    "normalized": "/api/v1/admin/orders/{param}/status",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/orders/${orderId}/refund",
+    "normalized": "/api/v1/admin/orders/{param}/refund",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/payments",
+    "normalized": "/api/v1/admin/payments",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/payments/${paymentId}",
+    "normalized": "/api/v1/admin/payments/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons",
+    "normalized": "/api/v1/coupons",
+    "files": [
+      "api\\adminApi.js",
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons/${couponId}",
+    "normalized": "/api/v1/coupons/{param}",
+    "files": [
+      "api\\adminApi.js",
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons/${couponId}/activate",
+    "normalized": "/api/v1/coupons/{param}/activate",
+    "files": [
+      "api\\adminApi.js",
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons/${couponId}/deactivate",
+    "normalized": "/api/v1/coupons/{param}/deactivate",
+    "files": [
+      "api\\adminApi.js",
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons/validate/${code}",
+    "normalized": "/api/v1/coupons/validate/{param}",
+    "files": [
+      "api\\adminApi.js",
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/reviews",
+    "normalized": "/api/v1/admin/reviews",
+    "files": [
+      "api\\adminApi.js",
+      "api\\reviewApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/reviews/${reviewId}",
+    "normalized": "/api/v1/admin/reviews/{param}",
+    "files": [
+      "api\\adminApi.js",
+      "api\\reviewApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/settings/platform",
+    "normalized": "/api/v1/admin/settings/platform",
+    "files": [
+      "api\\adminApi.js",
+      "pages\\admin\\Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/settings/payment",
+    "normalized": "/api/v1/admin/settings/payment",
+    "files": [
+      "api\\adminApi.js",
+      "pages\\admin\\Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/settings/notifications",
+    "normalized": "/api/v1/admin/settings/notifications",
+    "files": [
+      "api\\adminApi.js",
+      "pages\\admin\\Settings.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/broadcast",
+    "normalized": "/api/v1/admin/broadcast",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/reprocess-dlq",
+    "normalized": "/api/v1/admin/reprocess-dlq",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/system-health",
+    "normalized": "/api/v1/admin/system-health",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners",
+    "normalized": "/api/v1/admin/banners",
+    "files": [
+      "api\\adminApi.js",
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners/${bannerId}",
+    "normalized": "/api/v1/admin/banners/{param}",
+    "files": [
+      "api\\adminApi.js",
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners/${bannerId}/status",
+    "normalized": "/api/v1/admin/banners/{param}/status",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners/reorder",
+    "normalized": "/api/v1/admin/banners/reorder",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners/${bannerId}/analytics",
+    "normalized": "/api/v1/admin/banners/{param}/analytics",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners/analytics",
+    "normalized": "/api/v1/admin/banners/analytics",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners/upload-image",
+    "normalized": "/api/v1/admin/banners/upload-image",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners/validate-image",
+    "normalized": "/api/v1/admin/banners/validate-image",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners/deleted",
+    "normalized": "/api/v1/admin/banners/deleted",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners/${bannerId}/restore",
+    "normalized": "/api/v1/admin/banners/{param}/restore",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners/target/${targetType}",
+    "normalized": "/api/v1/admin/banners/target/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/banners/${bannerId}/conversion",
+    "normalized": "/api/v1/admin/banners/{param}/conversion",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/login",
+    "normalized": "/api/v1/admin/login",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/login/otp/request",
+    "normalized": "/api/v1/admin/login/otp/request",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/login/otp/verify",
+    "normalized": "/api/v1/admin/login/otp/verify",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/login/otp/resend",
+    "normalized": "/api/v1/admin/login/otp/resend",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/password/forgot",
+    "normalized": "/api/v1/admin/password/forgot",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/password/verify-otp",
+    "normalized": "/api/v1/admin/password/verify-otp",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/password/otp/resend",
+    "normalized": "/api/v1/admin/password/otp/resend",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/password/reset",
+    "normalized": "/api/v1/admin/password/reset",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/email/change-request",
+    "normalized": "/api/v1/admin/email/change-request",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/email/verify-old",
+    "normalized": "/api/v1/admin/email/verify-old",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/email/verify-new",
+    "normalized": "/api/v1/admin/email/verify-new",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/email/resend-otp",
+    "normalized": "/api/v1/admin/email/resend-otp",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/email/change-request/${sessionId}",
+    "normalized": "/api/v1/admin/email/change-request/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/change-password",
+    "normalized": "/api/v1/admin/change-password",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/change-password/verify-otp",
+    "normalized": "/api/v1/admin/change-password/verify-otp",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/change-password/resend-otp",
+    "normalized": "/api/v1/admin/change-password/resend-otp",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/instructors/${instructorId}",
+    "normalized": "/api/v1/admin/instructors/{param}",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/profile",
+    "normalized": "/api/v1/admin/profile",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/internal/users/${userId}/refresh-eligibility",
+    "normalized": "/api/v1/admin/internal/users/{param}/refresh-eligibility",
+    "files": [
+      "api\\adminApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/assignments",
+    "normalized": "/api/v1/assignments",
+    "files": [
+      "api\\assignmentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/assignments/course/${courseId}/published",
+    "normalized": "/api/v1/assignments/course/{param}/published",
+    "files": [
+      "api\\assignmentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/assignments/course/${courseId}",
+    "normalized": "/api/v1/assignments/course/{param}",
+    "files": [
+      "api\\assignmentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/assignments/${assignmentId}/submission",
+    "normalized": "/api/v1/assignments/{param}/submission",
+    "files": [
+      "api\\assignmentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/assignments/${assignmentId}/submission/submit",
+    "normalized": "/api/v1/assignments/{param}/submission/submit",
+    "files": [
+      "api\\assignmentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/assignments/submissions/${submissionId}/grade",
+    "normalized": "/api/v1/assignments/submissions/{param}/grade",
+    "files": [
+      "api\\assignmentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/logout",
+    "normalized": "/api/v1/auth/logout",
+    "files": [
+      "api\\authApi.js",
+      "services\\authService.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/refresh",
+    "normalized": "/api/v1/auth/refresh",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/password/forgot",
+    "normalized": "/api/v1/auth/password/forgot",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/password/verify-otp",
+    "normalized": "/api/v1/auth/password/verify-otp",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/password/reset",
+    "normalized": "/api/v1/auth/password/reset",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/verify-email",
+    "normalized": "/api/v1/auth/verify-email",
+    "files": [
+      "api\\authApi.js",
+      "pages\\admin\\VerifyEmail.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/login/otp/request",
+    "normalized": "/api/v1/auth/login/otp/request",
+    "files": [
+      "api\\authApi.js",
+      "services\\authService.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/login/otp/verify",
+    "normalized": "/api/v1/auth/login/otp/verify",
+    "files": [
+      "api\\authApi.js",
+      "services\\authService.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/register/resend-otp",
+    "normalized": "/api/v1/auth/register/resend-otp",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/change-password",
+    "normalized": "/api/v1/auth/change-password",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/switch-role",
+    "normalized": "/api/v1/auth/switch-role",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/register",
+    "normalized": "/api/v1/auth/register",
+    "files": [
+      "api\\authApi.js",
+      "services\\authService.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/register/email",
+    "normalized": "/api/v1/auth/register/email",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/me/photo",
+    "normalized": "/api/v1/users/me/photo",
+    "files": [
+      "api\\authApi.js",
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/me/cover-photo",
+    "normalized": "/api/v1/users/me/cover-photo",
+    "files": [
+      "api\\authApi.js",
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/me",
+    "normalized": "/api/v1/users/me",
+    "files": [
+      "api\\authApi.js",
+      "api\\instructorApi.js",
+      "api\\studentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/me/sessions",
+    "normalized": "/api/v1/users/me/sessions",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/me/sessions/${sessionId}",
+    "normalized": "/api/v1/users/me/sessions/{param}",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/email/change-request",
+    "normalized": "/api/v1/users/email/change-request",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/email/verify-old",
+    "normalized": "/api/v1/users/email/verify-old",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/email/verify-new",
+    "normalized": "/api/v1/users/email/verify-new",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/email/resend-otp",
+    "normalized": "/api/v1/users/email/resend-otp",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/email/change-request/${sessionId}",
+    "normalized": "/api/v1/users/email/change-request/{param}",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/oauth/providers",
+    "normalized": "/api/v1/auth/oauth/providers",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/social-login",
+    "normalized": "/api/v1/auth/social-login",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/social-login/",
+    "normalized": "/api/v1/auth/social-login/",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/oauth/continue",
+    "normalized": "/api/v1/auth/oauth/continue",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/auth/password/otp/resend",
+    "normalized": "/api/v1/auth/password/otp/resend",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/stats",
+    "normalized": "/api/v1/users/stats",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/photo/${fileId}",
+    "normalized": "/api/v1/users/photo/{param}",
+    "files": [
+      "api\\authApi.js",
+      "config\\api.js",
+      "pages\\student\\ProfileWorkspace.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users",
+    "normalized": "/api/v1/users",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/${id}",
+    "normalized": "/api/v1/users/{param}",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/${id}/status",
+    "normalized": "/api/v1/users/{param}/status",
+    "files": [
+      "api\\authApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/cart",
+    "normalized": "/api/v1/cart",
+    "files": [
+      "api\\cartApi.js",
+      "api\\studentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/cart/summary",
+    "normalized": "/api/v1/cart/summary",
+    "files": [
+      "api\\cartApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/cart/coupon",
+    "normalized": "/api/v1/cart/coupon",
+    "files": [
+      "api\\cartApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/cart/${courseId}",
+    "normalized": "/api/v1/cart/{param}",
+    "files": [
+      "api\\cartApi.js",
+      "api\\studentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/public/landing-page",
+    "normalized": "/api/v1/public/landing-page",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/public/navigation",
+    "normalized": "/api/v1/public/navigation",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/public/site-settings",
+    "normalized": "/api/v1/public/site-settings",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/public/seo/${pageKey}",
+    "normalized": "/api/v1/public/seo/{param}",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/public/testimonials",
+    "normalized": "/api/v1/public/testimonials",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/public/website-stats",
+    "normalized": "/api/v1/public/website-stats",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/public/footer",
+    "normalized": "/api/v1/public/footer",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page",
+    "normalized": "/api/v1/admin/landing-page",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/publish",
+    "normalized": "/api/v1/admin/landing-page/publish",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/unpublish",
+    "normalized": "/api/v1/admin/landing-page/unpublish",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/preview",
+    "normalized": "/api/v1/admin/landing-page/preview",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/hero",
+    "normalized": "/api/v1/admin/landing-page/hero",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/hero/image",
+    "normalized": "/api/v1/admin/landing-page/hero/image",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/hero/status",
+    "normalized": "/api/v1/admin/landing-page/hero/status",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/navigation",
+    "normalized": "/api/v1/admin/navigation",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/navigation/${id}",
+    "normalized": "/api/v1/admin/navigation/{param}",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/navigation/reorder",
+    "normalized": "/api/v1/admin/navigation/reorder",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/sections",
+    "normalized": "/api/v1/admin/landing-page/sections",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/sections/${id}",
+    "normalized": "/api/v1/admin/landing-page/sections/{param}",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/sections/reorder",
+    "normalized": "/api/v1/admin/landing-page/sections/reorder",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/sections/${id}/visibility",
+    "normalized": "/api/v1/admin/landing-page/sections/{param}/visibility",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/testimonials",
+    "normalized": "/api/v1/admin/testimonials",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/testimonials/${id}",
+    "normalized": "/api/v1/admin/testimonials/{param}",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/website-stats",
+    "normalized": "/api/v1/admin/website-stats",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/footer",
+    "normalized": "/api/v1/admin/footer",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/site-settings",
+    "normalized": "/api/v1/admin/site-settings",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/site-settings/${encodeURIComponent(key)}",
+    "normalized": "/api/v1/admin/site-settings/{param}",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/seo",
+    "normalized": "/api/v1/admin/seo",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/seo/${pageKey}",
+    "normalized": "/api/v1/admin/seo/{param}",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/media/upload",
+    "normalized": "/api/v1/admin/media/upload",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/media/${id}",
+    "normalized": "/api/v1/admin/media/{param}",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/revisions",
+    "normalized": "/api/v1/admin/landing-page/revisions",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/revisions/${id}",
+    "normalized": "/api/v1/admin/landing-page/revisions/{param}",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/landing-page/revisions/${id}/restore",
+    "normalized": "/api/v1/admin/landing-page/revisions/{param}/restore",
+    "files": [
+      "api\\cmsApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons/validate",
+    "normalized": "/api/v1/coupons/validate",
+    "files": [
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons/best-discount",
+    "normalized": "/api/v1/coupons/best-discount",
+    "files": [
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons/bulk",
+    "normalized": "/api/v1/coupons/bulk",
+    "files": [
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons/my",
+    "normalized": "/api/v1/coupons/my",
+    "files": [
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons/campaigns",
+    "normalized": "/api/v1/coupons/campaigns",
+    "files": [
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons/redeem",
+    "normalized": "/api/v1/coupons/redeem",
+    "files": [
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/coupons/assign-user",
+    "normalized": "/api/v1/coupons/assign-user",
+    "files": [
+      "api\\couponApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses",
+    "normalized": "/api/v1/courses",
+    "files": [
+      "api\\courseApi.js",
+      "api\\instructorApi.js",
+      "api\\landingApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/list",
+    "normalized": "/api/v1/courses/list",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/featured",
+    "normalized": "/api/v1/courses/featured",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/trending",
+    "normalized": "/api/v1/courses/trending",
+    "files": [
+      "api\\courseApi.js",
+      "api\\landingApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}",
+    "normalized": "/api/v1/courses/{param}",
+    "files": [
+      "api\\courseApi.js",
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/impressions",
+    "normalized": "/api/v1/courses/{param}/impressions",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/stats",
+    "normalized": "/api/v1/courses/stats",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/details",
+    "normalized": "/api/v1/courses/{param}/details",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/curriculum",
+    "normalized": "/api/v1/courses/{param}/curriculum",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/requirements",
+    "normalized": "/api/v1/courses/{param}/requirements",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/outcomes",
+    "normalized": "/api/v1/courses/{param}/outcomes",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/materials",
+    "normalized": "/api/v1/courses/{param}/materials",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/faqs",
+    "normalized": "/api/v1/courses/{param}/faqs",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/preview",
+    "normalized": "/api/v1/courses/{param}/preview",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/enroll",
+    "normalized": "/api/v1/courses/{param}/enroll",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/enrollments/check/${courseId}",
+    "normalized": "/api/v1/enrollments/check/{param}",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/dashboard/student",
+    "normalized": "/api/v1/dashboard/student",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/progress/courses",
+    "normalized": "/api/v1/progress/courses",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/dashboard/student/courses",
+    "normalized": "/api/v1/dashboard/student/courses",
+    "files": [
+      "api\\courseApi.js",
+      "context\\OrderContext.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/progress/courses/${courseId}",
+    "normalized": "/api/v1/progress/courses/{param}",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/progress/course/${courseId}",
+    "normalized": "/api/v1/progress/course/{param}",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/progress/courses/${courseId}/resume",
+    "normalized": "/api/v1/progress/courses/{param}/resume",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/progress/lectures/${lectureId}/start",
+    "normalized": "/api/v1/progress/lectures/{param}/start",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/progress/lectures/${lectureId}",
+    "normalized": "/api/v1/progress/lectures/{param}",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/progress/lectures/${lectureId}/complete",
+    "normalized": "/api/v1/progress/lectures/{param}/complete",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/sections",
+    "normalized": "/api/v1/courses/{param}/sections",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/sections/${sectionId}",
+    "normalized": "/api/v1/courses/sections/{param}",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/sections/${sectionId}/lectures",
+    "normalized": "/api/v1/sections/{param}/lectures",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/sections/${sectionId}/lectures/${lectureId}",
+    "normalized": "/api/v1/sections/{param}/lectures/{param}",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/upload/video",
+    "normalized": "/api/v1/upload/video",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/banners",
+    "normalized": "/api/v1/banners",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/banners/target/${targetType}",
+    "normalized": "/api/v1/banners/target/{param}",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/banners/${bannerId}/impression",
+    "normalized": "/api/v1/banners/{param}/impression",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/banners/${bannerId}/click",
+    "normalized": "/api/v1/banners/{param}/click",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/certificates/courses/${courseId}",
+    "normalized": "/api/v1/certificates/courses/{param}",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/certificates/my",
+    "normalized": "/api/v1/certificates/my",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/certificates/verify/${verificationCode}",
+    "normalized": "/api/v1/certificates/verify/{param}",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/${courseId}/content",
+    "normalized": "/api/v1/courses/{param}/content",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/courses/lectures/${lectureId}/learn",
+    "normalized": "/api/v1/courses/lectures/{param}/learn",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/upload/admin/banners/upload-image",
+    "normalized": "/api/v1/upload/admin/banners/upload-image",
+    "files": [
+      "api\\courseApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${id}/courses",
+    "normalized": "/api/v1/instructors/{param}/courses",
+    "files": [
+      "api\\instructorApi.js",
+      "pages\\instructor\\Analytics.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${id}/courses/${courseId}",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${instructorId}/courses/${courseId}/students",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/students",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${instructorId}/courses/${courseId}/students/${studentId}",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/students/{param}",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/subjects",
+    "normalized": "/api/v1/instructors/subjects",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/applications/draft",
+    "normalized": "/api/v1/instructors/applications/draft",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/applications/documents/${docType}",
+    "normalized": "/api/v1/instructors/applications/documents/{param}",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/applications",
+    "normalized": "/api/v1/instructors/applications",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/applications/me",
+    "normalized": "/api/v1/instructors/applications/me",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/applications/my-status",
+    "normalized": "/api/v1/instructors/applications/my-status",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/applications/${applicationId}/documents/${docType}",
+    "normalized": "/api/v1/instructors/applications/{param}/documents/{param}",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${instructorId}/courses/${courseId}/thumbnail",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/thumbnail",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${instructorId}/courses/${courseId}/lessons/${lessonId}/video",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/lessons/{param}/video",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${instructorId}/courses/${courseId}/lessons",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/lessons",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${instructorId}/courses/${courseId}/lessons/${lessonId}",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/lessons/{param}",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${instructorId}/earnings",
+    "normalized": "/api/v1/instructors/{param}/earnings",
+    "files": [
+      "api\\instructorApi.js",
+      "pages\\instructor\\Analytics.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${instructorId}/courses/${courseId}/analytics",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/analytics",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${instructorId}/courses/${courseId}/reviews",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/reviews",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${instructorId}/courses/${courseId}/reviews/${reviewId}/respond",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/reviews/{param}/respond",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${id}/dashboard",
+    "normalized": "/api/v1/instructors/{param}/dashboard",
+    "files": [
+      "api\\instructorApi.js",
+      "pages\\instructor\\Analytics.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${id}/courses/${courseId}/grades",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/grades",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${id}/courses/${courseId}/announcements",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/announcements",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${id}/courses/${courseId}/messages",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/messages",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${id}/courses/${courseId}/modules",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/modules",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${id}/courses/${courseId}/modules/${moduleId}",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/modules/{param}",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${id}/courses/${courseId}/modules/upload",
+    "normalized": "/api/v1/instructors/{param}/courses/{param}/modules/upload",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${id}/content/${contentId}/publish",
+    "normalized": "/api/v1/instructors/{param}/content/{param}/publish",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/instructors/${id}/profile",
+    "normalized": "/api/v1/instructors/{param}/profile",
+    "files": [
+      "api\\instructorApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes",
+    "normalized": "/api/v1/live-classes",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/${liveClassId}",
+    "normalized": "/api/v1/live-classes/{param}",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/course/${courseId}",
+    "normalized": "/api/v1/live-classes/course/{param}",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/section/${sectionId}",
+    "normalized": "/api/v1/live-classes/section/{param}",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/${liveClassId}/start",
+    "normalized": "/api/v1/live-classes/{param}/start",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/${liveClassId}/complete",
+    "normalized": "/api/v1/live-classes/{param}/complete",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/${liveClassId}/cancel",
+    "normalized": "/api/v1/live-classes/{param}/cancel",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/course/${courseId}/upcoming",
+    "normalized": "/api/v1/live-classes/course/{param}/upcoming",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/${liveClassId}/join",
+    "normalized": "/api/v1/live-classes/{param}/join",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/${liveClassId}/attendance/join",
+    "normalized": "/api/v1/live-classes/{param}/attendance/join",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/${liveClassId}/attendance/leave",
+    "normalized": "/api/v1/live-classes/{param}/attendance/leave",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/${liveClassId}/attendance/me",
+    "normalized": "/api/v1/live-classes/{param}/attendance/me",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/${liveClassId}/attendance",
+    "normalized": "/api/v1/live-classes/{param}/attendance",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/live-classes/${liveClassId}/attendance/summary",
+    "normalized": "/api/v1/live-classes/{param}/attendance/summary",
+    "files": [
+      "api\\liveClassApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/me/notifications",
+    "normalized": "/api/v1/users/me/notifications",
+    "files": [
+      "api\\notificationApi.js",
+      "api\\studentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/notifications/user/${userId}",
+    "normalized": "/api/v1/notifications/user/{param}",
+    "files": [
+      "api\\notificationApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/notifications/user/${userId}/combined",
+    "normalized": "/api/v1/notifications/user/{param}/combined",
+    "files": [
+      "api\\notificationApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/me/unread",
+    "normalized": "/api/v1/users/me/unread",
+    "files": [
+      "api\\notificationApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/me/count",
+    "normalized": "/api/v1/users/me/count",
+    "files": [
+      "api\\notificationApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/me/read/${notificationId}",
+    "normalized": "/api/v1/users/me/read/{param}",
+    "files": [
+      "api\\notificationApi.js",
+      "api\\studentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/notifications/${notificationId}/read",
+    "normalized": "/api/v1/notifications/{param}/read",
+    "files": [
+      "api\\notificationApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/notifications/${notificationId}",
+    "normalized": "/api/v1/notifications/{param}",
+    "files": [
+      "api\\notificationApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/users/me/read-all",
+    "normalized": "/api/v1/users/me/read-all",
+    "files": [
+      "api\\notificationApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/notifications/mark-all-read",
+    "normalized": "/api/v1/notifications/mark-all-read",
+    "files": [
+      "api\\notificationApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/notifications/device-token",
+    "normalized": "/api/v1/notifications/device-token",
+    "files": [
+      "api\\notificationApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/preferences",
+    "normalized": "/api/v1/preferences",
+    "files": [
+      "api\\notificationApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/orders/stage",
+    "normalized": "/api/v1/orders/stage",
+    "files": [
+      "api\\orderApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/orders/create",
+    "normalized": "/api/v1/orders/create",
+    "files": [
+      "api\\orderApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/orders/staged/${orderId}",
+    "normalized": "/api/v1/orders/staged/{param}",
+    "files": [
+      "api\\orderApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/orders/${orderId}",
+    "normalized": "/api/v1/orders/{param}",
+    "files": [
+      "api\\orderApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/orders/my-orders",
+    "normalized": "/api/v1/orders/my-orders",
+    "files": [
+      "api\\orderApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/orders",
+    "normalized": "/api/v1/orders",
+    "files": [
+      "api\\orderApi.js",
+      "pages\\student\\MyLearning.jsx"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/orders/admin",
+    "normalized": "/api/v1/orders/admin",
+    "files": [
+      "api\\orderApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/orders/${orderId}/cancel",
+    "normalized": "/api/v1/orders/{param}/cancel",
+    "files": [
+      "api\\orderApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/payments/create",
+    "normalized": "/api/v1/payments/create",
+    "files": [
+      "api\\paymentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/payments/verify",
+    "normalized": "/api/v1/payments/verify",
+    "files": [
+      "api\\paymentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/payments/${txnId}/invoice",
+    "normalized": "/api/v1/payments/{param}/invoice",
+    "files": [
+      "api\\paymentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/payments/${txnId}/invoice-json",
+    "normalized": "/api/v1/payments/{param}/invoice-json",
+    "files": [
+      "api\\paymentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes",
+    "normalized": "/api/v1/quizzes",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/${quizId}",
+    "normalized": "/api/v1/quizzes/{param}",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/${quizId}/publish",
+    "normalized": "/api/v1/quizzes/{param}/publish",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/${quizId}/unpublish",
+    "normalized": "/api/v1/quizzes/{param}/unpublish",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/${quizId}/questions",
+    "normalized": "/api/v1/quizzes/{param}/questions",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/questions/${questionId}",
+    "normalized": "/api/v1/quizzes/questions/{param}",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/${quizId}/student",
+    "normalized": "/api/v1/quizzes/{param}/student",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/${quizId}/student/questions",
+    "normalized": "/api/v1/quizzes/{param}/student/questions",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/${quizId}/attempts",
+    "normalized": "/api/v1/quizzes/{param}/attempts",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/${quizId}/attempts/current",
+    "normalized": "/api/v1/quizzes/{param}/attempts/current",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/${qId}/attempts/${attId}/answers",
+    "normalized": "/api/v1/quizzes/{param}/attempts/{param}/answers",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/attempts/${attId}/answers",
+    "normalized": "/api/v1/quizzes/attempts/{param}/answers",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/${quizId}/attempts/${attemptId}/submit",
+    "normalized": "/api/v1/quizzes/{param}/attempts/{param}/submit",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/attempts/${attId}/submit",
+    "normalized": "/api/v1/quizzes/attempts/{param}/submit",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/quizzes/${quizId}/attempts/${attemptId}/result",
+    "normalized": "/api/v1/quizzes/{param}/attempts/{param}/result",
+    "files": [
+      "api\\quizApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/reviews",
+    "normalized": "/api/v1/reviews",
+    "files": [
+      "api\\reviewApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/reviews/${reviewId}",
+    "normalized": "/api/v1/reviews/{param}",
+    "files": [
+      "api\\reviewApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/reviews/my/course/${courseId}",
+    "normalized": "/api/v1/reviews/my/course/{param}",
+    "files": [
+      "api\\reviewApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/reviews/course/${courseId}",
+    "normalized": "/api/v1/reviews/course/{param}",
+    "files": [
+      "api\\reviewApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/reviews/course/${courseId}/summary",
+    "normalized": "/api/v1/reviews/course/{param}/summary",
+    "files": [
+      "api\\reviewApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/reviews/${reviewUuid}/hide",
+    "normalized": "/api/v1/admin/reviews/{param}/hide",
+    "files": [
+      "api\\reviewApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/admin/reviews/${reviewUuid}/unhide",
+    "normalized": "/api/v1/admin/reviews/{param}/unhide",
+    "files": [
+      "api\\reviewApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/cart/checkout",
+    "normalized": "/api/v1/cart/checkout",
+    "files": [
+      "api\\studentApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/wishlist",
+    "normalized": "/api/v1/wishlist",
+    "files": [
+      "api\\wishlistApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/wishlist/check/${courseId}",
+    "normalized": "/api/v1/wishlist/check/{param}",
+    "files": [
+      "api\\wishlistApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/wishlist/${courseId}/move-to-cart",
+    "normalized": "/api/v1/wishlist/{param}/move-to-cart",
+    "files": [
+      "api\\wishlistApi.js"
+    ]
+  },
+  {
+    "method": "GET",
+    "endpoint": "/api/v1/wishlist/${courseId}",
+    "normalized": "/api/v1/wishlist/{param}",
+    "files": [
+      "api\\wishlistApi.js"
+    ]
+  }
+]

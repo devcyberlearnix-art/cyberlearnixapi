@@ -28,6 +28,8 @@ public class UpdateUserProfileRequest {
 
     private String profilePhoto;
 
+    private String coverPhoto;
+
     @Size(max = 100, message = "City must not exceed 100 characters")
     private String city;
 
@@ -57,7 +59,7 @@ public class UpdateUserProfileRequest {
 
     public boolean isEmpty() {
         return firstName == null && lastName == null && email == null && mobile == null
-                && countryCode == null && dob == null && profilePhoto == null && city == null
+                && countryCode == null && dob == null && profilePhoto == null && coverPhoto == null && city == null
                 && state == null && country == null && preferredLanguage == null
                 && organization == null && skills == null && fieldOfStudy == null
                 && highestQualification == null && gender == null;

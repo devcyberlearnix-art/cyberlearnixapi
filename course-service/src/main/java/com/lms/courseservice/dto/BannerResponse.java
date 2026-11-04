@@ -38,4 +38,13 @@ public class BannerResponse {
     private Long conversions;
     private Instant lastImpressionAt;
     private Instant lastClickAt;
+    private String overlayType;
+    private String overlayColor;
+    private Integer overlayOpacity;
+    private String gradientDirection;
+    private String headingColor;
+    private String descriptionColor;
+    private Boolean textShadowEnabled;
+    private String contentAlignment;
+    private String verticalAlignment;
 }

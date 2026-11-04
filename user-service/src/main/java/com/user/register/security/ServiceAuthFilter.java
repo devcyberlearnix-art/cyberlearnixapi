@@ -47,6 +47,13 @@ public class ServiceAuthFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         if (isInternalEndpoint(path, request.getMethod())) {
             String authHeader = request.getHeader(serviceAuthUtil.getAuthHeaderName());
+            String userBearer = request.getHeader("Authorization");
+
+            // Allow authenticated user tokens (e.g. instructors, admins, students) through to the security filter chain
+            if (userBearer != null && userBearer.startsWith("Bearer ") && (authHeader == null || authHeader.isEmpty())) {
+                filterChain.doFilter(request, response);
+                return;
+            }
 
             if (authHeader == null || authHeader.isEmpty()) {
                 log.warn("Missing service auth header for internal endpoint: {}", path);

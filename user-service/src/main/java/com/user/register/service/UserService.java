@@ -591,6 +591,7 @@ public class UserService {
             user.setPreferredLanguage(updateRequest.getPreferredLanguage());
 
         if (updateRequest.getProfilePhoto() != null) user.setProfilePhoto(updateRequest.getProfilePhoto());
+        if (updateRequest.getCoverPhoto() != null) user.setCoverPhoto(updateRequest.getCoverPhoto());
 
         if (updateRequest.getSkills() != null) user.setSkills(updateRequest.getSkills());
 

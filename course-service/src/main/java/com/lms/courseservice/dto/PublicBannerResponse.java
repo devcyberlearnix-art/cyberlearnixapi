@@ -23,4 +23,13 @@ public class PublicBannerResponse {
     private Long courseId;
     private Integer displayOrder;
     private BannerTargetType targetType;
+    private String overlayType;
+    private String overlayColor;
+    private Integer overlayOpacity;
+    private String gradientDirection;
+    private String headingColor;
+    private String descriptionColor;
+    private Boolean textShadowEnabled;
+    private String contentAlignment;
+    private String verticalAlignment;
 }

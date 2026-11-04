@@ -44,6 +44,8 @@ public class AdminProfileResponse {
         private String firstName;
         private String lastName;
         private String profilePhoto;
+        private String coverPhoto;
+        private String mobileNumber;
         private String preferredLanguage;
         private String city;
         private String state;

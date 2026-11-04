@@ -65,6 +65,15 @@ public class BannerService {
                 .startDate(request.getStartDate())
                 .endDate(request.getEndDate())
                 .createdBy(createdBy)
+                .overlayType(request.getOverlayType() != null ? request.getOverlayType() : "GRADIENT")
+                .overlayColor(request.getOverlayColor() != null ? request.getOverlayColor() : "#070709")
+                .overlayOpacity(request.getOverlayOpacity() != null ? request.getOverlayOpacity() : 80)
+                .gradientDirection(request.getGradientDirection() != null ? request.getGradientDirection() : "LEFT_TO_RIGHT")
+                .headingColor(request.getHeadingColor() != null ? request.getHeadingColor() : "#FFFEFA")
+                .descriptionColor(request.getDescriptionColor() != null ? request.getDescriptionColor() : "#EAE5DC")
+                .textShadowEnabled(request.getTextShadowEnabled() != null ? request.getTextShadowEnabled() : true)
+                .contentAlignment(request.getContentAlignment() != null ? request.getContentAlignment() : "LEFT")
+                .verticalAlignment(request.getVerticalAlignment() != null ? request.getVerticalAlignment() : "CENTER")
                 .updatedBy(createdBy)
                 .build();
 
@@ -120,6 +129,15 @@ public class BannerService {
         existingBanner.setTargetType(request.getTargetType());
         existingBanner.setStartDate(request.getStartDate());
         existingBanner.setEndDate(request.getEndDate());
+        existingBanner.setOverlayType(request.getOverlayType() != null ? request.getOverlayType() : "GRADIENT");
+        existingBanner.setOverlayColor(request.getOverlayColor() != null ? request.getOverlayColor() : "#070709");
+        existingBanner.setOverlayOpacity(request.getOverlayOpacity() != null ? request.getOverlayOpacity() : 80);
+        existingBanner.setGradientDirection(request.getGradientDirection() != null ? request.getGradientDirection() : "LEFT_TO_RIGHT");
+        existingBanner.setHeadingColor(request.getHeadingColor() != null ? request.getHeadingColor() : "#FFFEFA");
+        existingBanner.setDescriptionColor(request.getDescriptionColor() != null ? request.getDescriptionColor() : "#EAE5DC");
+        existingBanner.setTextShadowEnabled(request.getTextShadowEnabled() != null ? request.getTextShadowEnabled() : true);
+        existingBanner.setContentAlignment(request.getContentAlignment() != null ? request.getContentAlignment() : "LEFT");
+        existingBanner.setVerticalAlignment(request.getVerticalAlignment() != null ? request.getVerticalAlignment() : "CENTER");
         existingBanner.setUpdatedBy(updatedBy);
 
         Banner updatedBanner = bannerRepository.save(existingBanner);
@@ -193,6 +211,33 @@ public class BannerService {
             }
         }
 
+        if (request.getOverlayType() != null) {
+            existingBanner.setOverlayType(request.getOverlayType());
+        }
+        if (request.getOverlayColor() != null) {
+            existingBanner.setOverlayColor(request.getOverlayColor());
+        }
+        if (request.getOverlayOpacity() != null) {
+            existingBanner.setOverlayOpacity(request.getOverlayOpacity());
+        }
+        if (request.getGradientDirection() != null) {
+            existingBanner.setGradientDirection(request.getGradientDirection());
+        }
+        if (request.getHeadingColor() != null) {
+            existingBanner.setHeadingColor(request.getHeadingColor());
+        }
+        if (request.getDescriptionColor() != null) {
+            existingBanner.setDescriptionColor(request.getDescriptionColor());
+        }
+        if (request.getTextShadowEnabled() != null) {
+            existingBanner.setTextShadowEnabled(request.getTextShadowEnabled());
+        }
+        if (request.getContentAlignment() != null) {
+            existingBanner.setContentAlignment(request.getContentAlignment());
+        }
+        if (request.getVerticalAlignment() != null) {
+            existingBanner.setVerticalAlignment(request.getVerticalAlignment());
+        }
         existingBanner.setUpdatedBy(updatedBy);
         Banner updatedBanner = bannerRepository.save(existingBanner);
         log.info("Partially updated banner with ID: {} by user: {}", id, updatedBy);
@@ -418,6 +463,15 @@ public class BannerService {
                 .courseId(banner.getCourseId())
                 .displayOrder(banner.getDisplayOrder())
                 .targetType(banner.getTargetType())
+                .overlayType(banner.getOverlayType() != null ? banner.getOverlayType() : "GRADIENT")
+                .overlayColor(banner.getOverlayColor() != null ? banner.getOverlayColor() : "#070709")
+                .overlayOpacity(banner.getOverlayOpacity() != null ? banner.getOverlayOpacity() : 80)
+                .gradientDirection(banner.getGradientDirection() != null ? banner.getGradientDirection() : "LEFT_TO_RIGHT")
+                .headingColor(banner.getHeadingColor() != null ? banner.getHeadingColor() : "#FFFEFA")
+                .descriptionColor(banner.getDescriptionColor() != null ? banner.getDescriptionColor() : "#EAE5DC")
+                .textShadowEnabled(banner.getTextShadowEnabled() != null ? banner.getTextShadowEnabled() : true)
+                .contentAlignment(banner.getContentAlignment() != null ? banner.getContentAlignment() : "LEFT")
+                .verticalAlignment(banner.getVerticalAlignment() != null ? banner.getVerticalAlignment() : "CENTER")
                 .build();
     }
 }

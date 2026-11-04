@@ -29,6 +29,12 @@ public class UpdateAdminProfileRequest {
     )
     private String profilePhoto;
 
+    @Size(max = 500, message = "coverPhoto URL must not exceed 500 characters")
+    private String coverPhoto;
+
+    @Pattern(regexp = "^\\+?[0-9]{10,15}$", message = "mobileNumber must be a valid phone number")
+    private String mobileNumber;
+
     @ValidLanguage
     private String preferredLanguage;
 
