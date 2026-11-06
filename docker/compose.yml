@@ -79,9 +79,9 @@ services:
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
     healthcheck:
-      test: ["CMD", "bash", "-c", "kafka-topics --bootstrap-server kafka:29092 --list"]
+      test: ["CMD", "bash", "-c", "nc -z localhost 9092 || kafka-topics --bootstrap-server kafka:29092 --list"]
       interval: 10s
-      timeout: 10s
+      timeout: 20s
       retries: 12
     restart: unless-stopped
 
@@ -113,19 +113,11 @@ services:
       JWT_AUDIENCE: ${JWT_AUDIENCE:-cyberlearnix-clients}
       DB_HOST: postgres
       DB_PORT: 5432
-      GOOGLE_CLIENT_ID: 
-      GOOGLE_CLIENT_SECRET: 
-      GOOGLE_REFRESH_TOKEN: 
-      GOOGLE_FOLDER_ID: 
       SPRING_MAIL_HOST: ${SMTP_HOST:-mailhog}
       SPRING_MAIL_PORT: ${SMTP_PORT:-1025}
       SPRING_MAIL_SMTP_AUTH: ${SMTP_AUTH:-false}
       SPRING_MAIL_SMTP_STARTTLS: ${SMTP_STARTTLS:-false}
       SPRING_MAIL_SMTP_STARTTLS_REQUIRED: ${SMTP_STARTTLS_REQUIRED:-false}
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-dummy-client-id}
-      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-dummy-client-secret}
-      GOOGLE_REFRESH_TOKEN: ${GOOGLE_REFRESH_TOKEN:-dummy-refresh-token}
-      GOOGLE_FOLDER_ID: ${GOOGLE_FOLDER_ID:-dummy-folder-id}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-dummy-client-id}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-dummy-client-secret}
       GOOGLE_REFRESH_TOKEN: ${GOOGLE_REFRESH_TOKEN:-dummy-refresh-token}
@@ -164,10 +156,6 @@ services:
       REVIEW_SERVICE_URL: http://review-service:8089
       DB_HOST: postgres
       DB_PORT: 5432
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-dummy-client-id}
-      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-dummy-client-secret}
-      GOOGLE_REFRESH_TOKEN: ${GOOGLE_REFRESH_TOKEN:-dummy-refresh-token}
-      GOOGLE_FOLDER_ID: ${GOOGLE_FOLDER_ID:-dummy-folder-id}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-dummy-client-id}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-dummy-client-secret}
       GOOGLE_REFRESH_TOKEN: ${GOOGLE_REFRESH_TOKEN:-dummy-refresh-token}
@@ -241,7 +229,7 @@ services:
     image: cyberlearnix/api-gateway:latest
     container_name: cyberlearnix-apigateway
     ports:
-      - "${GATEWAY_PORT:-8080}:8080"
+      - "${GATEWAY_PORT:-8079}:8080"
     environment:
       SERVER_PORT: 8080
       JAVA_TOOL_OPTIONS: ${API_GATEWAY_JAVA_OPTS:--Xms128m -Xmx384m -XX:+UseG1GC -XX:+ExitOnOutOfMemoryError}
@@ -429,10 +417,6 @@ services:
       CART_SERVICE_URL: http://cart-service:8081
       DB_HOST: postgres
       DB_PORT: 5432
-      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-dummy-client-id}
-      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-dummy-client-secret}
-      GOOGLE_REFRESH_TOKEN: ${GOOGLE_REFRESH_TOKEN:-dummy-refresh-token}
-      GOOGLE_FOLDER_ID: ${GOOGLE_FOLDER_ID:-dummy-folder-id}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-dummy-client-id}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-dummy-client-secret}
       GOOGLE_REFRESH_TOKEN: ${GOOGLE_REFRESH_TOKEN:-dummy-refresh-token}

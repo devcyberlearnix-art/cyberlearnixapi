@@ -13,6 +13,7 @@ import com.lms.paymentservice.dto.RefundResponse;
 import com.lms.paymentservice.dto.InstructorCoursePaymentDto;
 import com.lms.paymentservice.dto.InvoiceDto;
 import com.lms.paymentservice.entity.Payment;
+import com.lms.paymentservice.exception.BadRequestException;
 import com.lms.paymentservice.service.InvoiceService;
 import com.lms.paymentservice.service.PayUCommandService;
 import com.lms.paymentservice.service.PayUPaymentLinkService;
@@ -233,28 +234,44 @@ public class PaymentController {
     /**
      * Gateway-only verify endpoint.
      * Mirrors PayU's verify_payment command API and returns PayU JSON as-is.
-     *
-     * Example:
-     * curl -X POST "http://localhost:8080/payments/payu/verify" -H "Content-Type: application/x-www-form-urlencoded" -d "var1=IhfgcZnXR4o4nB"
+     * Supports both application/x-www-form-urlencoded and application/json.
      */
-    @PostMapping(value = "/payu/verify", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Map<String, Object>> verifyPaymentGateway(@RequestParam("var1") String txnId) {
+    @PostMapping(value = "/payu/verify", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Object>> verifyPaymentGateway(
+            @RequestParam(value = "var1", required = false) String var1Param,
+            @RequestBody(required = false) Map<String, Object> body) {
+        String txnId = resolveParam(var1Param, body, "var1");
+        if (txnId == null || txnId.isBlank()) {
+            throw new BadRequestException("Parameter 'var1' (transaction ID) is required");
+        }
         return ResponseEntity.ok(payUCommandService.verifyPayment(txnId));
     }
 
     /**
      * Mirrors PayU command=check_payment (var1=mihpayid).
      */
-    @PostMapping(value = "/payu/check-payment", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Map<String, Object>> checkPaymentGateway(@RequestParam("var1") String mihpayid) {
+    @PostMapping(value = "/payu/check-payment", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Object>> checkPaymentGateway(
+            @RequestParam(value = "var1", required = false) String var1Param,
+            @RequestBody(required = false) Map<String, Object> body) {
+        String mihpayid = resolveParam(var1Param, body, "var1");
+        if (mihpayid == null || mihpayid.isBlank()) {
+            throw new BadRequestException("Parameter 'var1' (mihpayid) is required");
+        }
         return ResponseEntity.ok(payUCommandService.checkPayment(mihpayid));
     }
 
     /**
      * Mirrors PayU command=get_TDR (var1=mihpayid).
      */
-    @PostMapping(value = "/payu/tdr", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Map<String, Object>> getTdrGateway(@RequestParam("var1") String mihpayid) {
+    @PostMapping(value = "/payu/tdr", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Object>> getTdrGateway(
+            @RequestParam(value = "var1", required = false) String var1Param,
+            @RequestBody(required = false) Map<String, Object> body) {
+        String mihpayid = resolveParam(var1Param, body, "var1");
+        if (mihpayid == null || mihpayid.isBlank()) {
+            throw new BadRequestException("Parameter 'var1' (mihpayid) is required");
+        }
         return ResponseEntity.ok(payUCommandService.getTdr(mihpayid));
     }
 
@@ -263,10 +280,23 @@ public class PaymentController {
      * var1=fromDate (yyyy-mm-dd)
      * var2=toDate (yyyy-mm-dd)
      */
-    @PostMapping(value = "/payu/transaction-details", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<Map<String, Object>> getTransactionDetailsGateway(@RequestParam("var1") String fromDate,
-                                                                           @RequestParam("var2") String toDate) {
+    @PostMapping(value = "/payu/transaction-details", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<Map<String, Object>> getTransactionDetailsGateway(
+            @RequestParam(value = "var1", required = false) String var1Param,
+            @RequestParam(value = "var2", required = false) String var2Param,
+            @RequestBody(required = false) Map<String, Object> body) {
+        String fromDate = resolveParam(var1Param, body, "var1");
+        String toDate = resolveParam(var2Param, body, "var2");
+        if (fromDate == null || fromDate.isBlank() || toDate == null || toDate.isBlank()) {
+            throw new BadRequestException("Parameters 'var1' (fromDate: yyyy-mm-dd) and 'var2' (toDate: yyyy-mm-dd) are required");
+        }
         return ResponseEntity.ok(payUCommandService.getTransactionDetails(fromDate, toDate));
+    }
+
+    private String resolveParam(String queryParam, Map<String, Object> body, String key) {
+        if (queryParam != null && !queryParam.isBlank()) return queryParam;
+        if (body != null && body.get(key) != null) return String.valueOf(body.get(key));
+        return null;
     }
 
     /**

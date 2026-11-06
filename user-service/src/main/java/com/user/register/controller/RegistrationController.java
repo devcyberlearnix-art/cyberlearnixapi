@@ -235,6 +235,11 @@ public class RegistrationController {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User details (email, password, etc.) are required for registration.");
             }
 
+            // Check duplicate email upfront
+            if (userRepository.findByEmail(registerRequest.getEmail().trim().toLowerCase()).isPresent()) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Email is already registered: " + registerRequest.getEmail());
+            }
+
             User user = new User();
             user.setEmail(registerRequest.getEmail());
             user.setPassword(registerRequest.getPassword());
@@ -308,12 +313,22 @@ public class RegistrationController {
             throw e;
         } catch (IllegalArgumentException e) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
+        } catch (org.springframework.dao.DataIntegrityViolationException e) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A user with this email or mobile number already exists", e);
         } catch (RuntimeException e) {
-            if (e.getMessage() != null && e.getMessage().toLowerCase().contains("already registered")) {
+            String msg = e.getMessage() != null ? e.getMessage().toLowerCase() : "";
+            if (msg.contains("already") || msg.contains("duplicate") || msg.contains("unique") || msg.contains("constraint") || msg.contains("conflict")) {
                 throw new ResponseStatusException(HttpStatus.CONFLICT, e.getMessage(), e);
+            }
+            if (msg.contains("required") || msg.contains("invalid")) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, e.getMessage(), e);
             }
             throw e;
         } catch (Exception e) {
+            String msg = e.getMessage() != null ? e.getMessage().toLowerCase() : "";
+            if (msg.contains("already") || msg.contains("duplicate") || msg.contains("unique") || msg.contains("constraint") || msg.contains("conflict")) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "User already exists", e);
+            }
             throw new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "Registration failed: " + e.getMessage(), e);
         }
     }

@@ -305,9 +305,12 @@ public class UserController {
         }
     }
 
-    // Admin endpoint to fetch user by ID
+    // Admin or self endpoint to fetch user by ID
     @GetMapping("/{id}")
-    public ResponseEntity<ApiResponse<UserProfileResponse>> getUserById(@PathVariable UUID id) {
+    public ResponseEntity<ApiResponse<UserProfileResponse>> getUserById(
+            @PathVariable UUID id,
+            HttpServletRequest request) {
+        authorizeAdminOrSelf(request, id);
         try {
             UserProfileResponse user = userService.getUserById(id);
             return ResponseEntity.ok(
@@ -323,7 +326,9 @@ public class UserController {
     @PutMapping("/{id}/status")
     public ResponseEntity<ApiResponse<UserProfileResponse>> updateUserStatus(
             @PathVariable UUID id,
-            @RequestBody Map<String, String> request) {
+            @RequestBody Map<String, String> request,
+            HttpServletRequest httpRequest) {
+        authorizeAdminRole(httpRequest);
         try {
             String status = request.get("status");
             UserProfileResponse user = userService.updateUserStatus(id, status);
@@ -375,6 +380,67 @@ public class UserController {
         }
 
         String role = unifiedJwtService.extractRole(jwt);
+        if (role != null && role.startsWith("ROLE_")) {
+            role = role.substring(5);
+        }
+        if (!"MAIN_ADMIN".equals(role) && !"SUB_ADMIN".equals(role)
+                && !"SUPER_ADMIN".equals(role) && !"ADMIN".equals(role)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN, "Admin role required");
+        }
+    }
+
+    private void authorizeAdminOrSelf(HttpServletRequest request, UUID targetUserId) {
+        String authorization = request.getHeader("Authorization");
+        String token = authorization != null && authorization.startsWith("Bearer ")
+                ? authorization.substring(7)
+                : null;
+        if ((token == null || token.isBlank()) && request.getCookies() != null) {
+            for (jakarta.servlet.http.Cookie cookie : request.getCookies()) {
+                if ("accessToken".equals(cookie.getName())) {
+                    token = cookie.getValue();
+                    break;
+                }
+            }
+        }
+
+        if (token == null || token.isBlank() || !unifiedJwtService.validateToken(token)
+                || unifiedJwtService.isTokenExpired(token)
+                || tokenBlacklistService.isBlacklisted(token)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.UNAUTHORIZED, "Valid access token required");
+        }
+
+        String role = unifiedJwtService.extractRole(token);
+        if (role != null && role.startsWith("ROLE_")) {
+            role = role.substring(5);
+        }
+        boolean isAdmin = "MAIN_ADMIN".equals(role) || "SUB_ADMIN".equals(role)
+                || "SUPER_ADMIN".equals(role) || "ADMIN".equals(role);
+        if (isAdmin) {
+            return;
+        }
+
+        String callerUserId = unifiedJwtService.extractUserId(token);
+        if (targetUserId == null || callerUserId == null || !callerUserId.equals(targetUserId.toString())) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN, "Access denied: cannot view another user's profile");
+        }
+    }
+
+    private void authorizeAdminRole(HttpServletRequest request) {
+        String authorization = request.getHeader("Authorization");
+        String token = authorization != null && authorization.startsWith("Bearer ")
+                ? authorization.substring(7)
+                : null;
+        if (token == null || token.isBlank() || !unifiedJwtService.validateToken(token)
+                || unifiedJwtService.isTokenExpired(token)
+                || tokenBlacklistService.isBlacklisted(token)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.UNAUTHORIZED, "Valid access token required");
+        }
+
+        String role = unifiedJwtService.extractRole(token);
         if (role != null && role.startsWith("ROLE_")) {
             role = role.substring(5);
         }

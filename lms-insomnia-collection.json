@@ -22,7 +22,7 @@
       "created": 1786021361074,
       "name": "Base Environment",
       "data": {
-        "baseUrl": "http://localhost:8080",
+        "baseUrl": "http://localhost:8079",
         "accessToken": "{{ _.adminToken }}",
         "refreshToken": "",
         "adminToken": "eyJhbGciOiJIUzM4NCJ9.eyJyb2xlIjoiTUFJTl9BRE1JTiIsImFkbWluVHlwZSI6Ik1BSU5fQURNSU4iLCJhc3NpZ25lZFNlcnZpY2UiOiJBTEwiLCJ0eXBlIjoiYWNjZXNzIiwidXNlcklkIjoiZmQxYmI2OWYtNGZiMC00NjdmLThmMTktYThhZmFmZWRiY2RkIiwiZW1haWwiOiJkZXYuY3liZXJsZWFybml4QGdtYWlsLmNvbSIsInN1YiI6ImZkMWJiNjlmLTRmYjAtNDY3Zi04ZjE5LWE4YWZhZmVkYmNkZCIsImlhdCI6MTc5MzgxNzA2OSwiZXhwIjoxNzkzODE3OTY5LCJqdGkiOiI0MjNmNjNjMi0wNWUzLTRiNTYtOWZlNS1lZjc0ZjMxYTkzZGEiLCJpc3MiOiJjeWJlcmxlYXJuaXgiLCJhdWQiOlsiY3liZXJsZWFybml4LWNsaWVudHMiXX0.4IBhuGGJY_q-WLA2KzvIj8XvHZnwOw-v5zLOVMBfx9MLugKlOqMVVPgSVEZ2mncs",
@@ -3953,7 +3953,7 @@
       "method": "POST",
       "body": {
         "mimeType": "application/json",
-        "text": "{\r\n  \"firstName\": \"Thangedipally\",\r\n  \"lastName\": \"jashu\",\r\n  \"email\": \"nniyanch@gmail.com\",\r\n  \"password\": \"@Jashu_12\",\r\n  \"confirmPassword\":\"@Jashu_12\",\r\n  \"mobile\": \"9948330345\",\r\n  \"dob\": \"2009-09-12\",\r\n   \"profilePhoto\": \"http://localhost:8080/uploads/d0c8b7e8-812b-4295-8dcc-02c600a6a748.jpg\",\r\n  \"city\": \"hyderabad\",\r\n  \"state\": \"Telangana\",\r\n  \"country\": \"India\",\r\n  \"preferredLanguage\": \"English,Telugu\",\r\n  \"organization\": \"mycompany\",\r\n  \"skills\": \"java\",\r\n  \"fieldOfStudy\": \"Computer Science Engineering\",\r\n  \"highestQualification\": \"Bachelor's Degree\"\r\n}"
+        "text": "{\r\n  \"firstName\": \"Thangedipally\",\r\n  \"lastName\": \"jashu\",\r\n  \"email\": \"nniyanch@gmail.com\",\r\n  \"password\": \"@Jashu_12\",\r\n  \"confirmPassword\":\"@Jashu_12\",\r\n  \"mobile\": \"9948330345\",\r\n  \"dob\": \"2009-09-12\",\r\n   \"profilePhoto\": \"http://localhost:8079/uploads/d0c8b7e8-812b-4295-8dcc-02c600a6a748.jpg\",\r\n  \"city\": \"hyderabad\",\r\n  \"state\": \"Telangana\",\r\n  \"country\": \"India\",\r\n  \"preferredLanguage\": \"English,Telugu\",\r\n  \"organization\": \"mycompany\",\r\n  \"skills\": \"java\",\r\n  \"fieldOfStudy\": \"Computer Science Engineering\",\r\n  \"highestQualification\": \"Bachelor's Degree\"\r\n}"
       },
       "parameters": [],
       "headers": [
@@ -8435,7 +8435,7 @@
       "method": "POST",
       "body": {
         "mimeType": "application/json",
-        "text": "{\n  \"firstName\": \"shivasai\",\n  \"lastName\": \"saI\",\n  \"email\": \"tetal31226@faxzu.com\",\n  \"password\": \"@Jashu_12\",\n  \"confirmPassword\":\"@Jashu_12\",\n  \"mobile\": \"2345678998\",\n  \"dob\": \"2009-09-12\",\n   \"profilePhoto\": \"http://localhost:8080/uploads/d0c8b7e8-812b-4295-8dcc-02c600a6a748.jpg\",\n  \"city\": \"hyderabad\",\n  \"state\": \"Telangana\",\n  \"country\": \"India\",\n  \"preferredLanguage\": \"English,Telugu\",\n  \"organization\": \"mycompany\",\n  \"skills\": \"java\",\n  \"fieldOfStudy\": \"Computer Science Engineering\",\n  \"highestQualification\": \"Bachelor's Degree\"\n}"
+        "text": "{\n  \"firstName\": \"shivasai\",\n  \"lastName\": \"saI\",\n  \"email\": \"tetal31226@faxzu.com\",\n  \"password\": \"@Jashu_12\",\n  \"confirmPassword\":\"@Jashu_12\",\n  \"mobile\": \"2345678998\",\n  \"dob\": \"2009-09-12\",\n   \"profilePhoto\": \"http://localhost:8079/uploads/d0c8b7e8-812b-4295-8dcc-02c600a6a748.jpg\",\n  \"city\": \"hyderabad\",\n  \"state\": \"Telangana\",\n  \"country\": \"India\",\n  \"preferredLanguage\": \"English,Telugu\",\n  \"organization\": \"mycompany\",\n  \"skills\": \"java\",\n  \"fieldOfStudy\": \"Computer Science Engineering\",\n  \"highestQualification\": \"Bachelor's Degree\"\n}"
       },
       "parameters": [],
       "headers": [
@@ -14496,7 +14496,7 @@
       "modified": 1786020139870,
       "created": 1785878371471,
       "url": "{{ _.baseUrl }}/api/v1/auth/login/otp/verify",
-      "name": "http://localhost:8080/api/v1/auth/login/otp/verify",
+      "name": "http://localhost:8079/api/v1/auth/login/otp/verify",
       "description": "",
       "method": "POST",
       "body": {
@@ -15436,7 +15436,7 @@
       "modified": 1786807078275,
       "created": 1786807073726,
       "url": "{{ _.baseUrl }}/api/v1/courses/1",
-      "name": "http://localhost:8080/api/v1/courses/1",
+      "name": "http://localhost:8079/api/v1/courses/1",
       "description": "",
       "method": "PUT",
       "body": {

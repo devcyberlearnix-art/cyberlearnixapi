@@ -14,14 +14,18 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import org.springframework.transaction.annotation.Transactional;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
+@Transactional
 public class NotificationService {
 
     private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
@@ -179,6 +183,7 @@ public class NotificationService {
                 .build();
     }
 
+    @Transactional(readOnly = true)
     public NotificationResponse getNotificationById(String id) {
 
         UUID uuid;
@@ -191,19 +196,23 @@ public class NotificationService {
         Notification notification = notificationRepository.findById(uuid)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Notification not found with id: " + id));
 
-        // 🔥 BUILD DELIVERY STATUS (THIS FIXES YOUR ISSUE)
+        List<UUID> uIds = notification.getUserIds() != null ? notification.getUserIds() : java.util.Collections.emptyList();
+        List<String> cStrings = notification.getChannels() != null ? notification.getChannels() : java.util.Collections.emptyList();
+
         List<NotificationResponse.DeliveryInfo> deliveries =
-                notification.getUserIds().stream()
+                uIds.stream()
                         .flatMap(userId ->
-                                notification.getChannels().stream()
-                                        .map(channel -> NotificationResponse.DeliveryInfo.builder()
-                                                .userId(userId)
-                                                .channel(ChannelType.valueOf(channel))
-                                                .status(DeliveryStatus.QUEUED)
-                                                .error(null)
-                                                .attemptedAt(notification.getCreatedAt())
-                                                .build()
-                                        )
+                                cStrings.stream()
+                                        .map(channel -> {
+                                            ChannelType cType = parseChannelType(channel);
+                                            return NotificationResponse.DeliveryInfo.builder()
+                                                    .userId(userId)
+                                                    .channel(cType)
+                                                    .status(DeliveryStatus.QUEUED)
+                                                    .error(null)
+                                                    .attemptedAt(notification.getCreatedAt())
+                                                    .build();
+                                        })
                         )
                         .toList();
 
@@ -211,40 +220,38 @@ public class NotificationService {
                 .notificationId(notification.getId().toString())
                 .title(notification.getTitle())
                 .message(notification.getMessage())
-                .userIds(notification.getUserIds())
-                .channels(
-                        notification.getChannels().stream()
-                                .map(ChannelType::valueOf)
-                                .toList()
-                )
+                .userIds(uIds)
+                .channels(cStrings.stream().map(this::parseChannelType).toList())
                 .status(notification.getStatus())
                 .priority(notification.getPriority())
                 .createdAt(notification.getCreatedAt())
-
-                // ✅ NOW IT WILL NOT BE EMPTY
                 .deliveryStatuses(deliveries)
-
                 .build();
     }
+
+    @Transactional(readOnly = true)
     public List<NotificationResponse> getAllNotifications() {
 
         List<Notification> notifications = notificationRepository.findAll();
 
         return notifications.stream()
                 .map(notification -> {
+                    List<UUID> uIds = notification.getUserIds() != null ? notification.getUserIds() : java.util.Collections.emptyList();
+                    List<String> cStrings = notification.getChannels() != null ? notification.getChannels() : java.util.Collections.emptyList();
 
-                    // ✅ Build delivery statuses (NOT EMPTY)
                     List<NotificationResponse.DeliveryInfo> deliveries =
-                            notification.getUserIds().stream()
+                            uIds.stream()
                                     .flatMap(userId ->
-                                            notification.getChannels().stream()
-                                                    .map(channel -> NotificationResponse.DeliveryInfo.builder()
-                                                            .userId(userId)
-                                                            .channel(ChannelType.valueOf(channel))
-                                                            .status(DeliveryStatus.QUEUED)
-                                                            .attemptedAt(notification.getCreatedAt())
-                                                            .build()
-                                                    )
+                                            cStrings.stream()
+                                                    .map(channel -> {
+                                                        ChannelType cType = parseChannelType(channel);
+                                                        return NotificationResponse.DeliveryInfo.builder()
+                                                                .userId(userId)
+                                                                .channel(cType)
+                                                                .status(DeliveryStatus.QUEUED)
+                                                                .attemptedAt(notification.getCreatedAt())
+                                                                .build();
+                                                    })
                                     )
                                     .toList();
 
@@ -252,20 +259,18 @@ public class NotificationService {
                             .notificationId(notification.getId().toString())
                             .title(notification.getTitle())
                             .message(notification.getMessage())
-                            .userIds(notification.getUserIds())
-                            .channels(
-                                    notification.getChannels().stream()
-                                            .map(ChannelType::valueOf)
-                                            .toList()
-                            )
+                            .userIds(uIds)
+                            .channels(cStrings.stream().map(this::parseChannelType).toList())
                             .status(notification.getStatus())
                             .priority(notification.getPriority())
                             .createdAt(notification.getCreatedAt())
-                            .deliveryStatuses(deliveries) // ✅ NOT EMPTY
+                            .deliveryStatuses(deliveries)
                             .build();
                 })
                 .toList();
     }
+
+    @Transactional(readOnly = true)
     public List<NotificationResponse> getNotificationsByUserId(String userId) {
 
         UUID uuid = UUID.fromString(userId);
@@ -275,19 +280,22 @@ public class NotificationService {
 
         return notifications.stream()
                 .map(notification -> {
+                    List<UUID> uIds = notification.getUserIds() != null ? notification.getUserIds() : java.util.Collections.emptyList();
+                    List<String> cStrings = notification.getChannels() != null ? notification.getChannels() : java.util.Collections.emptyList();
 
-                    // 🔥 Build delivery statuses (NOT EMPTY)
                     List<NotificationResponse.DeliveryInfo> deliveries =
-                            notification.getUserIds().stream()
+                            uIds.stream()
                                     .flatMap(u ->
-                                            notification.getChannels().stream()
-                                                    .map(channel -> NotificationResponse.DeliveryInfo.builder()
-                                                            .userId(u)
-                                                            .channel(ChannelType.valueOf(channel))
-                                                            .status(DeliveryStatus.QUEUED)
-                                                            .attemptedAt(notification.getCreatedAt())
-                                                            .build()
-                                                    )
+                                            cStrings.stream()
+                                                    .map(channel -> {
+                                                        ChannelType cType = parseChannelType(channel);
+                                                        return NotificationResponse.DeliveryInfo.builder()
+                                                                .userId(u)
+                                                                .channel(cType)
+                                                                .status(DeliveryStatus.QUEUED)
+                                                                .attemptedAt(notification.getCreatedAt())
+                                                                .build();
+                                                    })
                                     )
                                     .toList();
 
@@ -295,21 +303,25 @@ public class NotificationService {
                             .notificationId(notification.getId().toString())
                             .title(notification.getTitle())
                             .message(notification.getMessage())
-                            .userIds(notification.getUserIds())
-                            .channels(
-                                    notification.getChannels().stream()
-                                            .map(ChannelType::valueOf)
-                                            .toList()
-                            )
+                            .userIds(uIds)
+                            .channels(cStrings.stream().map(this::parseChannelType).toList())
                             .status(notification.getStatus())
                             .priority(notification.getPriority())
                             .createdAt(notification.getCreatedAt())
-                            .deliveryStatuses(deliveries) // ✅ NOT EMPTY
+                            .deliveryStatuses(deliveries)
                             .build();
                 })
                 .toList();
     }
 
+    private ChannelType parseChannelType(String channel) {
+        if (channel == null) return ChannelType.IN_APP;
+        try {
+            return ChannelType.valueOf(channel.trim().toUpperCase());
+        } catch (Exception e) {
+            return ChannelType.IN_APP;
+        }
+    }
     // Fetch only unread (non-READ status) notifications for a user
     public List<NotificationResponse> getUnreadNotificationsByUserId(String userId) {
         UUID uuid = UUID.fromString(userId);
@@ -318,13 +330,15 @@ public class NotificationService {
         return notifications.stream()
                 .filter(notification -> notification.getStatus() != NotificationStatus.READ)
                 .map(notification -> {
+                    List<UUID> uIds = notification.getUserIds() != null ? notification.getUserIds() : Collections.emptyList();
+                    List<String> cStrings = notification.getChannels() != null ? notification.getChannels() : Collections.emptyList();
                     List<NotificationResponse.DeliveryInfo> deliveries =
-                            notification.getUserIds().stream()
+                            uIds.stream()
                                     .flatMap(u ->
-                                            notification.getChannels().stream()
+                                            cStrings.stream()
                                                     .map(channel -> NotificationResponse.DeliveryInfo.builder()
                                                             .userId(u)
-                                                            .channel(ChannelType.valueOf(channel))
+                                                            .channel(parseChannelType(channel))
                                                             .status(DeliveryStatus.QUEUED)
                                                             .attemptedAt(notification.getCreatedAt())
                                                             .build())
@@ -334,10 +348,8 @@ public class NotificationService {
                             .notificationId(notification.getId().toString())
                             .title(notification.getTitle())
                             .message(notification.getMessage())
-                            .userIds(notification.getUserIds())
-                            .channels(notification.getChannels().stream()
-                                    .map(ChannelType::valueOf)
-                                    .toList())
+                            .userIds(uIds)
+                            .channels(cStrings.stream().map(this::parseChannelType).toList())
                             .status(notification.getStatus())
                             .priority(notification.getPriority())
                             .createdAt(notification.getCreatedAt())

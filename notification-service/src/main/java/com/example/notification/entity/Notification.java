@@ -26,13 +26,13 @@ public class Notification {
     private String title;
     private String message;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "notification_users",
             joinColumns = @JoinColumn(name = "notification_id"))
     @Column(name = "user_id")
     private List<UUID> userIds;
 
-    @ElementCollection
+    @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "notification_channels",
             joinColumns = @JoinColumn(name = "notification_id"))
     @Column(name = "channel")

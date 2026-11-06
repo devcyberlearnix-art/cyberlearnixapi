@@ -74,6 +74,7 @@ public class NotificationController {
     @GetMapping("/user/{userId}")
     public ResponseEntity<ApiResponse<List<NotificationResponse>>> getNotificationsByUserId(
             @PathVariable String userId) {
+        validateAccessToUserNotifications(userId);
 
         List<NotificationResponse> response =
                 notificationService.getNotificationsByUserId(userId);
@@ -90,6 +91,7 @@ public class NotificationController {
     @GetMapping("/user/{userId}/combined")
     public ResponseEntity<ApiResponse<CombinedUserNotificationsResponse>> getCombinedUserNotifications(
             @PathVariable String userId) {
+        validateAccessToUserNotifications(userId);
 
         List<NotificationResponse> all = notificationService.getNotificationsByUserId(userId);
         List<NotificationResponse> unread = notificationService.getUnreadNotificationsByUserId(userId);
@@ -145,4 +147,23 @@ public class NotificationController {
         NotificationRetryResponse response = notificationService.retryNotification(id);
         return ResponseEntity.ok(response);
     }
+
+    private void validateAccessToUserNotifications(String requestedUserId) {
+        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        if (auth == null || !auth.isAuthenticated() || "anonymousUser".equals(auth.getPrincipal())) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.UNAUTHORIZED, "Authentication required");
+        }
+        boolean isAdmin = auth.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().toUpperCase().contains("ADMIN"));
+        if (isAdmin) {
+            return;
+        }
+        String callerId = auth.getPrincipal() != null ? auth.getPrincipal().toString() : "";
+        if (!callerId.equalsIgnoreCase(requestedUserId)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.FORBIDDEN, "Access denied: cannot view another user's notifications");
+        }
+    }
+
 }

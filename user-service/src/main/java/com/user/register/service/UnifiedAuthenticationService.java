@@ -1115,14 +1115,8 @@ public class UnifiedAuthenticationService {
 
 
 
-        if (!unifiedJwtService.validateToken(refreshToken)) {
-
-
-
+        if (!unifiedJwtService.validateToken(refreshToken) || tokenBlacklistService.isBlacklisted(refreshToken)) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid refresh token");
-
-
-
         }
 
 
@@ -1766,11 +1760,20 @@ public class UnifiedAuthenticationService {
             response.put("timestamp", LocalDateTime.now());
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
 
+        } catch (org.springframework.web.client.HttpStatusCodeException e) {
+            log.warn("Admin service returned HTTP {} for password OTP verification: {}", e.getStatusCode(), email);
+            Map<String, Object> response = new HashMap<>();
+            response.put("success", false);
+            response.put("message", e.getStatusCode() == HttpStatus.NOT_FOUND
+                    ? "User not found with email: " + email
+                    : "Invalid OTP or session expired");
+            response.put("timestamp", LocalDateTime.now());
+            return ResponseEntity.status(e.getStatusCode()).body(response);
         } catch (Exception e) {
             log.error("Failed to verify admin password OTP: {}", email, e);
             Map<String, Object> response = new HashMap<>();
             response.put("success", false);
-            response.put("message", "Admin service unavailable");
+            response.put("message", "Authentication service temporarily unavailable");
             response.put("timestamp", LocalDateTime.now());
             return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(response);
         }
