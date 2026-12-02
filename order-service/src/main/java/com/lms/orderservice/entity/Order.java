@@ -24,6 +24,16 @@ public class Order {
     @Transient
     private java.util.List<Long> courseIds;
 
+    @PrePersist
+    public void onPrePersist() {
+        if (this.orderId == null || this.orderId.isEmpty()) {
+            this.orderId = java.util.UUID.randomUUID().toString();
+        }
+        if (this.createdAt == null) {
+            this.createdAt = java.time.LocalDateTime.now();
+        }
+    }
+
     // ✅ ADD GETTERS & SETTERS
 
     public String getOrderId() { return orderId; }

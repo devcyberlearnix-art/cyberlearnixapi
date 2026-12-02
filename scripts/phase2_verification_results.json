@@ -1,0 +1,594 @@
+{
+  "timestamp": "2026-11-07T04:38:48.569Z",
+  "totalTests": 39,
+  "passed": 39,
+  "failed": 0,
+  "passRate": "100.0%",
+  "results": [
+    {
+      "id": "AUTH-ADMIN",
+      "name": "Admin Gateway Authentication",
+      "category": "AUTHENTICATION",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 169,
+      "passed": true,
+      "evidence": {
+        "email": "dev.cyberlearnix@gmail.com",
+        "role": "MAIN_ADMIN"
+      }
+    },
+    {
+      "id": "AUTH-INST",
+      "name": "Instructor Gateway Authentication",
+      "category": "AUTHENTICATION",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 630,
+      "passed": true,
+      "evidence": {
+        "email": "instructor04@cyberlearnix.test",
+        "userId": "4ed98d5a-847e-5d3c-a092-2e19967a45e0"
+      }
+    },
+    {
+      "id": "AUTH-STUDENT-1",
+      "name": "Primary Student Gateway Authentication",
+      "category": "AUTHENTICATION",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 319,
+      "passed": true,
+      "evidence": {
+        "email": "audit_1793817165209@cyberlearnix.test",
+        "userId": "66f8d2e4-557a-4d7f-b5f2-c182d5b3ee7b"
+      }
+    },
+    {
+      "id": "AUTH-STUDENT-2",
+      "name": "Secondary Student Gateway Authentication (for IDOR tests)",
+      "category": "AUTHENTICATION",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 362,
+      "passed": true,
+      "evidence": {
+        "email": "student02@cyberlearnix.test",
+        "userId": "0989eba9-6d6a-5e95-a171-7c138d29cf6e"
+      }
+    },
+    {
+      "id": "DISC-GET-PUBLIC",
+      "name": "Public Retrieval of Course Discussions",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "GET",
+      "url": "/api/v1/courses/4400/discussions",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 22,
+      "passed": true,
+      "evidence": {
+        "count": 2
+      }
+    },
+    {
+      "id": "DISC-POST-UNAUTH-REJECT",
+      "name": "Reject Unauthenticated Discussion Post",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "POST",
+      "url": "/api/v1/courses/4400/discussions",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "durationMs": 20,
+      "passed": true,
+      "evidence": {
+        "status": 401,
+        "msg": "Authentication is required"
+      }
+    },
+    {
+      "id": "DISC-CREATE",
+      "name": "Student Creates Technical Q&A Discussion",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "POST",
+      "url": "/api/v1/courses/4400/discussions",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "durationMs": 46,
+      "passed": true,
+      "evidence": {
+        "id": 3,
+        "title": "Distributed Transaction Sagas Under Kafka Partitions",
+        "upvotes": 0
+      }
+    },
+    {
+      "id": "DISC-PG-PERSIST-CHECK",
+      "name": "Verify Discussion Row in PostgreSQL lms_course_db",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "SQL",
+      "url": "lms_course_db.lecture_discussions",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 15,
+      "passed": true,
+      "evidence": {
+        "psqlRow": "Distributed Transaction Sagas Under Kafka Partitions|66f8d2e4-557a-4d7f-b5f2-c182d5b3ee7b|0|f"
+      }
+    },
+    {
+      "id": "DISC-REPLY-CREATE",
+      "name": "Instructor Replies to Discussion",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "POST",
+      "url": "/api/v1/courses/discussions/3/replies",
+      "expectedStatus": 201,
+      "actualStatus": 201,
+      "durationMs": 66,
+      "passed": true,
+      "evidence": {
+        "replyId": 1,
+        "isInstructorAnswer": true
+      }
+    },
+    {
+      "id": "DISC-REPLY-PG-CHECK",
+      "name": "Verify Reply Row in PostgreSQL lms_course_db",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "SQL",
+      "url": "lms_course_db.discussion_replies",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 12,
+      "passed": true,
+      "evidence": {
+        "psqlRow": "Compensating transactions execute in reverse order using idempotent outbox events.|t|f"
+      }
+    },
+    {
+      "id": "DISC-UPVOTE-ON",
+      "name": "Student Upvotes Discussion (+1 Increment)",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "POST",
+      "url": "/api/v1/courses/discussions/3/upvote",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 55,
+      "passed": true,
+      "evidence": {
+        "upvoted": true,
+        "upvotesCount": 1,
+        "targetType": "DISCUSSION",
+        "targetId": 3
+      }
+    },
+    {
+      "id": "DISC-REPLY-UPVOTE",
+      "name": "Student Upvotes Instructor Reply (+1 Increment)",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "POST",
+      "url": "/api/v1/courses/discussions/replies/1/upvote",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 36,
+      "passed": true,
+      "evidence": {
+        "upvoted": true,
+        "upvotesCount": 1,
+        "targetType": "REPLY",
+        "targetId": 1
+      }
+    },
+    {
+      "id": "DISC-UPVOTE-PG-CHECK",
+      "name": "Verify Upvote Persistence in PostgreSQL discussion_upvotes",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "SQL",
+      "url": "lms_course_db.discussion_upvotes",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 14,
+      "passed": true,
+      "evidence": {
+        "psqlRow": "DISCUSSION|3"
+      }
+    },
+    {
+      "id": "DISC-PIN-TOGGLE",
+      "name": "Instructor Pins Technical Discussion to Top",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "PATCH",
+      "url": "/api/v1/courses/discussions/3/pin",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 44,
+      "passed": true,
+      "evidence": {
+        "isPinned": true
+      }
+    },
+    {
+      "id": "DISC-RESOLVE-TOGGLE",
+      "name": "Author Marks Discussion Invariant Resolved",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "PATCH",
+      "url": "/api/v1/courses/discussions/3/resolve",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 31,
+      "passed": true,
+      "evidence": {
+        "isResolved": true
+      }
+    },
+    {
+      "id": "DISC-UPDATE-AUTHOR",
+      "name": "Author Updates Discussion Content & Sets isEdited",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "PUT",
+      "url": "/api/v1/courses/discussions/3",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 32,
+      "passed": true,
+      "evidence": {
+        "title": "Distributed Transaction Sagas [SOLVED]",
+        "isEdited": true
+      }
+    },
+    {
+      "id": "DISC-IDOR-REJECT",
+      "name": "IDOR Guard Rejects Foreign Student Discussion Modification",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "PUT",
+      "url": "/api/v1/courses/discussions/3",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "durationMs": 15,
+      "passed": true,
+      "evidence": {
+        "actualStatus": 403
+      }
+    },
+    {
+      "id": "DISC-SOFT-DELETE",
+      "name": "Soft-Delete Reply and Discussion with Audit Trail",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "DELETE",
+      "url": "/api/v1/courses/discussions/3",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 17,
+      "passed": true,
+      "evidence": {
+        "delReplyStatus": 200,
+        "delDiscStatus": 200
+      }
+    },
+    {
+      "id": "DISC-PG-SOFT-DEL-CHECK",
+      "name": "Verify Soft-Delete Invariant (is_deleted = true) in PostgreSQL",
+      "category": "CLASSROOM_DISCUSSIONS",
+      "method": "SQL",
+      "url": "lms_course_db.lecture_discussions",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 11,
+      "passed": true,
+      "evidence": {
+        "psqlIsDeleted": "t"
+      }
+    },
+    {
+      "id": "PATH-PUBLIC-GET",
+      "name": "Public Retrieval of Dynamic Learning Paths",
+      "category": "LEARNING_PATHS",
+      "method": "GET",
+      "url": "/api/v1/public/learning-paths",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 43,
+      "passed": true,
+      "evidence": {
+        "count": 4,
+        "slugs": [
+          "backend",
+          "cloud",
+          "security",
+          "data"
+        ]
+      }
+    },
+    {
+      "id": "PATH-ADMIN-CREATE",
+      "name": "Admin Creates Dynamic Learning Path in PostgreSQL",
+      "category": "LEARNING_PATHS",
+      "method": "POST",
+      "url": "/api/v1/admin/learning-paths",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 52,
+      "passed": true,
+      "evidence": {
+        "id": 6,
+        "slug": "platform-eng-1794026326827",
+        "title": "Principal Platform Engineering Lead"
+      }
+    },
+    {
+      "id": "PATH-PG-PERSIST-CHECK",
+      "name": "Verify Learning Path Row in PostgreSQL lms_admin_db",
+      "category": "LEARNING_PATHS",
+      "method": "SQL",
+      "url": "lms_admin_db.cms_learning_paths",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 14,
+      "passed": true,
+      "evidence": {
+        "psqlRow": "Principal Platform Engineering Lead|t"
+      }
+    },
+    {
+      "id": "PATH-ADMIN-UPDATE",
+      "name": "Admin Updates Learning Path Metadata",
+      "category": "LEARNING_PATHS",
+      "method": "PUT",
+      "url": "/api/v1/admin/learning-paths/6",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 121,
+      "passed": true,
+      "evidence": {
+        "title": "Principal Platform Engineering Authority",
+        "count": 8
+      }
+    },
+    {
+      "id": "PATH-TOGGLE-PUBLISH",
+      "name": "Admin Toggles Publication State (Draft / Hidden)",
+      "category": "LEARNING_PATHS",
+      "method": "PATCH",
+      "url": "/api/v1/admin/learning-paths/6/publish",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 40,
+      "passed": true,
+      "evidence": {
+        "isPublished": false
+      }
+    },
+    {
+      "id": "PATH-NONADMIN-REJECT",
+      "name": "Reject Non-Admin Attempt to Create Learning Path",
+      "category": "LEARNING_PATHS",
+      "method": "POST",
+      "url": "/api/v1/admin/learning-paths",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "durationMs": 18,
+      "passed": true,
+      "evidence": {
+        "actualStatus": 403
+      }
+    },
+    {
+      "id": "PATH-ADMIN-DELETE",
+      "name": "Admin Deletes Test Learning Path Record",
+      "category": "LEARNING_PATHS",
+      "method": "DELETE",
+      "url": "/api/v1/admin/learning-paths/6",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 32,
+      "passed": true,
+      "evidence": {
+        "deletedId": 6
+      }
+    },
+    {
+      "id": "FAQ-PUBLIC-GET",
+      "name": "Public Retrieval of Dynamic Platform FAQs",
+      "category": "PLATFORM_FAQS",
+      "method": "GET",
+      "url": "/api/v1/public/faqs",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 14,
+      "passed": true,
+      "evidence": {
+        "count": 5,
+        "categories": [
+          "SANDBOXES",
+          "CERTIFICATIONS",
+          "CURRICULUM",
+          "PAYMENTS"
+        ]
+      }
+    },
+    {
+      "id": "FAQ-CATEGORY-FILTER",
+      "name": "Category Filtering on Platform FAQs",
+      "category": "PLATFORM_FAQS",
+      "method": "GET",
+      "url": "/api/v1/public/faqs?category=SANDBOXES",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 29,
+      "passed": true,
+      "evidence": {
+        "count": 1,
+        "sample": "Do I get hands-on access to realistic production sandboxes?"
+      }
+    },
+    {
+      "id": "FAQ-ADMIN-CREATE",
+      "name": "Admin Creates Platform FAQ in PostgreSQL",
+      "category": "PLATFORM_FAQS",
+      "method": "POST",
+      "url": "/api/v1/admin/faqs",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 48,
+      "passed": true,
+      "evidence": {
+        "id": 7,
+        "question": "Are all platform microservices independently deployable via Docker?"
+      }
+    },
+    {
+      "id": "FAQ-PG-PERSIST-CHECK",
+      "name": "Verify FAQ Row in PostgreSQL lms_admin_db",
+      "category": "PLATFORM_FAQS",
+      "method": "SQL",
+      "url": "lms_admin_db.cms_faqs",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 10,
+      "passed": true,
+      "evidence": {
+        "psqlRow": "Are all platform microservices independently deployable via Docker?|INFRASTRUCTURE|t"
+      }
+    },
+    {
+      "id": "FAQ-ADMIN-UPDATE",
+      "name": "Admin Updates FAQ Question Content",
+      "category": "PLATFORM_FAQS",
+      "method": "PUT",
+      "url": "/api/v1/admin/faqs/7",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 107,
+      "passed": true,
+      "evidence": {
+        "question": "Are all platform microservices independently deployable with zero downtime?"
+      }
+    },
+    {
+      "id": "FAQ-NONADMIN-REJECT",
+      "name": "Reject Non-Admin Attempt to Create FAQ",
+      "category": "PLATFORM_FAQS",
+      "method": "POST",
+      "url": "/api/v1/admin/faqs",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "durationMs": 45,
+      "passed": true,
+      "evidence": {
+        "actualStatus": 403
+      }
+    },
+    {
+      "id": "FAQ-ADMIN-DELETE",
+      "name": "Admin Deletes Test FAQ Record",
+      "category": "PLATFORM_FAQS",
+      "method": "DELETE",
+      "url": "/api/v1/admin/faqs/7",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 52,
+      "passed": true,
+      "evidence": {
+        "deletedId": 7
+      }
+    },
+    {
+      "id": "MEDIA-CLEANUP-DRYRUN",
+      "name": "Admin Executes Dry-Run Media Cleanup (Zero Deletions)",
+      "category": "MEDIA_CLEANUP",
+      "method": "POST",
+      "url": "/api/v1/admin/media/cleanup?dryRun=true&retentionHours=24",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 228,
+      "passed": true,
+      "evidence": {
+        "orphansIdentified": 1,
+        "orphansDeleted": 0,
+        "identifiedAgedFile": "test_aged_orphan_1794026327928.png",
+        "recentProtected": true,
+        "fileStillOnDisk": true
+      }
+    },
+    {
+      "id": "MEDIA-CLEANUP-EXECUTE",
+      "name": "Admin Executes Active Media Cleanup (Idempotent Deletion)",
+      "category": "MEDIA_CLEANUP",
+      "method": "POST",
+      "url": "/api/v1/admin/media/cleanup?dryRun=false&retentionHours=24",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 166,
+      "passed": true,
+      "evidence": {
+        "deletedCount": 1,
+        "bytesReclaimed": 50,
+        "agedFileDeletedOnDisk": true,
+        "recentFileRetainedOnDisk": true
+      }
+    },
+    {
+      "id": "MEDIA-CLEANUP-SECURITY",
+      "name": "Reject Non-Admin Attempt to Trigger Media Cleanup",
+      "category": "MEDIA_CLEANUP",
+      "method": "POST",
+      "url": "/api/v1/admin/media/cleanup",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "durationMs": 39,
+      "passed": true,
+      "evidence": {
+        "actualStatus": 403
+      }
+    },
+    {
+      "id": "REG-HERO-CMS",
+      "name": "Phase 1 Regression: Public Hero Snapshot Persisted",
+      "category": "REGRESSION",
+      "method": "GET",
+      "url": "/api/v1/public/landing-page/hero",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 161,
+      "passed": true,
+      "evidence": {
+        "heading": "Cloud-Native Resilience & Event Sagas 1794024221761"
+      }
+    },
+    {
+      "id": "REG-COURSE-SEARCH",
+      "name": "Phase 1 Regression: Faculty Name Filter Course Catalog",
+      "category": "REGRESSION",
+      "method": "GET",
+      "url": "/api/v1/courses/list?search=Mateo%20Silva",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 24,
+      "passed": true,
+      "evidence": {
+        "count": 10,
+        "firstCourse": "Python Full-Stack Development with Django and React"
+      }
+    },
+    {
+      "id": "REG-SITE-SETTINGS",
+      "name": "Phase 1 Regression: Dynamic Site Settings",
+      "category": "REGRESSION",
+      "method": "GET",
+      "url": "/api/v1/public/site-settings",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 16,
+      "passed": true,
+      "evidence": {}
+    }
+  ]
+}

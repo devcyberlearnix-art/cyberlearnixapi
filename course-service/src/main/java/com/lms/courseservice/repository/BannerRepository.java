@@ -18,8 +18,9 @@ public interface BannerRepository extends JpaRepository<Banner, Long> {
 
     @Query("SELECT b FROM Banner b WHERE b.deletedAt IS NULL ORDER BY b.displayOrder ASC")
     List<Banner> findAllByOrderByDisplayOrderAsc();
+ 
 
-    @Query("SELECT b FROM Banner b WHERE b.status = 'ACTIVE' " +
+    @Query("SELECT b FROM Banner b WHERE b.status = com.lms.courseservice.entity.Banner.BannerStatus.ACTIVE " +
            "AND b.deletedAt IS NULL " +
            "AND (b.startDate IS NULL OR b.startDate <= :currentTime) " +
            "AND (b.endDate IS NULL OR b.endDate >= :currentTime) " +
@@ -27,16 +28,16 @@ public interface BannerRepository extends JpaRepository<Banner, Long> {
     List<Banner> findActiveBanners(@Param("currentTime") Instant currentTime);
 
     @Query("SELECT b FROM Banner b WHERE b.id = :id " +
-           "AND b.status = 'ACTIVE' " +
+           "AND b.status = com.lms.courseservice.entity.Banner.BannerStatus.ACTIVE " +
            "AND b.deletedAt IS NULL " +
            "AND (b.startDate IS NULL OR b.startDate <= :currentTime) " +
            "AND (b.endDate IS NULL OR b.endDate >= :currentTime)")
     Optional<Banner> findActiveBannerById(@Param("id") Long id, @Param("currentTime") Instant currentTime);
 
-    @Query("SELECT b FROM Banner b WHERE b.displayOrder = :displayOrder AND b.status = 'ACTIVE' AND b.deletedAt IS NULL")
+    @Query("SELECT b FROM Banner b WHERE b.displayOrder = :displayOrder AND b.status = com.lms.courseservice.entity.Banner.BannerStatus.ACTIVE AND b.deletedAt IS NULL")
     Optional<Banner> findActiveBannerByDisplayOrder(@Param("displayOrder") Integer displayOrder);
 
-    @Query("SELECT b FROM Banner b WHERE b.targetType = :targetType AND b.status = 'ACTIVE' " +
+    @Query("SELECT b FROM Banner b WHERE b.targetType = :targetType AND b.status = com.lms.courseservice.entity.Banner.BannerStatus.ACTIVE " +
            "AND b.deletedAt IS NULL " +
            "AND (b.startDate IS NULL OR b.startDate <= :currentTime) " +
            "AND (b.endDate IS NULL OR b.endDate >= :currentTime) " +

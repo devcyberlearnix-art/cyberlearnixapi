@@ -39,8 +39,8 @@ public interface EmailChangeRequestRepository extends JpaRepository<EmailChangeR
     @Modifying
     @Query("""
         UPDATE EmailChangeRequest e
-           SET e.status = 'EXPIRED'
-         WHERE e.status = 'PENDING'
+           SET e.status = com.user.register.entity.EmailChangeRequest.Status.EXPIRED
+         WHERE e.status = com.user.register.entity.EmailChangeRequest.Status.PENDING
            AND e.expiryTime < :now
         """)
     int expireStaleRequests(@Param("now") LocalDateTime now);
@@ -52,9 +52,9 @@ public interface EmailChangeRequestRepository extends JpaRepository<EmailChangeR
     @Modifying
     @Query("""
         UPDATE EmailChangeRequest e
-           SET e.status = 'EXPIRED'
+           SET e.status = com.user.register.entity.EmailChangeRequest.Status.EXPIRED
          WHERE e.userId = :userId
-           AND e.status = 'PENDING'
+           AND e.status = com.user.register.entity.EmailChangeRequest.Status.PENDING
         """)
     int expirePendingRequestsForUser(@Param("userId") UUID userId);
 }

@@ -324,3 +324,4 @@ fs.writeFileSync(docsExportPath, JSON.stringify(exportDoc, null, 2), 'utf8');
 fs.writeFileSync(rootLegacyExportPath, JSON.stringify(exportDoc, null, 2), 'utf8');
 
 console.log('Insomnia databases and export files successfully perfected!');
+

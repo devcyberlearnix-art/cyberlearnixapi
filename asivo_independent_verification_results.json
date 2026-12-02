@@ -1,0 +1,221 @@
+{
+  "timestamp": "2026-11-06T14:50:53.511Z",
+  "gateway": "http://localhost:8079",
+  "workflows": {
+    "Workflow A": {
+      "passed": true,
+      "steps": {
+        "register": 201,
+        "otpFound": true,
+        "verify": 200,
+        "login": 200,
+        "profile": 200
+      },
+      "dataIntegrity": {
+        "singleUserCreated": true,
+        "userStatusInDb": "ACTIVE"
+      }
+    },
+    "Workflow B": {
+      "passed": true,
+      "entities": {
+        "courseId": 321,
+        "sectionId": 2777,
+        "lectureId": 17727
+      },
+      "dataIntegrity": {
+        "publishedInDb": true
+      }
+    },
+    "Workflow C": {
+      "passed": true,
+      "dataIntegrity": {
+        "singleEnrollmentInDb": true,
+        "lectureProgressCompleted": true
+      }
+    },
+    "Workflow D": {
+      "passed": true,
+      "entities": {
+        "orderId": "7f919cc8-3423-404b-b619-57cf3be6d36c",
+        "txnId": "1d23d8203c9248c8b1bf1e9b26bd20391793976676410",
+        "amount": "2624.25"
+      },
+      "dataIntegrity": {
+        "paymentStatusInDb": "SUCCESS",
+        "orderStatusInDb": "COMPLETED",
+        "callbackIdempotent": true
+      }
+    },
+    "Workflow E": {
+      "passed": true,
+      "dataIntegrity": {
+        "singleReviewRecorded": true,
+        "duplicateRejected": true
+      }
+    },
+    "Workflow F": {
+      "passed": true
+    },
+    "Workflow G": {
+      "passed": true,
+      "dataIntegrity": {
+        "recipientMatched": true,
+        "readStatusInDb": true
+      }
+    }
+  },
+  "security": {
+    "S1_StudentAdminEscalation": {
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    "S2_InstructorAdminEscalation": {
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    "S3_UnauthenticatedAccess": {
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    "S4_TamperedJwt": {
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    "S5_ExpiredJwt": {
+      "expected": 401,
+      "actual": 401,
+      "pass": true
+    },
+    "S6_DuplicateRegistration": {
+      "expected": 409,
+      "actual": 409,
+      "pass": true
+    },
+    "S7_TamperedPaymentHash": {
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    "S8_OtpReuseProtection": {
+      "expected": "410 or 400",
+      "actual": 410,
+      "pass": true
+    },
+    "S9_ForgedCallbackHash": {
+      "expected": 400,
+      "actual": 400,
+      "pass": true
+    },
+    "S10_ReviewEnrollmentEnforcement": {
+      "expected": 403,
+      "actual": 403,
+      "pass": true
+    },
+    "S11_CrossUserOrderAccess": {
+      "expected": "404 or 403",
+      "actual": 404,
+      "pass": true
+    }
+  },
+  "dataIntegrity": {},
+  "dockerHealth": {
+    "totalContainers": 17,
+    "allHealthy": true,
+    "containers": {
+      "cyberlearnix-userservice": {
+        "status": "Up About a minute (healthy)",
+        "ports": "0.0.0.0:8091->8091/tcp, [::]:8091->8091/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-notification-service": {
+        "status": "Up About a minute (healthy)",
+        "ports": "0.0.0.0:8093->8093/tcp, [::]:8093->8093/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-kafka": {
+        "status": "Up 2 minutes (healthy)",
+        "ports": "0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-apigateway": {
+        "status": "Up 57 minutes (healthy)",
+        "ports": "0.0.0.0:8079->8080/tcp, [::]:8079->8080/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-payment-service": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:8085->8085/tcp, [::]:8085->8085/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-admin-service": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:8087->8087/tcp, [::]:8087->8087/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-review-service": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:8089->8089/tcp, [::]:8089->8089/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-coupon-service": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-order-service": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:8084->8084/tcp, [::]:8084->8084/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-cart-service": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-instructor-service": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:8088->8088/tcp, [::]:8088->8088/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-wishlist-service": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:8090->8090/tcp, [::]:8090->8090/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-course-service": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:8083->8083/tcp, [::]:8083->8083/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-postgres": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:15432->5432/tcp, [::]:15432->5432/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-redis": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:6379->6379/tcp, [::]:6379->6379/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-zookeeper": {
+        "status": "Up About an hour (healthy)",
+        "ports": "0.0.0.0:2181->2181/tcp, [::]:2181->2181/tcp",
+        "healthy": true
+      },
+      "cyberlearnix-mailhog": {
+        "status": "Up About an hour",
+        "ports": "0.0.0.0:1025->1025/tcp, [::]:1025->1025/tcp, 0.0.0.0:8025->8025/tcp, [::]:8025->8025/tcp",
+        "healthy": true
+      }
+    }
+  },
+  "portDiagnostics": {
+    "port8080": "Not bound",
+    "port8079": "TCP    0.0.0.0:8079           0.0.0.0:0              FIN_WAIT_1      27256"
+  }
+}

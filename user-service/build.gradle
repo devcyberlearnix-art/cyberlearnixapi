@@ -23,8 +23,13 @@ dependencies {
     // Security
     implementation 'org.springframework.boot:spring-boot-starter-security'
 
-    // JPA
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    // Spring Data JPA (Exclude Hibernate ORM)
+    implementation('org.springframework.boot:spring-boot-starter-data-jpa') {
+        exclude group: 'org.hibernate.orm', module: 'hibernate-core'
+    }
+
+    // EclipseLink Jakarta Persistence Provider (EclipseLink 4.0.4 for Jakarta Persistence 3.1)
+    implementation 'org.eclipse.persistence:org.eclipse.persistence.jpa:4.0.4'
 
     // PostgreSQL
     runtimeOnly "org.postgresql:postgresql:${postgresqlVersion}"

@@ -56,6 +56,10 @@ public class CacheConfig {
                 defaultConfig.serializeValuesWith(RedisSerializationContext.SerializationPair
                         .fromSerializer(new Jackson2JsonRedisSerializer<>(CourseDetailsDTO.class))));
 
+        cacheConfigurations.put("courseCurriculum",
+                defaultConfig.serializeValuesWith(RedisSerializationContext.SerializationPair
+                        .fromSerializer(new Jackson2JsonRedisSerializer<>(CourseDetailsDTO.CourseCurriculumDTO.class))));
+
         return RedisCacheManager.builder(connectionFactory)
                 .cacheDefaults(defaultConfig)
                 .withInitialCacheConfigurations(cacheConfigurations)

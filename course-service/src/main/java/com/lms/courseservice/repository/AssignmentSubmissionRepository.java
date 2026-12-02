@@ -26,12 +26,12 @@ public interface AssignmentSubmissionRepository extends JpaRepository<Assignment
     @Query("SELECT COUNT(asub) FROM AssignmentSubmission asub WHERE asub.studentId = :studentId")
     long countByStudentId(@Param("studentId") UUID studentId);
 
-    @Query("SELECT COUNT(asub) FROM AssignmentSubmission asub WHERE asub.studentId = :studentId AND asub.status = 'SUBMITTED'")
+    @Query("SELECT COUNT(asub) FROM AssignmentSubmission asub WHERE asub.studentId = :studentId AND asub.status = com.lms.courseservice.entity.AssignmentSubmission.SubmissionStatus.SUBMITTED")
     long countSubmittedByStudentId(@Param("studentId") UUID studentId);
 
-    @Query("SELECT COUNT(asub) FROM AssignmentSubmission asub WHERE asub.studentId = :studentId AND asub.status = 'GRADED'")
+    @Query("SELECT COUNT(asub) FROM AssignmentSubmission asub WHERE asub.studentId = :studentId AND asub.status = com.lms.courseservice.entity.AssignmentSubmission.SubmissionStatus.GRADED")
     long countGradedByStudentId(@Param("studentId") UUID studentId);
 
-    @Query("SELECT COUNT(asub) FROM AssignmentSubmission asub WHERE asub.studentId = :studentId AND asub.status = 'DRAFT'")
+    @Query("SELECT COUNT(asub) FROM AssignmentSubmission asub WHERE asub.studentId = :studentId AND asub.status = com.lms.courseservice.entity.AssignmentSubmission.SubmissionStatus.DRAFT")
     long countPendingByStudentId(@Param("studentId") UUID studentId);
 }

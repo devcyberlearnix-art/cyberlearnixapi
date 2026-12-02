@@ -33,7 +33,7 @@ public class CourseSearchControllerIT {
                 .param("q", "sec")
                 .contentType(MediaType.APPLICATION_JSON))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").greaterThanOrEqualTo(1))
+                .andExpect(jsonPath("$.length()").value(org.hamcrest.Matchers.greaterThanOrEqualTo(1)))
                 .andExpect(jsonPath("$[0].type").exists())
                 .andExpect(jsonPath("$[0].value").exists());
     }

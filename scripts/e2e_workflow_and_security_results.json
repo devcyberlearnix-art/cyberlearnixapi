@@ -1,0 +1,118 @@
+{
+  "timestamp": "2026-11-05T18:07:06.277Z",
+  "allWorkflowsPassed": true,
+  "allSecurityPassed": true,
+  "workflowResults": {
+    "Workflow A (Registration, OTP, Login, Profile)": {
+      "passed": true,
+      "steps": {
+        "register": 201,
+        "otpExtracted": true,
+        "verifyEmail": 200,
+        "login": 200,
+        "profile": 200
+      }
+    },
+    "Workflow B (Instructor Authoring & Publishing)": {
+      "passed": true,
+      "steps": {
+        "dashboard": 404,
+        "createCourse": 200,
+        "createSection": 200,
+        "createLecture": 200,
+        "publish": 200
+      }
+    },
+    "Workflow C (Discovery, Enrollment, Progress, Resume)": {
+      "passed": true,
+      "steps": {
+        "discovery": 200,
+        "details": 200,
+        "enrollment": 200,
+        "progressStart": 200,
+        "progressComplete": 200,
+        "resume": 200
+      }
+    },
+    "Workflow D (Wishlist, Cart, Coupon, Order, Payment)": {
+      "passed": true,
+      "steps": {
+        "wishlistAdd": 201,
+        "wishlistGet": 200,
+        "cartAdd": 201,
+        "cartGet": 200,
+        "couponApply": 200,
+        "orderCreate": 200,
+        "paymentCreate": 200
+      }
+    },
+    "Workflow E (Review Creation & Rating Summary)": {
+      "passed": true,
+      "steps": {
+        "reviewPost": 201,
+        "summaryGet": 200
+      }
+    },
+    "Workflow F (Admin Governance)": {
+      "passed": true,
+      "steps": {
+        "profile": 200,
+        "reports": 200,
+        "users": 200,
+        "courses": 200,
+        "banners": 200,
+        "bannerCreate": 201
+      }
+    },
+    "Workflow G (Notification Creation, Retrieval & Read)": {
+      "passed": true,
+      "steps": {
+        "create": 201,
+        "retrieve": 200,
+        "markRead": 200
+      }
+    }
+  },
+  "securityResults": {
+    "Student accessing Admin APIs": {
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    "Instructor accessing Unauthorized Admin APIs": {
+      "expected": 403,
+      "actual": 403,
+      "passed": true
+    },
+    "Unauthenticated access to protected APIs": {
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    "Invalid JWT handling": {
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    "Expired JWT handling": {
+      "expected": 401,
+      "actual": 401,
+      "passed": true
+    },
+    "Duplicate registration protection": {
+      "expected": 409,
+      "actual": 409,
+      "passed": true
+    },
+    "Payment signature validation": {
+      "expected": "400 or 401",
+      "actual": 400,
+      "passed": true
+    },
+    "OTP reuse protection": {
+      "expected": "400, 409, or 410",
+      "actual": 410,
+      "passed": true
+    }
+  }
+}

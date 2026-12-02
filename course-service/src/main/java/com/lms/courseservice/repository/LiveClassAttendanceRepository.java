@@ -24,25 +24,25 @@ public interface LiveClassAttendanceRepository extends JpaRepository<LiveClassAt
     @Query("SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId")
     long countByLiveClassId(@Param("liveClassId") Long liveClassId);
 
-    @Query("SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = 'JOINED'")
+    @Query("SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.JOINED")
     long countCurrentlyJoined(@Param("liveClassId") Long liveClassId);
 
-    @Query("SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = 'ATTENDED'")
+    @Query("SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.ATTENDED")
     long countAttended(@Param("liveClassId") Long liveClassId);
 
-    @Query("SELECT SUM(lca.durationSeconds) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = 'ATTENDED'")
+    @Query("SELECT SUM(lca.durationSeconds) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.ATTENDED")
     Long sumDurationSeconds(@Param("liveClassId") Long liveClassId);
 
-    @Query("SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = 'ABSENT'")
+    @Query("SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.ABSENT")
     long countAbsent(@Param("liveClassId") Long liveClassId);
 
     @Query("SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.studentId = :studentId")
     long countByStudentId(@Param("studentId") UUID studentId);
 
-    @Query("SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.studentId = :studentId AND lca.status = 'ATTENDED'")
+    @Query("SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.studentId = :studentId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.ATTENDED")
     long countAttendedByStudentId(@Param("studentId") UUID studentId);
 
-    @Query("SELECT SUM(lca.durationSeconds) FROM LiveClassAttendance lca WHERE lca.studentId = :studentId AND lca.status = 'ATTENDED'")
+    @Query("SELECT SUM(lca.durationSeconds) FROM LiveClassAttendance lca WHERE lca.studentId = :studentId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.ATTENDED")
     Long sumDurationSecondsByStudentId(@Param("studentId") UUID studentId);
 
     @Query("SELECT COUNT(DISTINCT lca.liveClassId) FROM LiveClassAttendance lca WHERE lca.studentId = :studentId")

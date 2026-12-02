@@ -1,6 +1,7 @@
 package com.lms.courseservice.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -13,6 +14,7 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
+@JsonIgnoreProperties(ignoreUnknown = true)
 public class Section {
 
     @Id
@@ -20,6 +22,9 @@ public class Section {
     private Long id;
 
     private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
 
     private Integer orderIndex;
 

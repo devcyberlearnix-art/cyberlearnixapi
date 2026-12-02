@@ -17,7 +17,7 @@ public class Admin {
     @Id
     private UUID id;
 
-        @PrePersist
+    @PrePersist
     public void onPrePersist() {
         if (id == null) {
             id = UUID.randomUUID();
@@ -43,18 +43,20 @@ public class Admin {
     private String role; // MAIN_ADMIN or SUB_ADMIN
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "admin_type", nullable = false)
     @Builder.Default
     private AdminType adminType = AdminType.SUB_ADMIN;
 
     @Enumerated(EnumType.STRING)
+    @Column(name = "assigned_service")
     private AssignedService assignedService;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
+    @Column(name = "approval_status", nullable = false)
     @Builder.Default
     private AdminApprovalStatus approvalStatus = AdminApprovalStatus.PENDING;
 
+    @Column(name = "approved_by")
     private UUID approvedBy;
 
     @Column(nullable = false)
@@ -62,19 +64,19 @@ public class Admin {
     private boolean verified = false; // default false
 
     // Plain text fields
-    @Column(nullable = false)
+    @Column(name = "first_name", nullable = false)
     private String firstName;
 
-    @Column(nullable = false)
+    @Column(name = "last_name", nullable = false)
     private String lastName;
 
-    @Column(length = 500)
+    @Column(name = "profile_photo", length = 500)
     private String profilePhoto;
 
-    @Column(length = 500)
+    @Column(name = "cover_photo", length = 500)
     private String coverPhoto;
 
-    @Column(length = 10)
+    @Column(name = "preferred_language", length = 10)
     private String preferredLanguage;
 
     @Column(length = 50)
@@ -86,42 +88,43 @@ public class Admin {
     @Column(length = 50)
     private String country;
 
-    @Column(nullable = false)
+    @Column(name = "mobile_number", nullable = false)
     private String mobileNumber;
 
-    @Column(nullable = false)
+    @Column(name = "alternate_mobile_number", nullable = false)
     private String alternateMobileNumber;
 
     // OTP for email verification
     @Column
     private String otp;
 
-    @Column
+    @Column(name = "otp_expiry")
     private LocalDateTime otpExpiry;
 
     // Track remaining OTP attempts (default 3)
-    @Column(nullable = false)
+    @Column(name = "otp_attempts", nullable = false)
     @Builder.Default
     private int otpAttempts = 3;
 
     // Block OTP input if exceeded attempts
-    @Column(nullable = false)
+    @Column(name = "otp_blocked", nullable = false)
     @Builder.Default
     private boolean otpBlocked = false;
 
     // Track last OTP sent time to control resend
-    @Column
+    @Column(name = "last_otp_sent_at")
     private LocalDateTime lastOtpSentAt;
 
+    @Column(name = "failed_password_attempts")
     @Builder.Default
     private Integer failedPasswordAttempts = 0;
 
-    @Column
+    @Column(name = "locked_until")
     private LocalDateTime lockedUntil;
 
-    @Column(updatable = false, nullable = false)
+    @Column(name = "created_at", updatable = false, nullable = false)
     private LocalDateTime createdAt;
 
-    @Column
+    @Column(name = "updated_at")
     private LocalDateTime updatedAt;
 }

@@ -1,0 +1,254 @@
+{
+  "admin-service": {
+    "serviceName": "admin-service",
+    "appName": "admin-service",
+    "port": "8087",
+    "contextPath": "",
+    "dbUrl": "jdbc:h2:mem:testdb",
+    "propertyFiles": [
+      "admin-service\\src\\main\\resources\\application-localtest.properties",
+      "admin-service\\src\\main\\resources\\application.properties",
+      "admin-service\\src\\test\\resources\\application.properties"
+    ],
+    "controllers": [
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\AdminBannerController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\AdminController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\AdminCourseController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\AdminEmailChangeController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\AdminOrderController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\AdminPasswordChangeController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\AdminPaymentController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\AdminReportController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\AdminReviewController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\AdminUserController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\cms\\CmsAuxiliaryAdminController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\cms\\CmsHeroAdminController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\cms\\CmsLandingPageAdminController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\cms\\CmsNavigationAdminController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\cms\\CmsPublicController.java",
+      "admin-service\\src\\main\\java\\com\\example\\admin\\controller\\cms\\CmsSectionAdminController.java"
+    ],
+    "controllerCount": 16
+  },
+  "api-gateway": {
+    "serviceName": "api-gateway",
+    "appName": "api-gateway",
+    "port": "unknown",
+    "contextPath": "",
+    "dbUrl": "",
+    "propertyFiles": [
+      "api-gateway\\src\\main\\resources\\application-local.yml",
+      "api-gateway\\src\\main\\resources\\application-localtest.properties",
+      "api-gateway\\src\\main\\resources\\application-production.yml",
+      "api-gateway\\src\\main\\resources\\application.yml",
+      "api-gateway\\src\\test\\resources\\application-test.yml"
+    ],
+    "controllers": [
+      "api-gateway\\src\\main\\java\\com\\swachvega\\apigateway\\controller\\SessionManagementController.java"
+    ],
+    "controllerCount": 1
+  },
+  "cart-service": {
+    "serviceName": "cart-service",
+    "appName": "cart-service",
+    "port": "8081",
+    "contextPath": "",
+    "dbUrl": "${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:15432}/${DB_NAME:lms_cart_db}}",
+    "propertyFiles": [
+      "cart-service\\src\\main\\resources\\application.properties"
+    ],
+    "controllers": [
+      "cart-service\\src\\main\\java\\com\\lms\\cart_service\\controller\\CartController.java"
+    ],
+    "controllerCount": 1
+  },
+  "coupon-service": {
+    "serviceName": "coupon-service",
+    "appName": "coupon-service",
+    "port": "8082",
+    "contextPath": "",
+    "dbUrl": "${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:15432}/${DB_NAME:lms_coupon_db}}",
+    "propertyFiles": [
+      "coupon-service\\src\\main\\resources\\application.properties"
+    ],
+    "controllers": [
+      "coupon-service\\src\\main\\java\\com\\lms\\coupon_service\\controller\\CouponController.java"
+    ],
+    "controllerCount": 1
+  },
+  "course-service": {
+    "serviceName": "course-service",
+    "appName": "course-service",
+    "port": "8083",
+    "contextPath": "",
+    "dbUrl": "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL",
+    "propertyFiles": [
+      "course-service\\src\\main\\resources\\application-localtest.properties",
+      "course-service\\src\\main\\resources\\application.properties",
+      "course-service\\src\\test\\resources\\application-test.properties"
+    ],
+    "controllers": [
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\AssignmentController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\BannerController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\CertificateController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\CloudinaryController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\CourseContentController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\CourseController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\CourseDetailsController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\CourseFAQController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\CourseMaterialsController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\CoursePreviewController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\CourseRequirementsController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\CourseSearchController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\CurriculumController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\DashboardController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\EnrollmentController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\LearningOutcomesController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\LectureController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\LiveClassAttendanceController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\LiveClassController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\ProgressController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\PublicBannerController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\QuizAttemptController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\QuizController.java",
+      "course-service\\src\\main\\java\\com\\lms\\courseservice\\controller\\SectionController.java"
+    ],
+    "controllerCount": 24
+  },
+  "instructor-service": {
+    "serviceName": "instructor-service",
+    "appName": "instructorservice",
+    "port": "8088",
+    "contextPath": "",
+    "dbUrl": "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL",
+    "propertyFiles": [
+      "instructor-service\\src\\main\\resources\\application.properties",
+      "instructor-service\\src\\test\\resources\\application-test.properties"
+    ],
+    "controllers": [
+      "instructor-service\\src\\main\\java\\com\\example\\instructorservice\\controller\\AnnouncementController.java",
+      "instructor-service\\src\\main\\java\\com\\example\\instructorservice\\controller\\ContentController.java",
+      "instructor-service\\src\\main\\java\\com\\example\\instructorservice\\controller\\CourseController.java",
+      "instructor-service\\src\\main\\java\\com\\example\\instructorservice\\controller\\CourseMessageController.java",
+      "instructor-service\\src\\main\\java\\com\\example\\instructorservice\\controller\\DashboardController.java",
+      "instructor-service\\src\\main\\java\\com\\example\\instructorservice\\controller\\ModuleController.java",
+      "instructor-service\\src\\main\\java\\com\\example\\instructorservice\\controller\\PublicCourseController.java"
+    ],
+    "controllerCount": 7
+  },
+  "notification-service": {
+    "serviceName": "notification-service",
+    "appName": "notification-service",
+    "port": "unknown",
+    "contextPath": "",
+    "dbUrl": "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL",
+    "propertyFiles": [
+      "notification-service\\src\\main\\resources\\application.properties",
+      "notification-service\\src\\test\\resources\\application-test.properties"
+    ],
+    "controllers": [
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\AdminNotificationController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\AnnouncementController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\AssignmentReminderController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\CertificateNotifyController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\CourseNotificationController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\DeviceTokenController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\InstructorNotificationController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\LiveClassReminderController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\NotificationController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\NotificationSettingsController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\PreferenceController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\PushNotificationController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\ReminderController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\SecurityVerificationController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\SystemController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\TemplateController.java",
+      "notification-service\\src\\main\\java\\com\\example\\notification\\controller\\UserNotificationController.java"
+    ],
+    "controllerCount": 17
+  },
+  "order-service": {
+    "serviceName": "order-service",
+    "appName": "order-service",
+    "port": "8084",
+    "contextPath": "",
+    "dbUrl": "${SPRING_DATASOURCE_URL:jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:15432}/${DB_NAME:lms_order_db}}",
+    "propertyFiles": [
+      "order-service\\src\\main\\resources\\application.properties"
+    ],
+    "controllers": [
+      "order-service\\src\\main\\java\\com\\lms\\orderservice\\controller\\OrderController.java"
+    ],
+    "controllerCount": 1
+  },
+  "payment-service": {
+    "serviceName": "payment-service",
+    "appName": "payment-service",
+    "port": "8085",
+    "contextPath": "",
+    "dbUrl": "jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;MODE=PostgreSQL",
+    "propertyFiles": [
+      "payment-service\\src\\main\\resources\\application.properties",
+      "payment-service\\src\\test\\resources\\application-test.properties"
+    ],
+    "controllers": [
+      "payment-service\\src\\main\\java\\com\\lms\\paymentservice\\controller\\PaymentController.java",
+      "payment-service\\src\\main\\java\\com\\lms\\paymentservice\\controller\\TestCourseController.java"
+    ],
+    "controllerCount": 2
+  },
+  "review-service": {
+    "serviceName": "review-service",
+    "appName": "review-service",
+    "port": "unknown",
+    "contextPath": "",
+    "dbUrl": "jdbc:h2:file:C:/temp/lms_review_h2;AUTO_SERVER=TRUE;MODE=PostgreSQL",
+    "propertyFiles": [
+      "review-service\\src\\main\\resources\\application-localtest.properties",
+      "review-service\\src\\main\\resources\\application.yml"
+    ],
+    "controllers": [
+      "review-service\\src\\main\\java\\com\\lms\\review\\controller\\AdminReviewController.java",
+      "review-service\\src\\main\\java\\com\\lms\\review\\controller\\ReviewController.java"
+    ],
+    "controllerCount": 2
+  },
+  "user-service": {
+    "serviceName": "user-service",
+    "appName": "userservice",
+    "port": "8091",
+    "contextPath": "",
+    "dbUrl": "jdbc:h2:mem:testdb",
+    "propertyFiles": [
+      "user-service\\src\\main\\resources\\application-localtest.properties",
+      "user-service\\src\\main\\resources\\application.properties",
+      "user-service\\src\\test\\resources\\application.properties"
+    ],
+    "controllers": [
+      "user-service\\src\\main\\java\\com\\user\\register\\controller\\AdminInstructorController.java",
+      "user-service\\src\\main\\java\\com\\user\\register\\controller\\EmailChangeController.java",
+      "user-service\\src\\main\\java\\com\\user\\register\\controller\\InstructorController.java",
+      "user-service\\src\\main\\java\\com\\user\\register\\controller\\InstructorProfileController.java",
+      "user-service\\src\\main\\java\\com\\user\\register\\controller\\PasswordChangeController.java",
+      "user-service\\src\\main\\java\\com\\user\\register\\controller\\RegistrationController.java",
+      "user-service\\src\\main\\java\\com\\user\\register\\controller\\SessionController.java",
+      "user-service\\src\\main\\java\\com\\user\\register\\controller\\UnifiedAuthenticationController.java",
+      "user-service\\src\\main\\java\\com\\user\\register\\controller\\UserController.java"
+    ],
+    "controllerCount": 9
+  },
+  "wishlist-service": {
+    "serviceName": "wishlist-service",
+    "appName": "wishlist-service",
+    "port": "unknown",
+    "contextPath": "",
+    "dbUrl": "",
+    "propertyFiles": [
+      "wishlist-service\\src\\main\\resources\\application.yaml"
+    ],
+    "controllers": [
+      "wishlist-service\\src\\main\\java\\com\\lms\\wishlist_service\\controller\\WishlistController.java"
+    ],
+    "controllerCount": 1
+  }
+}

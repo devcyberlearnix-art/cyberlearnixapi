@@ -1,0 +1,872 @@
+{
+  "course-service": {
+    "hibernateImports": [],
+    "hibernateProperties": [],
+    "entities": [
+      "Assignment.java",
+      "AssignmentSubmission.java",
+      "Banner.java",
+      "Certificate.java",
+      "CertificateRevocation.java",
+      "CertificateSequence.java",
+      "Course.java",
+      "CourseFAQ.java",
+      "CourseMaterials.java",
+      "CoursePreview.java",
+      "CourseRequirements.java",
+      "DiscussionReply.java",
+      "DiscussionUpvote.java",
+      "Enrollment.java",
+      "LearningOutcomes.java",
+      "Lecture.java",
+      "LectureDiscussion.java",
+      "LectureProgress.java",
+      "LiveClass.java",
+      "LiveClassAttendance.java",
+      "Option.java",
+      "Question.java",
+      "Quiz.java",
+      "QuizAnswer.java",
+      "QuizAttempt.java",
+      "Section.java"
+    ],
+    "uuidFields": [
+      {
+        "file": "Assignment.java",
+        "line": 53,
+        "text": "private UUID createdBy;"
+      },
+      {
+        "file": "AssignmentSubmission.java",
+        "line": 26,
+        "text": "private UUID studentId;"
+      },
+      {
+        "file": "AssignmentSubmission.java",
+        "line": 50,
+        "text": "private UUID gradedBy;"
+      },
+      {
+        "file": "Certificate.java",
+        "line": 38,
+        "text": "private UUID studentId;"
+      },
+      {
+        "file": "CertificateRevocation.java",
+        "line": 29,
+        "text": "private UUID studentId;"
+      },
+      {
+        "file": "CertificateRevocation.java",
+        "line": 41,
+        "text": "private UUID revokedBy;"
+      },
+      {
+        "file": "Course.java",
+        "line": 40,
+        "text": "private UUID instructorId;"
+      },
+      {
+        "file": "Enrollment.java",
+        "line": 25,
+        "text": "private UUID studentId;"
+      },
+      {
+        "file": "LectureProgress.java",
+        "line": 25,
+        "text": "private UUID studentId;"
+      },
+      {
+        "file": "LiveClass.java",
+        "line": 36,
+        "text": "private UUID instructorId;"
+      },
+      {
+        "file": "LiveClassAttendance.java",
+        "line": 35,
+        "text": "private UUID studentId;"
+      },
+      {
+        "file": "Quiz.java",
+        "line": 55,
+        "text": "private UUID createdBy;"
+      },
+      {
+        "file": "QuizAttempt.java",
+        "line": 26,
+        "text": "private UUID studentId;"
+      }
+    ],
+    "customQueries": [
+      {
+        "file": "AssignmentRepository.java",
+        "line": 25,
+        "text": "@Query(\"SELECT COUNT(a) FROM Assignment a WHERE a.courseId IN :courseIds AND a.status = com.lms.courseservice.entity.Assignment.AssignmentStatus.PUBLISHED\")"
+      },
+      {
+        "file": "AssignmentSubmissionRepository.java",
+        "line": 26,
+        "text": "@Query(\"SELECT COUNT(asub) FROM AssignmentSubmission asub WHERE asub.studentId = :studentId\")"
+      },
+      {
+        "file": "AssignmentSubmissionRepository.java",
+        "line": 29,
+        "text": "@Query(\"SELECT COUNT(asub) FROM AssignmentSubmission asub WHERE asub.studentId = :studentId AND asub.status = com.lms.courseservice.entity.AssignmentSubmission.SubmissionStatus.SUBMITTED\")"
+      },
+      {
+        "file": "AssignmentSubmissionRepository.java",
+        "line": 32,
+        "text": "@Query(\"SELECT COUNT(asub) FROM AssignmentSubmission asub WHERE asub.studentId = :studentId AND asub.status = com.lms.courseservice.entity.AssignmentSubmission.SubmissionStatus.GRADED\")"
+      },
+      {
+        "file": "AssignmentSubmissionRepository.java",
+        "line": 35,
+        "text": "@Query(\"SELECT COUNT(asub) FROM AssignmentSubmission asub WHERE asub.studentId = :studentId AND asub.status = com.lms.courseservice.entity.AssignmentSubmission.SubmissionStatus.DRAFT\")"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 19,
+        "text": "@Query(\"SELECT b FROM Banner b WHERE b.deletedAt IS NULL ORDER BY b.displayOrder ASC\")"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 23,
+        "text": "@Query(\"SELECT b FROM Banner b WHERE b.status = com.lms.courseservice.entity.Banner.BannerStatus.ACTIVE \" +"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 30,
+        "text": "@Query(\"SELECT b FROM Banner b WHERE b.id = :id \" +"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 37,
+        "text": "@Query(\"SELECT b FROM Banner b WHERE b.displayOrder = :displayOrder AND b.status = com.lms.courseservice.entity.Banner.BannerStatus.ACTIVE AND b.deletedAt IS NULL\")"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 40,
+        "text": "@Query(\"SELECT b FROM Banner b WHERE b.targetType = :targetType AND b.status = com.lms.courseservice.entity.Banner.BannerStatus.ACTIVE \" +"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 49,
+        "text": "@Query(\"UPDATE Banner b SET b.impressions = COALESCE(b.impressions, 0) + 1, b.lastImpressionAt = :timestamp WHERE b.id = :bannerId\")"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 53,
+        "text": "@Query(\"UPDATE Banner b SET b.clicks = COALESCE(b.clicks, 0) + 1, b.lastClickAt = :timestamp WHERE b.id = :bannerId\")"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 57,
+        "text": "@Query(\"UPDATE Banner b SET b.conversions = COALESCE(b.conversions, 0) + 1 WHERE b.id = :bannerId\")"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 60,
+        "text": "@Query(\"SELECT CASE WHEN COUNT(b) > 0 THEN true ELSE false END FROM Banner b \" +"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 64,
+        "text": "@Query(\"SELECT CASE WHEN COUNT(b) > 0 THEN true ELSE false END FROM Banner b \" +"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 68,
+        "text": "@Query(\"SELECT COALESCE(MAX(b.displayOrder), 0) FROM Banner b WHERE b.deletedAt IS NULL\")"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 71,
+        "text": "@Query(\"SELECT b FROM Banner b WHERE b.deletedAt IS NOT NULL ORDER BY b.deletedAt DESC\")"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 74,
+        "text": "@Query(\"SELECT b FROM Banner b WHERE b.id = :id AND b.deletedAt IS NOT NULL\")"
+      },
+      {
+        "file": "BannerRepository.java",
+        "line": 78,
+        "text": "@Query(\"UPDATE Banner b SET b.deletedAt = NULL, b.deletedBy = NULL WHERE b.id = :bannerId\")"
+      },
+      {
+        "file": "CourseRepository.java",
+        "line": 21,
+        "text": "@Query(\"UPDATE Course c SET c.viewCount = COALESCE(c.viewCount, 0) + 1 WHERE c.id = :courseId\")"
+      },
+      {
+        "file": "CourseRepository.java",
+        "line": 25,
+        "text": "@Query(\"UPDATE Course c SET c.searchCount = COALESCE(c.searchCount, 0) + 1, c.viewCount = COALESCE(c.viewCount, 0) + 1 WHERE c.id = :courseId\")"
+      },
+      {
+        "file": "CourseRepository.java",
+        "line": 28,
+        "text": "@Query(\"SELECT c FROM Course c WHERE c.status = :status \" +"
+      },
+      {
+        "file": "CourseRepository.java",
+        "line": 53,
+        "text": "@Query(\"SELECT c FROM Course c WHERE c.status = :status \" +"
+      },
+      {
+        "file": "CourseRepository.java",
+        "line": 78,
+        "text": "@Query(value ="
+      },
+      {
+        "file": "LectureDiscussionRepository.java",
+        "line": 23,
+        "text": "@Query(\"SELECT d FROM LectureDiscussion d WHERE d.courseId = :courseId AND d.isDeleted = false \" +"
+      },
+      {
+        "file": "LectureRepository.java",
+        "line": 16,
+        "text": "@Query(\"\"\""
+      },
+      {
+        "file": "LectureRepository.java",
+        "line": 23,
+        "text": "@Query(\"\"\""
+      },
+      {
+        "file": "LiveClassAttendanceRepository.java",
+        "line": 24,
+        "text": "@Query(\"SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId\")"
+      },
+      {
+        "file": "LiveClassAttendanceRepository.java",
+        "line": 27,
+        "text": "@Query(\"SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.JOINED\")"
+      },
+      {
+        "file": "LiveClassAttendanceRepository.java",
+        "line": 30,
+        "text": "@Query(\"SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.ATTENDED\")"
+      },
+      {
+        "file": "LiveClassAttendanceRepository.java",
+        "line": 33,
+        "text": "@Query(\"SELECT SUM(lca.durationSeconds) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.ATTENDED\")"
+      },
+      {
+        "file": "LiveClassAttendanceRepository.java",
+        "line": 36,
+        "text": "@Query(\"SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.liveClassId = :liveClassId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.ABSENT\")"
+      },
+      {
+        "file": "LiveClassAttendanceRepository.java",
+        "line": 39,
+        "text": "@Query(\"SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.studentId = :studentId\")"
+      },
+      {
+        "file": "LiveClassAttendanceRepository.java",
+        "line": 42,
+        "text": "@Query(\"SELECT COUNT(lca) FROM LiveClassAttendance lca WHERE lca.studentId = :studentId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.ATTENDED\")"
+      },
+      {
+        "file": "LiveClassAttendanceRepository.java",
+        "line": 45,
+        "text": "@Query(\"SELECT SUM(lca.durationSeconds) FROM LiveClassAttendance lca WHERE lca.studentId = :studentId AND lca.status = com.lms.courseservice.entity.LiveClassAttendance.AttendanceStatus.ATTENDED\")"
+      },
+      {
+        "file": "LiveClassAttendanceRepository.java",
+        "line": 48,
+        "text": "@Query(\"SELECT COUNT(DISTINCT lca.liveClassId) FROM LiveClassAttendance lca WHERE lca.studentId = :studentId\")"
+      },
+      {
+        "file": "LiveClassRepository.java",
+        "line": 21,
+        "text": "@Query(\"SELECT lc FROM LiveClass lc WHERE lc.courseId = :courseId AND lc.scheduledStartTime > :now ORDER BY lc.scheduledStartTime ASC\")"
+      },
+      {
+        "file": "LiveClassRepository.java",
+        "line": 24,
+        "text": "@Query(\"SELECT lc FROM LiveClass lc WHERE lc.sectionId = :sectionId AND lc.scheduledStartTime > :now ORDER BY lc.scheduledStartTime ASC\")"
+      },
+      {
+        "file": "LiveClassRepository.java",
+        "line": 29,
+        "text": "@Query(\"SELECT lc FROM LiveClass lc WHERE lc.instructorId = :instructorId AND lc.scheduledStartTime > :now ORDER BY lc.scheduledStartTime ASC\")"
+      },
+      {
+        "file": "LiveClassRepository.java",
+        "line": 38,
+        "text": "@Query(\"SELECT COUNT(lc) FROM LiveClass lc WHERE lc.courseId = :courseId AND lc.scheduledStartTime BETWEEN :startTime AND :endTime\")"
+      },
+      {
+        "file": "LiveClassRepository.java",
+        "line": 43,
+        "text": "@Query(\"SELECT COUNT(lc) FROM LiveClass lc WHERE lc.courseId IN :courseIds\")"
+      },
+      {
+        "file": "QuizAttemptRepository.java",
+        "line": 26,
+        "text": "@Query(\"SELECT COUNT(qa) FROM QuizAttempt qa WHERE qa.studentId = :studentId\")"
+      },
+      {
+        "file": "QuizAttemptRepository.java",
+        "line": 29,
+        "text": "@Query(\"SELECT AVG(qa.percentage) FROM QuizAttempt qa WHERE qa.studentId = :studentId AND qa.percentage IS NOT NULL\")"
+      },
+      {
+        "file": "QuizAttemptRepository.java",
+        "line": 32,
+        "text": "@Query(\"SELECT COUNT(qa) FROM QuizAttempt qa WHERE qa.studentId = :studentId AND qa.passed = true\")"
+      },
+      {
+        "file": "QuizAttemptRepository.java",
+        "line": 35,
+        "text": "@Query(\"SELECT COUNT(qa) FROM QuizAttempt qa WHERE qa.studentId = :studentId AND qa.passed = false\")"
+      },
+      {
+        "file": "SectionRepository.java",
+        "line": 13,
+        "text": "@Query(\"SELECT s FROM Section s LEFT JOIN FETCH s.lectures WHERE s.course.id = :courseId ORDER BY s.orderIndex\")"
+      }
+    ],
+    "converters": [
+      {
+        "file": "SafeInstantConverter.java",
+        "line": 8,
+        "text": "@Converter(autoApply = true)"
+      },
+      {
+        "file": "SafeUuidConverter.java",
+        "line": 7,
+        "text": "@Converter(autoApply = true)"
+      }
+    ]
+  },
+  "user-service": {
+    "hibernateImports": [],
+    "hibernateProperties": [],
+    "entities": [
+      "AuditLog.java",
+      "EmailChangeAuditLog.java",
+      "EmailChangeRequest.java",
+      "InstructorApplication.java",
+      "PasswordHistory.java",
+      "PasswordOtp.java",
+      "User.java",
+      "UserSession.java"
+    ],
+    "uuidFields": [
+      {
+        "file": "AuditLog.java",
+        "line": 25,
+        "text": "private UUID userIdSnapshot;"
+      },
+      {
+        "file": "EmailChangeAuditLog.java",
+        "line": 33,
+        "text": "private UUID userId;"
+      },
+      {
+        "file": "EmailChangeRequest.java",
+        "line": 34,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "EmailChangeRequest.java",
+        "line": 38,
+        "text": "private UUID userId;"
+      },
+      {
+        "file": "InstructorApplication.java",
+        "line": 19,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "InstructorApplication.java",
+        "line": 22,
+        "text": "private UUID userId;"
+      },
+      {
+        "file": "PasswordHistory.java",
+        "line": 29,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "PasswordHistory.java",
+        "line": 32,
+        "text": "private UUID userId;"
+      },
+      {
+        "file": "PasswordOtp.java",
+        "line": 29,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "PasswordOtp.java",
+        "line": 32,
+        "text": "private UUID userId;"
+      },
+      {
+        "file": "User.java",
+        "line": 23,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "UserSession.java",
+        "line": 20,
+        "text": "private UUID id;"
+      }
+    ],
+    "customQueries": [
+      {
+        "file": "EmailChangeRequestRepository.java",
+        "line": 40,
+        "text": "@Query(\"\"\""
+      },
+      {
+        "file": "EmailChangeRequestRepository.java",
+        "line": 53,
+        "text": "@Query(\"\"\""
+      },
+      {
+        "file": "InstructorApplicationRepository.java",
+        "line": 22,
+        "text": "@Query(\"SELECT a FROM InstructorApplication a WHERE a.id = :id\")"
+      },
+      {
+        "file": "PasswordHistoryRepository.java",
+        "line": 16,
+        "text": "@Query(\"SELECT ph FROM PasswordHistory ph WHERE ph.userId = :userId ORDER BY ph.createdAt DESC\")"
+      },
+      {
+        "file": "PasswordOtpRepository.java",
+        "line": 19,
+        "text": "@Query(\"UPDATE PasswordOtp po SET po.status = com.user.register.entity.PasswordOtp.Status.EXPIRED WHERE po.userId = :userId AND po.status = com.user.register.entity.PasswordOtp.Status.PENDING\")"
+      },
+      {
+        "file": "UserRepository.java",
+        "line": 43,
+        "text": "@Query(\"SELECT COUNT(u) FROM User u WHERE (u.email = :email OR u.mobile = :mobile) AND u.createdAt >= :after\")"
+      }
+    ],
+    "converters": [
+      {
+        "file": "SafeUuidConverter.java",
+        "line": 7,
+        "text": "@Converter(autoApply = true)"
+      }
+    ]
+  },
+  "order-service": {
+    "hibernateImports": [],
+    "hibernateProperties": [],
+    "entities": [
+      "Order.java",
+      "OrderItem.java",
+      "Refund.java"
+    ],
+    "uuidFields": [],
+    "customQueries": [],
+    "converters": [
+      {
+        "file": "SafeUuidConverter.java",
+        "line": 7,
+        "text": "@Converter(autoApply = true)"
+      }
+    ]
+  },
+  "coupon-service": {
+    "hibernateImports": [],
+    "hibernateProperties": [],
+    "entities": [
+      "Campaign.java",
+      "Coupon.java",
+      "CouponUsage.java"
+    ],
+    "uuidFields": [],
+    "customQueries": [],
+    "converters": [
+      {
+        "file": "SafeUuidConverter.java",
+        "line": 7,
+        "text": "@Converter(autoApply = true)"
+      }
+    ]
+  },
+  "review-service": {
+    "hibernateImports": [],
+    "hibernateProperties": [],
+    "entities": [
+      "Review.java"
+    ],
+    "uuidFields": [
+      {
+        "file": "Review.java",
+        "line": 50,
+        "text": "private UUID uuid;"
+      },
+      {
+        "file": "Review.java",
+        "line": 53,
+        "text": "private UUID userId;"
+      }
+    ],
+    "customQueries": [
+      {
+        "file": "ReviewRepository.java",
+        "line": 25,
+        "text": "@Query(\"SELECT r.rating, COUNT(r) FROM Review r WHERE r.courseId = :courseId AND r.status = :status GROUP BY r.rating\")"
+      },
+      {
+        "file": "ReviewRepository.java",
+        "line": 29,
+        "text": "@Query(\"SELECT AVG(r.rating) FROM Review r WHERE r.courseId = :courseId AND r.status = :status\")"
+      }
+    ],
+    "converters": [
+      {
+        "file": "SafeUuidConverter.java",
+        "line": 7,
+        "text": "@Converter(autoApply = true)"
+      }
+    ]
+  },
+  "instructor-service": {
+    "hibernateImports": [],
+    "hibernateProperties": [],
+    "entities": [
+      "Announcement.java",
+      "Content.java",
+      "Course.java",
+      "CourseMessage.java",
+      "Enrollment.java",
+      "Instructor.java",
+      "Module.java",
+      "Payment.java",
+      "Resource.java",
+      "Review.java"
+    ],
+    "uuidFields": [
+      {
+        "file": "Announcement.java",
+        "line": 20,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "Content.java",
+        "line": 22,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "CourseMessage.java",
+        "line": 20,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "Enrollment.java",
+        "line": 19,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "Enrollment.java",
+        "line": 32,
+        "text": "private UUID studentId;  // store the user’s ID directly"
+      },
+      {
+        "file": "Instructor.java",
+        "line": 20,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "Instructor.java",
+        "line": 23,
+        "text": "private UUID userId;   // maps to User entity if you have one"
+      },
+      {
+        "file": "Module.java",
+        "line": 20,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "Payment.java",
+        "line": 20,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "Payment.java",
+        "line": 26,
+        "text": "private UUID studentId;  // 🔹 store user ID directly"
+      },
+      {
+        "file": "Resource.java",
+        "line": 20,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "Review.java",
+        "line": 20,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "Review.java",
+        "line": 27,
+        "text": "private UUID studentId;  // store user ID directly"
+      }
+    ],
+    "customQueries": [
+      {
+        "file": "ContentRepository.java",
+        "line": 14,
+        "text": "@Query(\"SELECT COUNT(s) FROM Content s WHERE s.course = :course AND s.type = 'SECTION'\")"
+      },
+      {
+        "file": "ContentRepository.java",
+        "line": 17,
+        "text": "@Query(\"SELECT COUNT(l) FROM Content l WHERE l.course = :course AND l.type = 'LECTURE'\")"
+      },
+      {
+        "file": "ContentRepository.java",
+        "line": 20,
+        "text": "@Query(\"SELECT COUNT(a) FROM Content a WHERE a.course = :course AND a.type = 'ASSIGNMENT'\")"
+      },
+      {
+        "file": "ContentRepository.java",
+        "line": 23,
+        "text": "@Query(\"SELECT COUNT(q) FROM Content q WHERE q.course = :course AND q.type = 'QUIZ'\")"
+      },
+      {
+        "file": "ContentRepository.java",
+        "line": 25,
+        "text": "@Query(\"SELECT COALESCE(SUM(c.duration), 0) FROM Content c WHERE c.course = :course\")"
+      },
+      {
+        "file": "ContentRepository.java",
+        "line": 28,
+        "text": "@Query(\"SELECT c FROM Content c WHERE c.id = :contentId AND c.instructor.id = :instructorId\")"
+      },
+      {
+        "file": "CourseRepository.java",
+        "line": 18,
+        "text": "@Query(\"SELECT c FROM Course c WHERE c.id = :courseId AND (c.instructor.userId = :instructorId OR c.instructor.id = :instructorId)\")"
+      },
+      {
+        "file": "CourseRepository.java",
+        "line": 21,
+        "text": "@Query(\"SELECT c FROM Course c WHERE c.instructor.userId = :instructorId OR c.instructor.id = :instructorId\")"
+      },
+      {
+        "file": "EnrollmentRepository.java",
+        "line": 19,
+        "text": "@Query(\"SELECT COUNT(e) FROM Enrollment e WHERE e.course = :course AND e.active = true\")"
+      },
+      {
+        "file": "EnrollmentRepository.java",
+        "line": 23,
+        "text": "@Query(\"\"\""
+      },
+      {
+        "file": "PaymentRepository.java",
+        "line": 13,
+        "text": "@Query(\"SELECT COALESCE(SUM(p.amount), 0) FROM Payment p WHERE p.course = :course\")"
+      },
+      {
+        "file": "PaymentRepository.java",
+        "line": 15,
+        "text": "@Query(value = \"\"\""
+      },
+      {
+        "file": "ReviewRepository.java",
+        "line": 14,
+        "text": "@Query(\"SELECT COALESCE(AVG(r.rating), 0) FROM Review r WHERE r.course = :course\")"
+      }
+    ],
+    "converters": [
+      {
+        "file": "SafeUuidConverter.java",
+        "line": 7,
+        "text": "@Converter(autoApply = true)"
+      }
+    ]
+  },
+  "notification-service": {
+    "hibernateImports": [],
+    "hibernateProperties": [],
+    "entities": [
+      "Announcement.java",
+      "CertificateDelivery.java",
+      "CertificateNotification.java",
+      "CourseNotification.java",
+      "CourseNotificationDelivery.java",
+      "DeviceToken.java",
+      "InstructorNotification.java",
+      "InstructorNotificationDelivery.java",
+      "Notification.java",
+      "Template.java",
+      "UserPreference.java"
+    ],
+    "uuidFields": [
+      {
+        "file": "Announcement.java",
+        "line": 19,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "Announcement.java",
+        "line": 55,
+        "text": "private UUID createdBy;"
+      },
+      {
+        "file": "CertificateDelivery.java",
+        "line": 21,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "CertificateDelivery.java",
+        "line": 23,
+        "text": "private UUID notificationId;"
+      },
+      {
+        "file": "CertificateDelivery.java",
+        "line": 24,
+        "text": "private UUID userId;"
+      },
+      {
+        "file": "CertificateNotification.java",
+        "line": 20,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "CertificateNotification.java",
+        "line": 23,
+        "text": "private UUID certificateId;"
+      },
+      {
+        "file": "CertificateNotification.java",
+        "line": 24,
+        "text": "private UUID instructorId;"
+      },
+      {
+        "file": "CourseNotification.java",
+        "line": 22,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "CourseNotificationDelivery.java",
+        "line": 21,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "CourseNotificationDelivery.java",
+        "line": 23,
+        "text": "private UUID notificationId;"
+      },
+      {
+        "file": "CourseNotificationDelivery.java",
+        "line": 24,
+        "text": "private UUID userId;"
+      },
+      {
+        "file": "InstructorNotification.java",
+        "line": 20,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "InstructorNotification.java",
+        "line": 22,
+        "text": "private UUID instructorId;"
+      },
+      {
+        "file": "InstructorNotificationDelivery.java",
+        "line": 20,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "InstructorNotificationDelivery.java",
+        "line": 22,
+        "text": "private UUID notificationId;"
+      },
+      {
+        "file": "InstructorNotificationDelivery.java",
+        "line": 23,
+        "text": "private UUID userId;"
+      },
+      {
+        "file": "Notification.java",
+        "line": 23,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "UserPreference.java",
+        "line": 19,
+        "text": "private UUID id;"
+      },
+      {
+        "file": "UserPreference.java",
+        "line": 20,
+        "text": "private UUID userId;"
+      }
+    ],
+    "customQueries": [
+      {
+        "file": "DeviceTokenRepository.java",
+        "line": 16,
+        "text": "@Query(\"SELECT d.token FROM DeviceToken d WHERE d.userId IN :userIds AND d.active = true\")"
+      },
+      {
+        "file": "DeviceTokenRepository.java",
+        "line": 19,
+        "text": "@Query(\"SELECT d.token FROM DeviceToken d WHERE d.active = true\")"
+      },
+      {
+        "file": "NotificationRepository.java",
+        "line": 15,
+        "text": "@Query(value = \"SELECT DISTINCT n.* FROM notifications n JOIN notification_users nu ON n.id = nu.notification_id WHERE CAST(nu.user_id AS text) = CAST(?1 AS text)\", nativeQuery = true)"
+      }
+    ],
+    "converters": [
+      {
+        "file": "SafeUuidConverter.java",
+        "line": 7,
+        "text": "@Converter(autoApply = true)"
+      }
+    ]
+  },
+  "cart-service": {
+    "hibernateImports": [],
+    "hibernateProperties": [],
+    "entities": [
+      "CartItem.java"
+    ],
+    "uuidFields": [],
+    "customQueries": [],
+    "converters": [
+      {
+        "file": "SafeUuidConverter.java",
+        "line": 7,
+        "text": "@Converter(autoApply = true)"
+      }
+    ]
+  },
+  "wishlist-service": {
+    "hibernateImports": [],
+    "hibernateProperties": [],
+    "entities": [
+      "WishlistItem.java"
+    ],
+    "uuidFields": [
+      {
+        "file": "WishlistItem.java",
+        "line": 21,
+        "text": "private UUID id;"
+      }
+    ],
+    "customQueries": [],
+    "converters": [
+      {
+        "file": "SafeUuidConverter.java",
+        "line": 7,
+        "text": "@Converter(autoApply = true)"
+      }
+    ]
+  }
+}

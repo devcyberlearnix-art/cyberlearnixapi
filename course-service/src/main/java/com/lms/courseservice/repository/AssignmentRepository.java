@@ -22,6 +22,6 @@ public interface AssignmentRepository extends JpaRepository<Assignment, Long> {
 
     boolean existsBySectionIdAndCourseId(Long sectionId, Long courseId);
 
-    @Query("SELECT COUNT(a) FROM Assignment a WHERE a.courseId IN :courseIds AND a.status = 'PUBLISHED'")
+    @Query("SELECT COUNT(a) FROM Assignment a WHERE a.courseId IN :courseIds AND a.status = com.lms.courseservice.entity.Assignment.AssignmentStatus.PUBLISHED")
     long countPublishedByCourseIds(@Param("courseIds") List<Long> courseIds);
 }

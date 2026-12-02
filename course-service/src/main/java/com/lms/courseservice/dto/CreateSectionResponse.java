@@ -25,6 +25,7 @@ public class CreateSectionResponse {
     public static class SectionInfo {
         private Long sectionId;
         private String title;
+        private String description;
         private Integer orderIndex;
         private Long courseId;
         private String courseName;
@@ -32,8 +33,13 @@ public class CreateSectionResponse {
         public SectionInfo() {}
 
         public SectionInfo(Long sectionId, String title, Integer orderIndex, Long courseId, String courseName) {
+            this(sectionId, title, null, orderIndex, courseId, courseName);
+        }
+
+        public SectionInfo(Long sectionId, String title, String description, Integer orderIndex, Long courseId, String courseName) {
             this.sectionId = sectionId;
             this.title = title;
+            this.description = description;
             this.orderIndex = orderIndex;
             this.courseId = courseId;
             this.courseName = courseName;
@@ -44,6 +50,9 @@ public class CreateSectionResponse {
 
         public String getTitle() { return title; }
         public void setTitle(String title) { this.title = title; }
+
+        public String getDescription() { return description; }
+        public void setDescription(String description) { this.description = description; }
 
         public Integer getOrderIndex() { return orderIndex; }
         public void setOrderIndex(Integer orderIndex) { this.orderIndex = orderIndex; }

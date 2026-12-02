@@ -3,6 +3,7 @@ package com.lms.orderservice.entity;
 import jakarta.persistence.*;
 
 @Entity
+@Table(name = "order_item")
 public class OrderItem {
 
     @Id
@@ -11,6 +12,13 @@ public class OrderItem {
 
     private String orderId;
     private Long courseId;
+
+    @PrePersist
+    public void onPrePersist() {
+        if (this.id == null || this.id.isEmpty()) {
+            this.id = java.util.UUID.randomUUID().toString();
+        }
+    }
 
     // ✅ ADD THESE
 

@@ -37,3 +37,42 @@ WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'lms_notification_db')
 
 SELECT 'CREATE DATABASE lms_file_db'
 WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'lms_file_db')\gexec
+
+SELECT 'CREATE DATABASE lms_ai_db'
+WHERE NOT EXISTS (SELECT FROM pg_database WHERE datname = 'lms_ai_db')\gexec
+
+-- Create dedicated least-privilege user for ai-service
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT FROM pg_catalog.pg_roles WHERE rolname = 'ai_service_user') THEN
+    -- Initial provision placeholder; actual password configured via AI_DB_PASSWORD environment variable
+    CREATE USER ai_service_user WITH PASSWORD 'CHANGE_ME_AI_DB_PASSWORD';
+  END IF;
+END
+$$;
+
+GRANT ALL PRIVILEGES ON DATABASE lms_ai_db TO ai_service_user;
+
+-- Revoke CONNECT from PUBLIC on LMS databases and grant only to primary user
+REVOKE CONNECT ON DATABASE lms_course_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE lms_course_db TO cyberlearnix;
+REVOKE CONNECT ON DATABASE lms_user_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE lms_user_db TO cyberlearnix;
+REVOKE CONNECT ON DATABASE lms_admin_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE lms_admin_db TO cyberlearnix;
+REVOKE CONNECT ON DATABASE lms_order_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE lms_order_db TO cyberlearnix;
+REVOKE CONNECT ON DATABASE lms_payment_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE lms_payment_db TO cyberlearnix;
+REVOKE CONNECT ON DATABASE lms_cart_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE lms_cart_db TO cyberlearnix;
+REVOKE CONNECT ON DATABASE lms_coupon_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE lms_coupon_db TO cyberlearnix;
+REVOKE CONNECT ON DATABASE lms_review_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE lms_review_db TO cyberlearnix;
+REVOKE CONNECT ON DATABASE lms_wishlist_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE lms_wishlist_db TO cyberlearnix;
+REVOKE CONNECT ON DATABASE lms_instructor_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE lms_instructor_db TO cyberlearnix;
+REVOKE CONNECT ON DATABASE lms_notification_db FROM PUBLIC;
+GRANT CONNECT ON DATABASE lms_notification_db TO cyberlearnix;

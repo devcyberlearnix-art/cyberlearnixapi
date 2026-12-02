@@ -16,6 +16,6 @@ public interface PasswordOtpRepository extends JpaRepository<PasswordOtp, UUID> 
     Optional<PasswordOtp> findByIdAndUserId(UUID id, UUID userId);
 
     @Modifying
-    @Query("UPDATE PasswordOtp po SET po.status = 'EXPIRED' WHERE po.userId = :userId AND po.status = 'PENDING'")
+    @Query("UPDATE PasswordOtp po SET po.status = com.user.register.entity.PasswordOtp.Status.EXPIRED WHERE po.userId = :userId AND po.status = com.user.register.entity.PasswordOtp.Status.PENDING")
     int expirePendingOtpSessionsForUser(@Param("userId") UUID userId);
 }

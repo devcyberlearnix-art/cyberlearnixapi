@@ -26,10 +26,10 @@ public interface CourseRepository extends JpaRepository<Course, Long>, JpaSpecif
 	int incrementSearchAndViewCount(Long courseId);
 
 	@Query("SELECT c FROM Course c WHERE c.status = :status " +
-	       "AND (:searchPattern IS NULL OR LOWER(c.title) LIKE :searchPattern OR LOWER(c.subtitle) LIKE :searchPattern OR LOWER(c.description) LIKE :searchPattern) " +
-	       "AND (:categories IS NULL OR LOWER(c.category) IN :categories) " +
-	       "AND (:levels IS NULL OR LOWER(c.level) IN :levels) " +
-	       "AND (:languages IS NULL OR LOWER(c.language) IN :languages) " +
+	       "AND (:searchPattern IS NULL OR LOWER(c.title) LIKE :searchPattern OR LOWER(c.subtitle) LIKE :searchPattern OR LOWER(c.description) LIKE :searchPattern OR LOWER(c.instructorName) LIKE :searchPattern) " +
+	       "AND (:categories IS NULL OR c.category IN :categories) " +
+	       "AND (:levels IS NULL OR c.level IN :levels) " +
+	       "AND (:languages IS NULL OR c.language IN :languages) " +
 	       "AND (:minPrice IS NULL OR c.price >= :minPrice) " +
 	       "AND (:maxPrice IS NULL OR c.price <= :maxPrice) " +
 	       "AND (:premium IS NULL OR c.premium = :premium) " +
@@ -51,10 +51,10 @@ public interface CourseRepository extends JpaRepository<Course, Long>, JpaSpecif
 	);
 
 	@Query("SELECT c FROM Course c WHERE c.status = :status " +
-	       "AND (:searchPattern IS NULL OR LOWER(c.title) LIKE :searchPattern OR LOWER(c.subtitle) LIKE :searchPattern OR LOWER(c.description) LIKE :searchPattern) " +
-	       "AND (:categories IS NULL OR LOWER(c.category) IN :categories) " +
-	       "AND (:levels IS NULL OR LOWER(c.level) IN :levels) " +
-	       "AND (:languages IS NULL OR LOWER(c.language) IN :languages) " +
+	       "AND (:searchPattern IS NULL OR LOWER(c.title) LIKE :searchPattern OR LOWER(c.subtitle) LIKE :searchPattern OR LOWER(c.description) LIKE :searchPattern OR LOWER(c.instructorName) LIKE :searchPattern) " +
+	       "AND (:categories IS NULL OR c.category IN :categories) " +
+	       "AND (:levels IS NULL OR c.level IN :levels) " +
+	       "AND (:languages IS NULL OR c.language IN :languages) " +
 	       "AND (:minPrice IS NULL OR c.price >= :minPrice) " +
 	       "AND (:maxPrice IS NULL OR c.price <= :maxPrice) " +
 	       "AND (:premium IS NULL OR c.premium = :premium) " +

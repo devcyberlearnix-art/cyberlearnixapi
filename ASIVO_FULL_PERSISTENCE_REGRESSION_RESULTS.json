@@ -1,0 +1,466 @@
+{
+  "suiteName": "Asivo LMS Full Independent Persistence Verification & Regression Pipeline",
+  "timestamp": "2026-11-07T04:39:00.176Z",
+  "gatewayUrl": "http://localhost:8079",
+  "databaseHost": "cyberlearnix-postgres (15432:5432)",
+  "summary": {
+    "totalTests": 29,
+    "passed": 29,
+    "failed": 0,
+    "overallStatus": "ALL_TESTS_PASSED"
+  },
+  "tests": [
+    {
+      "id": "AUTH-ADMIN",
+      "name": "Admin Gateway Authentication",
+      "category": "AUTHENTICATION",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 474,
+      "passed": true,
+      "evidence": {
+        "email": "dev.cyberlearnix@gmail.com",
+        "role": "MAIN_ADMIN"
+      }
+    },
+    {
+      "id": "AUTH-INST",
+      "name": "Instructor Gateway Authentication",
+      "category": "AUTHENTICATION",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 541,
+      "passed": true,
+      "evidence": {
+        "email": "instructor04@cyberlearnix.test",
+        "userId": "4ed98d5a-847e-5d3c-a092-2e19967a45e0"
+      }
+    },
+    {
+      "id": "HERO-DRAFT-SAVE",
+      "name": "Hero Draft Update in landing_pages.draft_snapshot",
+      "category": "HERO_CMS",
+      "method": "PUT",
+      "url": "/api/v1/admin/landing-page/hero",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 266,
+      "passed": true,
+      "evidence": {
+        "draftHeading": "Cloud-Native Resilience & Event Sagas 1794026341523"
+      }
+    },
+    {
+      "id": "HERO-DRAFT-GET",
+      "name": "Retrieve Admin Hero Draft State",
+      "category": "HERO_CMS",
+      "method": "GET",
+      "url": "/api/v1/admin/landing-page/hero",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 105,
+      "passed": true,
+      "evidence": {
+        "retrievedHeading": "Cloud-Native Resilience & Event Sagas 1794026341523"
+      }
+    },
+    {
+      "id": "HERO-PUBLISH",
+      "name": "Promote Draft to Published Snapshot and Revision Log",
+      "category": "HERO_CMS",
+      "method": "POST",
+      "url": "/api/v1/admin/landing-page/publish",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 196,
+      "passed": true,
+      "evidence": {
+        "version": 12,
+        "publishedAt": "2026-11-07T10:09:02.047028557"
+      }
+    },
+    {
+      "id": "HERO-PUBLIC-GET",
+      "name": "Public Hero Snapshot authoritatively read from PostgreSQL",
+      "category": "HERO_CMS",
+      "method": "GET",
+      "url": "/api/v1/public/landing-page/hero",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 77,
+      "passed": true,
+      "evidence": {
+        "publicHeading": "Cloud-Native Resilience & Event Sagas 1794026341523",
+        "dbHeading": "Cloud-Native Resilience & Event Sagas 1794026341523",
+        "totalRevisionsInPostgres": "12"
+      }
+    },
+    {
+      "id": "HERO-SEC-UNAUTH",
+      "name": "Reject Unauthorized Write to Hero Draft",
+      "category": "SECURITY",
+      "method": "PUT",
+      "url": "/api/v1/admin/landing-page/hero",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "durationMs": 5,
+      "passed": true,
+      "evidence": {
+        "actualStatus": 401
+      }
+    },
+    {
+      "id": "COURSE-CREATE",
+      "name": "Course Creation in PostgreSQL courses table",
+      "category": "COURSE_MANAGEMENT",
+      "method": "POST",
+      "url": "/api/v1/courses",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 91,
+      "passed": true,
+      "evidence": {
+        "courseId": 330,
+        "dbCourseTitle": "Enterprise Distributed Tracing & Sagas 1794026342967"
+      }
+    },
+    {
+      "id": "COURSE-UPDATE",
+      "name": "Authoritative Course Update in PostgreSQL",
+      "category": "COURSE_MANAGEMENT",
+      "method": "PUT",
+      "url": "/api/v1/courses/330",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 70,
+      "passed": true,
+      "evidence": {
+        "dbDescription": "Updated: Advanced OpenTelemetry instrumentation, distributed tracing context propagation, and Jaeger."
+      }
+    },
+    {
+      "id": "COURSE-VALIDATION",
+      "name": "Backend Rejection on Invalid Course Payload (No Fake Fallback)",
+      "category": "VALIDATION",
+      "method": "POST",
+      "url": "/api/v1/courses",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "durationMs": 29,
+      "passed": true,
+      "evidence": {
+        "actualStatus": 400,
+        "response": {
+          "timestamp": "2026-11-07T04:39:03.800572421Z",
+          "status": 400,
+          "code": "VALIDATION_ERROR",
+          "message": "Instructor ID is required",
+          "path": "/api/v1/courses",
+          "traceId": "7abec30f-3935-4bcc-b268-cd0bba6bc3f0",
+          "fieldErrors": {
+            "instructorId": "Instructor ID is required",
+            "description": "Description is required",
+            "title": "Title must be between 3 and 100 characters",
+            "category": "Category is required",
+            "price": "Price must be at least 0.0"
+          }
+        }
+      }
+    },
+    {
+      "id": "COURSE-IDOR-CHECK",
+      "name": "Cross-Role IDOR Course Modification Rejection",
+      "category": "SECURITY",
+      "method": "PUT",
+      "url": "/api/v1/courses/330",
+      "expectedStatus": 403,
+      "actualStatus": 403,
+      "durationMs": 40,
+      "passed": true,
+      "evidence": {
+        "crossRoleStatus": 403
+      }
+    },
+    {
+      "id": "SEC-CREATE-DESC",
+      "name": "Create Curriculum Section With Description Column",
+      "category": "CURRICULUM_SECTIONS",
+      "method": "POST",
+      "url": "/api/v1/courses/330/sections",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 47,
+      "passed": true,
+      "evidence": {
+        "sectionId": 2788,
+        "dbDescription": "In-depth exploration of two-phase commit, Paxos consensus rounds, and leader leases."
+      }
+    },
+    {
+      "id": "SEC-BACKWARD-COMPAT",
+      "name": "Backward Compatible Creation Without Description Column",
+      "category": "CURRICULUM_SECTIONS",
+      "method": "POST",
+      "url": "/api/v1/courses/330/sections",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 25,
+      "passed": true,
+      "evidence": {
+        "sectionId": 2789,
+        "dbDescriptionNullOrEmpty": true
+      }
+    },
+    {
+      "id": "SEC-PATCH-DESC",
+      "name": "Update Section Description via PATCH API",
+      "category": "CURRICULUM_SECTIONS",
+      "method": "PATCH",
+      "url": "/api/v1/courses/sections/2788",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 280,
+      "passed": true,
+      "evidence": {
+        "dbUpdatedDescription": "Updated Syllabus: Raft cluster membership changes and joint consensus."
+      }
+    },
+    {
+      "id": "SEC-GET-DTO",
+      "name": "GET /api/v1/courses/{id}/sections Returns Accurate Descriptions",
+      "category": "CURRICULUM_SECTIONS",
+      "method": "GET",
+      "url": "/api/v1/courses/330/sections",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 34,
+      "passed": true,
+      "evidence": {
+        "s1Description": "Updated Syllabus: Raft cluster membership changes and joint consensus.",
+        "s2Description": null
+      }
+    },
+    {
+      "id": "MEDIA-UPLOAD-HOST",
+      "name": "Media Asset Stored on Host Bind Mount Disk",
+      "category": "MEDIA_STORAGE",
+      "method": "POST",
+      "url": "/api/v1/admin/media/upload",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 110,
+      "passed": true,
+      "evidence": {
+        "uploadedFileName": "00ec91a6-cc56-404d-b63c-c09c370d8872_durability_test_1794026345002.gif",
+        "hostDiskPath": "C:\\Users\\SHIVASAI\\OneDrive\\Desktop\\LMS\\uploads\\cms\\00ec91a6-cc56-404d-b63c-c09c370d8872_durability_test_1794026345002.gif",
+        "originalChecksum": "fedb2e58afbad1c5306668d7f3f0a3b78cd1b30cd388974586aa319b17abb2e6",
+        "hostDiskChecksum": "fedb2e58afbad1c5306668d7f3f0a3b78cd1b30cd388974586aa319b17abb2e6"
+      }
+    },
+    {
+      "id": "MEDIA-SURVIVE-RESTART",
+      "name": "Media Asset Survived Container Recreate With Identical Checksum",
+      "category": "MEDIA_STORAGE",
+      "method": "GET",
+      "url": "/api/v1/public/media/00ec91a6-cc56-404d-b63c-c09c370d8872_durability_test_1794026345002.gif",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 638,
+      "passed": true,
+      "evidence": {
+        "originalChecksum": "fedb2e58afbad1c5306668d7f3f0a3b78cd1b30cd388974586aa319b17abb2e6",
+        "downloadedChecksum": "fedb2e58afbad1c5306668d7f3f0a3b78cd1b30cd388974586aa319b17abb2e6",
+        "checksumsMatch": true,
+        "hostFileExistsPostRestart": true
+      }
+    },
+    {
+      "id": "MEDIA-TRAVERSAL-1",
+      "name": "Path Traversal Protection (..%2F encoded slash)",
+      "category": "SECURITY",
+      "method": "GET",
+      "url": "/api/v1/public/media/..%2F..%2F..%2Fetc%2Fpasswd",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "durationMs": 16,
+      "passed": true,
+      "evidence": {
+        "status": 400
+      }
+    },
+    {
+      "id": "MEDIA-TRAVERSAL-2",
+      "name": "Path Traversal Protection (..%5C backslash)",
+      "category": "SECURITY",
+      "method": "GET",
+      "url": "/api/v1/public/media/..%5C..%5Cwindows%5Cwin.ini",
+      "expectedStatus": 400,
+      "actualStatus": 400,
+      "durationMs": 5,
+      "passed": true,
+      "evidence": {
+        "status": 400
+      }
+    },
+    {
+      "id": "SETTINGS-PLATFORM",
+      "name": "Platform Settings Persistence in cms_site_settings",
+      "category": "ADMIN_SETTINGS",
+      "method": "PUT/GET",
+      "url": "/api/v1/admin/settings/platform",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 457,
+      "passed": true,
+      "evidence": {
+        "retrievedMaxUsers": 150000,
+        "dbMaxUsers": "150000"
+      }
+    },
+    {
+      "id": "SETTINGS-PAYMENT",
+      "name": "Payment Settings Persistence in cms_site_settings",
+      "category": "ADMIN_SETTINGS",
+      "method": "PUT/GET",
+      "url": "/api/v1/admin/settings/payment",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 274,
+      "passed": true,
+      "evidence": {
+        "retrievedGateway": "PayU",
+        "dbPaymentGateway": "PayU"
+      }
+    },
+    {
+      "id": "SETTINGS-NOTIFICATIONS",
+      "name": "Notification Settings Persistence in cms_site_settings",
+      "category": "ADMIN_SETTINGS",
+      "method": "PUT/GET",
+      "url": "/api/v1/admin/settings/notifications",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 258,
+      "passed": true,
+      "evidence": {
+        "retrievedDigestFreq": "weekly",
+        "dbDigestFreq": "weekly"
+      }
+    },
+    {
+      "id": "SETTINGS-SECURITY",
+      "name": "Security Settings Persistence in cms_site_settings",
+      "category": "ADMIN_SETTINGS",
+      "method": "PUT/GET",
+      "url": "/api/v1/admin/settings/security",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 195,
+      "passed": true,
+      "evidence": {
+        "retrievedMfa": true,
+        "dbMfa": "true"
+      }
+    },
+    {
+      "id": "SETTINGS-APPEARANCE",
+      "name": "Appearance Settings Persistence in cms_site_settings",
+      "category": "ADMIN_SETTINGS",
+      "method": "PUT/GET",
+      "url": "/api/v1/admin/settings/appearance",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 182,
+      "passed": true,
+      "evidence": {
+        "retrievedAccentColor": "#5B3E57",
+        "dbAccentColor": "#5B3E57"
+      }
+    },
+    {
+      "id": "SETTINGS-UNAUTH",
+      "name": "Unauthorized Settings Write Rejection",
+      "category": "SECURITY",
+      "method": "PUT",
+      "url": "/api/v1/admin/settings/platform",
+      "expectedStatus": 401,
+      "actualStatus": 401,
+      "durationMs": 20,
+      "passed": true,
+      "evidence": {
+        "status": 401
+      }
+    },
+    {
+      "id": "TESTIMONIALS-ZERO-CHECK",
+      "name": "Public Testimonials Returns Empty List When DB Has 0 Records",
+      "category": "TESTIMONIALS",
+      "method": "GET",
+      "url": "/api/v1/public/testimonials",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 55,
+      "passed": true,
+      "evidence": {
+        "initialCount": 0
+      }
+    },
+    {
+      "id": "TESTIMONIALS-DYNAMIC-RENDER",
+      "name": "Created Testimonial Renders Dynamically via Public API",
+      "category": "TESTIMONIALS",
+      "method": "POST/GET",
+      "url": "/api/v1/public/testimonials",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 127,
+      "passed": true,
+      "evidence": {
+        "activeCount": 1,
+        "matchedAuthor": "Marcus Vance",
+        "testimonialId": "337e9ce9-7a01-4b9f-b9fa-dd34cfe4646e"
+      }
+    },
+    {
+      "id": "TESTIMONIALS-CLEANUP",
+      "name": "Clean up Testimonial and Restore 0-Fabrication DB State",
+      "category": "TESTIMONIALS",
+      "method": "DELETE",
+      "url": "/api/v1/admin/testimonials/337e9ce9-7a01-4b9f-b9fa-dd34cfe4646e",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 41,
+      "passed": true,
+      "evidence": {
+        "remainingRowsInDb": "0"
+      }
+    },
+    {
+      "id": "FACULTY-CATALOG-FILTER",
+      "name": "Dynamic Faculty Click Navigation Filters Courses by Real Author",
+      "category": "DYNAMIC_FACULTY",
+      "method": "GET",
+      "url": "/api/v1/courses/list?search=Mateo%20Silva",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 45,
+      "passed": true,
+      "evidence": {
+        "facultyCount": 5,
+        "sampleFaculty": [
+          "Mateo Silva",
+          "Ananya Rao",
+          "Jordan Kim",
+          "Priya Nair",
+          "Samira Okafor"
+        ],
+        "filterTarget": "Mateo Silva",
+        "filteredResultsCount": 10
+      }
+    }
+  ]
+}

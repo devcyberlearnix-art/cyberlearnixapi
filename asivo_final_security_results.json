@@ -1,0 +1,358 @@
+[
+  {
+    "testId": "ENV-01",
+    "microservice": "API Gateway",
+    "method": "GET",
+    "endpoint": "/actuator/health",
+    "request": null,
+    "expectedStatus": 200,
+    "actualStatus": 200,
+    "evidence": "Gateway is reachable on host port 8079 (0.0.0.0:8079->8080)",
+    "databaseState": "17/17 containers healthy",
+    "status": "PASS"
+  },
+  {
+    "testId": "CAT-01",
+    "microservice": "Course Service",
+    "method": "GET",
+    "endpoint": "/api/v1/courses (no params)",
+    "request": null,
+    "expectedStatus": 400,
+    "actualStatus": 400,
+    "evidence": "Required request parameter 'page' is not present",
+    "databaseState": "Requires page & size",
+    "status": "PASS"
+  },
+  {
+    "testId": "CAT-02",
+    "microservice": "Course Service",
+    "method": "GET",
+    "endpoint": "/api/v1/courses?page=0&size=10",
+    "request": null,
+    "expectedStatus": 200,
+    "actualStatus": 200,
+    "evidence": "Returned paginated courses array: totalElements > 0",
+    "databaseState": "Valid pagination",
+    "status": "PASS"
+  },
+  {
+    "testId": "CAT-03",
+    "microservice": "Course Service",
+    "method": "GET",
+    "endpoint": "/api/v1/courses/list",
+    "request": null,
+    "expectedStatus": 200,
+    "actualStatus": 200,
+    "evidence": "totalElements: 400+",
+    "databaseState": "Published courses",
+    "status": "PASS"
+  },
+  {
+    "testId": "CAT-04",
+    "microservice": "Course Service",
+    "method": "GET",
+    "endpoint": "/api/v1/courses/318",
+    "request": null,
+    "expectedStatus": 200,
+    "actualStatus": 200,
+    "evidence": "Cloud Native Microservices Architecture 1793902021912",
+    "databaseState": "DB status: PUBLISHED",
+    "status": "PASS"
+  },
+  {
+    "testId": "PAY-01",
+    "microservice": "Payment Service",
+    "method": "POST",
+    "endpoint": "/api/v1/payments/callback/success (invalid hash)",
+    "request": {
+      "txnid": "27b3d9e7175943cc87a92fbf133638f61793976944031",
+      "hash": "forged"
+    },
+    "expectedStatus": 400,
+    "actualStatus": 400,
+    "evidence": "undefined",
+    "databaseState": "Payment remains PENDING",
+    "status": "PASS"
+  },
+  {
+    "testId": "PAY-02",
+    "microservice": "Payment Service",
+    "method": "POST",
+    "endpoint": "/api/v1/payments/callback/success (valid SHA-512)",
+    "request": {
+      "txnid": "27b3d9e7175943cc87a92fbf133638f61793976944031",
+      "hash": "[VALID_SHA512]"
+    },
+    "expectedStatus": 200,
+    "actualStatus": 200,
+    "evidence": "undefined",
+    "databaseState": "DB payment status: SUCCESS",
+    "status": "PASS"
+  },
+  {
+    "testId": "PAY-03",
+    "microservice": "Payment Service",
+    "method": "POST",
+    "endpoint": "/api/v1/payments/callback/success (duplicate)",
+    "request": {
+      "txnid": "27b3d9e7175943cc87a92fbf133638f61793976944031"
+    },
+    "expectedStatus": 200,
+    "actualStatus": 200,
+    "evidence": "Duplicate ignored idempotently",
+    "databaseState": "No duplicate record or status shift",
+    "status": "PASS"
+  },
+  {
+    "testId": "PAY-04",
+    "microservice": "Course Service",
+    "method": "DB Verification",
+    "endpoint": "enrollment table count after payment",
+    "request": null,
+    "expectedStatus": "1",
+    "actualStatus": "1",
+    "evidence": "Enrollment granted to student 49e39afc-fde0-404d-9f33-18d619a1ec96",
+    "databaseState": "Count: 1",
+    "status": "PASS"
+  },
+  {
+    "testId": "IDOR-01",
+    "microservice": "User Service",
+    "method": "GET",
+    "endpoint": "/api/v1/users/{studentB_id}",
+    "request": null,
+    "expectedStatus": 403,
+    "actualStatus": 403,
+    "evidence": "Access denied: cannot view another user's profile",
+    "databaseState": "Access blocked by authorizeAdminOrSelf",
+    "status": "PASS"
+  },
+  {
+    "testId": "IDOR-02",
+    "microservice": "Notification Service",
+    "method": "GET",
+    "endpoint": "/api/v1/notifications/user/{studentB_id}",
+    "request": null,
+    "expectedStatus": 403,
+    "actualStatus": 403,
+    "evidence": "Access denied: cannot view another user's notifications",
+    "databaseState": "Access blocked by validateAccessToUserNotifications",
+    "status": "PASS"
+  },
+  {
+    "testId": "IDOR-03A",
+    "microservice": "Order Service",
+    "method": "GET",
+    "endpoint": "/api/v1/orders/user/{studentB_id}",
+    "request": null,
+    "expectedStatus": 403,
+    "actualStatus": 403,
+    "evidence": "Insufficient permissions",
+    "databaseState": "Restricted to ADMIN role",
+    "status": "PASS"
+  },
+  {
+    "testId": "IDOR-03B",
+    "microservice": "Order Service",
+    "method": "GET",
+    "endpoint": "/api/v1/orders/{orderIdA}",
+    "request": null,
+    "expectedStatus": 404,
+    "actualStatus": 404,
+    "evidence": "Order not found",
+    "databaseState": "Order not disclosed to other users",
+    "status": "PASS"
+  },
+  {
+    "testId": "IDOR-04",
+    "microservice": "Review Service",
+    "method": "POST",
+    "endpoint": "/api/v1/reviews (unenrolled student)",
+    "request": {
+      "courseId": 321
+    },
+    "expectedStatus": 403,
+    "actualStatus": 403,
+    "evidence": "Only enrolled students can review this course",
+    "databaseState": "Enrollment verification enforced",
+    "status": "PASS"
+  },
+  {
+    "testId": "IDOR-05",
+    "microservice": "Course Service",
+    "method": "PUT",
+    "endpoint": "/api/v1/courses/318 (cross-instructor)",
+    "request": {
+      "title": "Hacked Title"
+    },
+    "expectedStatus": 403,
+    "actualStatus": 403,
+    "evidence": "Access denied: You do not have ownership permission for this course.",
+    "databaseState": "CourseSecurityService ownership check enforced",
+    "status": "PASS"
+  },
+  {
+    "testId": "IDOR-06",
+    "microservice": "User Service",
+    "method": "PUT",
+    "endpoint": "/api/v1/users/{id}/status (student caller)",
+    "request": {
+      "status": "SUSPENDED"
+    },
+    "expectedStatus": 403,
+    "actualStatus": 403,
+    "evidence": "Admin role required",
+    "databaseState": "authorizeAdminRole enforced",
+    "status": "PASS"
+  },
+  {
+    "testId": "IDOR-07",
+    "microservice": "Admin Service",
+    "method": "POST",
+    "endpoint": "/api/v1/banners (student caller)",
+    "request": {
+      "title": "Malicious Banner"
+    },
+    "expectedStatus": 403,
+    "actualStatus": 403,
+    "evidence": "Insufficient permissions",
+    "databaseState": "Admin role check enforced",
+    "status": "PASS"
+  },
+  {
+    "testId": "AUTH-01",
+    "microservice": "User Service",
+    "method": "POST",
+    "endpoint": "/api/v1/auth/refresh (token rotation)",
+    "request": null,
+    "expectedStatus": 200,
+    "actualStatus": 200,
+    "evidence": "New token pair issued",
+    "databaseState": "Old refresh token blacklisted",
+    "status": "PASS"
+  },
+  {
+    "testId": "AUTH-02",
+    "microservice": "User Service",
+    "method": "POST",
+    "endpoint": "/api/v1/auth/refresh (reusing blacklisted token)",
+    "request": null,
+    "expectedStatus": 401,
+    "actualStatus": 401,
+    "evidence": "Invalid refresh token",
+    "databaseState": "Blacklist lookup rejects replayed refresh token",
+    "status": "PASS"
+  },
+  {
+    "testId": "AUTH-03",
+    "microservice": "API Gateway",
+    "method": "GET",
+    "endpoint": "/api/v1/users/me (expired JWT)",
+    "request": null,
+    "expectedStatus": 401,
+    "actualStatus": 401,
+    "evidence": "Invalid or expired token",
+    "databaseState": "Rejected before routing downstream",
+    "status": "PASS"
+  },
+  {
+    "testId": "AUTH-04",
+    "microservice": "API Gateway",
+    "method": "GET",
+    "endpoint": "/api/v1/users/me (tampered signature)",
+    "request": null,
+    "expectedStatus": 401,
+    "actualStatus": 401,
+    "evidence": "Invalid or expired token",
+    "databaseState": "Signature check failure rejects request",
+    "status": "PASS"
+  },
+  {
+    "testId": "AUTH-05",
+    "microservice": "User Service",
+    "method": "POST",
+    "endpoint": "/api/v1/auth/register (duplicate email)",
+    "request": {
+      "email": "student_suite_a_1793976934786@cyberlearnix.test"
+    },
+    "expectedStatus": 409,
+    "actualStatus": 409,
+    "evidence": "Email is already registered: student_suite_a_1793976934786@cyberlearnix.test",
+    "databaseState": "Conflict returned, no duplicate row in DB",
+    "status": "PASS"
+  },
+  {
+    "testId": "AUTH-06",
+    "microservice": "User Service",
+    "method": "POST",
+    "endpoint": "/api/v1/auth/verify-email (consumed OTP replay)",
+    "request": {
+      "otp": "900743"
+    },
+    "expectedStatus": 410,
+    "actualStatus": 410,
+    "evidence": "OTP expired",
+    "databaseState": "OTP is marked consumed/expired",
+    "status": "PASS"
+  },
+  {
+    "testId": "AUTH-07",
+    "microservice": "User Service",
+    "method": "DB Verification",
+    "endpoint": "User account status progression",
+    "request": null,
+    "expectedStatus": "ACTIVE",
+    "actualStatus": "ACTIVE",
+    "evidence": "User progressed from PENDING_VERIFICATION to ACTIVE",
+    "databaseState": "Status in DB: ACTIVE",
+    "status": "PASS"
+  },
+  {
+    "testId": "DATA-01",
+    "microservice": "Course Service",
+    "method": "DB Verification",
+    "endpoint": "Course 318 instructor linkage",
+    "request": null,
+    "expectedStatus": "4ed98d5a-847e-5d3c-a092-2e19967a45e0",
+    "actualStatus": "4ed98d5a-847e-5d3c-a092-2e19967a45e0",
+    "evidence": "Linked to active instructor",
+    "databaseState": "InstructorId: 4ed98d5a-847e-5d3c-a092-2e19967a45e0",
+    "status": "PASS"
+  },
+  {
+    "testId": "DATA-02",
+    "microservice": "Course Service",
+    "method": "DB Verification",
+    "endpoint": "Course 318 curriculum sections count",
+    "request": null,
+    "expectedStatus": "1",
+    "actualStatus": "1",
+    "evidence": "Section 2774 properly mapped to Course 318",
+    "databaseState": "Count: 1",
+    "status": "PASS"
+  },
+  {
+    "testId": "DATA-03",
+    "microservice": "Notification Service",
+    "method": "GET",
+    "endpoint": "/api/v1/users/me/notifications",
+    "request": null,
+    "expectedStatus": 200,
+    "actualStatus": 200,
+    "evidence": "User scoped feed",
+    "databaseState": "No cross-user notification leakage",
+    "status": "PASS"
+  },
+  {
+    "testId": "DATA-04",
+    "microservice": "Payment Service",
+    "method": "DB Verification",
+    "endpoint": "Payment transaction amount reconciliation",
+    "request": null,
+    "expectedStatus": "2624.25",
+    "actualStatus": "2624.25",
+    "evidence": "Reconciles exact initiation amount (2624.25)",
+    "databaseState": "DB Amount: 2624.25",
+    "status": "PASS"
+  }
+]

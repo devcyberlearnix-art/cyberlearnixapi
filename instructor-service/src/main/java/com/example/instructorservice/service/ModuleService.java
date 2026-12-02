@@ -9,7 +9,7 @@ import com.example.instructorservice.exeception.ForbiddenException;
 import com.example.instructorservice.exeception.NotFoundException;
 import com.example.instructorservice.exeception.ValidationException;
 import com.example.instructorservice.repository.*;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;

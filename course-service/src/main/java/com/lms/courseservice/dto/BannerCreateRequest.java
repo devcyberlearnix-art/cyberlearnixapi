@@ -25,11 +25,11 @@ public class BannerCreateRequest {
     private String description;
 
     @NotBlank(message = "Image URL is required")
-    @Pattern(regexp = "^(https?|ftp)://[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]",
+    @Pattern(regexp = "^((https?|ftp)://|/)[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]",
              message = "Image URL must be a valid URL")
     private String imageUrl;
 
-    @Pattern(regexp = "^(https?|ftp)://[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]",
+    @Pattern(regexp = "^((https?|ftp)://|/)[-a-zA-Z0-9+&@#/%?=~_|!:,.;]*[-a-zA-Z0-9+&@#/%=~_|]",
              message = "Mobile image URL must be a valid URL")
     private String mobileImageUrl;
 

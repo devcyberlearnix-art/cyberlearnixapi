@@ -20,7 +20,13 @@ public interface AdminEmailChangeRequestRepository extends JpaRepository<AdminEm
      * Used when a new request is initiated to clean up stale sessions.
      */
     @Modifying
-    @Query("UPDATE AdminEmailChangeRequest r SET r.status = 'EXPIRED' " +
-           "WHERE r.adminId = :adminId AND r.status = 'PENDING'")
-    int expirePendingRequestsForAdmin(@Param("adminId") UUID adminId);
+    @Query("UPDATE AdminEmailChangeRequest r SET r.status = :expiredStatus " +
+           "WHERE r.adminId = :adminId AND r.status = :pendingStatus")
+    int expirePendingRequestsForAdmin(@Param("adminId") UUID adminId,
+                                      @Param("expiredStatus") AdminEmailChangeRequest.Status expiredStatus,
+                                      @Param("pendingStatus") AdminEmailChangeRequest.Status pendingStatus);
+
+    default int expirePendingRequestsForAdmin(UUID adminId) {
+        return expirePendingRequestsForAdmin(adminId, AdminEmailChangeRequest.Status.EXPIRED, AdminEmailChangeRequest.Status.PENDING);
+    }
 }

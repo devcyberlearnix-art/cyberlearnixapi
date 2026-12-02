@@ -50,7 +50,7 @@ public class SharedJwtValidator {
         }
 
         if (audience != null && !audience.isBlank()) {
-            builder.audience().add(audience);
+            builder.audience().add(audience).and();
         }
 
         return builder.signWith(secretKey).compact();
@@ -81,7 +81,7 @@ public class SharedJwtValidator {
 
             if (audience != null && !audience.isBlank()) {
                 log.debug("[SharedJwtValidator] Requiring audience: {}", audience);
-                parserBuilder.require("aud", audience);
+                parserBuilder.requireAudience(audience);
                 log.debug("[SharedJwtValidator] Audience validation passed");
             }
 

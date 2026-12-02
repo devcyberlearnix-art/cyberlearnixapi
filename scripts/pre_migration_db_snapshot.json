@@ -1,0 +1,3048 @@
+{
+  "lms_course_db": {
+    "tables": {
+      "assignment_submissions": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "assignment_id",
+            "type": "bigint"
+          },
+          {
+            "name": "attempt_number",
+            "type": "integer"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "feedback",
+            "type": "character varying"
+          },
+          {
+            "name": "file_url",
+            "type": "character varying"
+          },
+          {
+            "name": "graded_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "graded_by",
+            "type": "uuid"
+          },
+          {
+            "name": "score",
+            "type": "integer"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "student_id",
+            "type": "uuid"
+          },
+          {
+            "name": "submission_text",
+            "type": "character varying"
+          },
+          {
+            "name": "submitted_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 885
+      },
+      "assignments": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "allowed_file_types",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "created_by",
+            "type": "uuid"
+          },
+          {
+            "name": "description",
+            "type": "character varying"
+          },
+          {
+            "name": "due_date",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "instructions",
+            "type": "character varying"
+          },
+          {
+            "name": "max_file_size_bytes",
+            "type": "bigint"
+          },
+          {
+            "name": "max_score",
+            "type": "integer"
+          },
+          {
+            "name": "section_id",
+            "type": "bigint"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 295
+      },
+      "banners": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "alt_text",
+            "type": "character varying"
+          },
+          {
+            "name": "clicks",
+            "type": "bigint"
+          },
+          {
+            "name": "conversions",
+            "type": "bigint"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp with time zone"
+          },
+          {
+            "name": "created_by",
+            "type": "character varying"
+          },
+          {
+            "name": "cta_text",
+            "type": "character varying"
+          },
+          {
+            "name": "cta_url",
+            "type": "character varying"
+          },
+          {
+            "name": "deleted_at",
+            "type": "timestamp with time zone"
+          },
+          {
+            "name": "deleted_by",
+            "type": "character varying"
+          },
+          {
+            "name": "description",
+            "type": "text"
+          },
+          {
+            "name": "display_order",
+            "type": "integer"
+          },
+          {
+            "name": "end_date",
+            "type": "timestamp with time zone"
+          },
+          {
+            "name": "image_url",
+            "type": "character varying"
+          },
+          {
+            "name": "impressions",
+            "type": "bigint"
+          },
+          {
+            "name": "last_click_at",
+            "type": "timestamp with time zone"
+          },
+          {
+            "name": "last_impression_at",
+            "type": "timestamp with time zone"
+          },
+          {
+            "name": "mobile_image_url",
+            "type": "character varying"
+          },
+          {
+            "name": "start_date",
+            "type": "timestamp with time zone"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "target_type",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp with time zone"
+          },
+          {
+            "name": "updated_by",
+            "type": "character varying"
+          },
+          {
+            "name": "overlay_type",
+            "type": "character varying"
+          },
+          {
+            "name": "overlay_color",
+            "type": "character varying"
+          },
+          {
+            "name": "overlay_opacity",
+            "type": "integer"
+          },
+          {
+            "name": "gradient_direction",
+            "type": "character varying"
+          },
+          {
+            "name": "heading_color",
+            "type": "character varying"
+          },
+          {
+            "name": "description_color",
+            "type": "character varying"
+          },
+          {
+            "name": "text_shadow_enabled",
+            "type": "boolean"
+          },
+          {
+            "name": "content_alignment",
+            "type": "character varying"
+          },
+          {
+            "name": "vertical_alignment",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 20
+      },
+      "certificate_revocations": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "certificate_number",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "course_title",
+            "type": "character varying"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "original_certificate_url",
+            "type": "character varying"
+          },
+          {
+            "name": "original_issued_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "revocation_reason",
+            "type": "character varying"
+          },
+          {
+            "name": "revoked_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "revoked_by",
+            "type": "uuid"
+          },
+          {
+            "name": "student_id",
+            "type": "uuid"
+          },
+          {
+            "name": "student_name",
+            "type": "character varying"
+          },
+          {
+            "name": "verification_code",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 0
+      },
+      "certificate_sequences": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "last_sequence",
+            "type": "bigint"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "year",
+            "type": "integer"
+          }
+        ],
+        "rowCount": 0
+      },
+      "certificates": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "certificate_number",
+            "type": "character varying"
+          },
+          {
+            "name": "certificate_url",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "course_title",
+            "type": "character varying"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "enrollment_id",
+            "type": "bigint"
+          },
+          {
+            "name": "issued_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "student_id",
+            "type": "uuid"
+          },
+          {
+            "name": "student_name",
+            "type": "character varying"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "verification_code",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 0
+      },
+      "course_faq": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "answer",
+            "type": "text"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "display_order",
+            "type": "integer"
+          },
+          {
+            "name": "question",
+            "type": "text"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 595
+      },
+      "course_materials": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "file_size",
+            "type": "bigint"
+          },
+          {
+            "name": "file_url",
+            "type": "text"
+          },
+          {
+            "name": "material_name",
+            "type": "character varying"
+          },
+          {
+            "name": "material_type",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 4430
+      },
+      "course_previews": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "duration",
+            "type": "integer"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "video_url",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 295
+      },
+      "course_requirements": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "requirement_text",
+            "type": "text"
+          },
+          {
+            "name": "requirement_type",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 900
+      },
+      "courses": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "category",
+            "type": "character varying"
+          },
+          {
+            "name": "description",
+            "type": "character varying"
+          },
+          {
+            "name": "instructor_id",
+            "type": "uuid"
+          },
+          {
+            "name": "instructor_name",
+            "type": "character varying"
+          },
+          {
+            "name": "is_published",
+            "type": "boolean"
+          },
+          {
+            "name": "language",
+            "type": "character varying"
+          },
+          {
+            "name": "level",
+            "type": "character varying"
+          },
+          {
+            "name": "premium",
+            "type": "boolean"
+          },
+          {
+            "name": "price",
+            "type": "numeric"
+          },
+          {
+            "name": "search_count",
+            "type": "bigint"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "subtitle",
+            "type": "character varying"
+          },
+          {
+            "name": "thumbnail",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "view_count",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 443
+      },
+      "discussion_replies": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "discussion_id",
+            "type": "bigint"
+          },
+          {
+            "name": "user_id",
+            "type": "character varying"
+          },
+          {
+            "name": "user_name",
+            "type": "character varying"
+          },
+          {
+            "name": "user_avatar",
+            "type": "character varying"
+          },
+          {
+            "name": "user_role",
+            "type": "character varying"
+          },
+          {
+            "name": "content",
+            "type": "text"
+          },
+          {
+            "name": "is_instructor_answer",
+            "type": "boolean"
+          },
+          {
+            "name": "is_edited",
+            "type": "boolean"
+          },
+          {
+            "name": "is_deleted",
+            "type": "boolean"
+          },
+          {
+            "name": "upvotes",
+            "type": "integer"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 1
+      },
+      "discussion_upvotes": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "user_id",
+            "type": "character varying"
+          },
+          {
+            "name": "target_type",
+            "type": "character varying"
+          },
+          {
+            "name": "target_id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 2
+      },
+      "enrollment": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "completed_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "enrolled_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "last_lecture_id",
+            "type": "bigint"
+          },
+          {
+            "name": "progress",
+            "type": "double precision"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "student_id",
+            "type": "uuid"
+          },
+          {
+            "name": "student_name",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 13839
+      },
+      "learning_outcomes": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "outcome_text",
+            "type": "text"
+          },
+          {
+            "name": "skill_category",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 1200
+      },
+      "lecture_discussions": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "section_id",
+            "type": "bigint"
+          },
+          {
+            "name": "lecture_id",
+            "type": "bigint"
+          },
+          {
+            "name": "user_id",
+            "type": "character varying"
+          },
+          {
+            "name": "user_name",
+            "type": "character varying"
+          },
+          {
+            "name": "user_avatar",
+            "type": "character varying"
+          },
+          {
+            "name": "user_role",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "content",
+            "type": "text"
+          },
+          {
+            "name": "type",
+            "type": "character varying"
+          },
+          {
+            "name": "is_pinned",
+            "type": "boolean"
+          },
+          {
+            "name": "is_resolved",
+            "type": "boolean"
+          },
+          {
+            "name": "is_edited",
+            "type": "boolean"
+          },
+          {
+            "name": "is_deleted",
+            "type": "boolean"
+          },
+          {
+            "name": "upvotes",
+            "type": "integer"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 3
+      },
+      "lecture_progress": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "completed_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "last_accessed_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "lecture_id",
+            "type": "bigint"
+          },
+          {
+            "name": "progress_percentage",
+            "type": "integer"
+          },
+          {
+            "name": "started_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "student_id",
+            "type": "uuid"
+          },
+          {
+            "name": "time_spent_seconds",
+            "type": "integer"
+          }
+        ],
+        "rowCount": 2497
+      },
+      "lectures": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "description",
+            "type": "character varying"
+          },
+          {
+            "name": "duration",
+            "type": "integer"
+          },
+          {
+            "name": "order_index",
+            "type": "integer"
+          },
+          {
+            "name": "preview_enabled",
+            "type": "boolean"
+          },
+          {
+            "name": "resources",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "type",
+            "type": "character varying"
+          },
+          {
+            "name": "video_url",
+            "type": "character varying"
+          },
+          {
+            "name": "section_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 17699
+      },
+      "live_class_attendances": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "duration_seconds",
+            "type": "bigint"
+          },
+          {
+            "name": "joined_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "left_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "live_class_id",
+            "type": "bigint"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "student_id",
+            "type": "uuid"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 40
+      },
+      "live_classes": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "cancelled_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "description",
+            "type": "character varying"
+          },
+          {
+            "name": "instructor_id",
+            "type": "uuid"
+          },
+          {
+            "name": "max_participants",
+            "type": "integer"
+          },
+          {
+            "name": "meeting_provider",
+            "type": "character varying"
+          },
+          {
+            "name": "meeting_url",
+            "type": "character varying"
+          },
+          {
+            "name": "recording_url",
+            "type": "character varying"
+          },
+          {
+            "name": "scheduled_end_time",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "scheduled_start_time",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "section_id",
+            "type": "bigint"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 59
+      },
+      "quiz_answers": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "attempt_id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "is_correct",
+            "type": "boolean"
+          },
+          {
+            "name": "marks_obtained",
+            "type": "integer"
+          },
+          {
+            "name": "question_id",
+            "type": "bigint"
+          },
+          {
+            "name": "selected_option_ids",
+            "type": "text"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 0
+      },
+      "quiz_attempts": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "attempt_number",
+            "type": "integer"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "passed",
+            "type": "boolean"
+          },
+          {
+            "name": "percentage",
+            "type": "integer"
+          },
+          {
+            "name": "quiz_id",
+            "type": "bigint"
+          },
+          {
+            "name": "score",
+            "type": "integer"
+          },
+          {
+            "name": "started_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "student_id",
+            "type": "uuid"
+          },
+          {
+            "name": "submitted_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 0
+      },
+      "quiz_options": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "is_correct",
+            "type": "boolean"
+          },
+          {
+            "name": "option_text",
+            "type": "text"
+          },
+          {
+            "name": "order_index",
+            "type": "integer"
+          },
+          {
+            "name": "question_id",
+            "type": "bigint"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 3540
+      },
+      "quiz_questions": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "explanation",
+            "type": "text"
+          },
+          {
+            "name": "marks",
+            "type": "integer"
+          },
+          {
+            "name": "order_index",
+            "type": "integer"
+          },
+          {
+            "name": "question_text",
+            "type": "text"
+          },
+          {
+            "name": "question_type",
+            "type": "character varying"
+          },
+          {
+            "name": "quiz_id",
+            "type": "bigint"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 885
+      },
+      "quizzes": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "created_by",
+            "type": "uuid"
+          },
+          {
+            "name": "description",
+            "type": "character varying"
+          },
+          {
+            "name": "instructions",
+            "type": "character varying"
+          },
+          {
+            "name": "max_attempts",
+            "type": "integer"
+          },
+          {
+            "name": "passing_score",
+            "type": "integer"
+          },
+          {
+            "name": "section_id",
+            "type": "bigint"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "time_limit_minutes",
+            "type": "integer"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "total_marks",
+            "type": "integer"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 295
+      },
+      "sections": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "order_index",
+            "type": "integer"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "description",
+            "type": "text"
+          }
+        ],
+        "rowCount": 2774
+      }
+    },
+    "totalRows": 50697
+  },
+  "lms_user_db": {
+    "tables": {
+      "audit_logs": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "action",
+            "type": "character varying"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "device",
+            "type": "character varying"
+          },
+          {
+            "name": "ip_address",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "user_id_snapshot",
+            "type": "uuid"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 75
+      },
+      "email_change_audit_logs": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "changed_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "failure_reason",
+            "type": "character varying"
+          },
+          {
+            "name": "ip_address",
+            "type": "character varying"
+          },
+          {
+            "name": "new_email",
+            "type": "character varying"
+          },
+          {
+            "name": "old_email",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "user_agent",
+            "type": "text"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 0
+      },
+      "email_change_requests": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "expiry_time",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "new_email",
+            "type": "character varying"
+          },
+          {
+            "name": "new_email_verified",
+            "type": "boolean"
+          },
+          {
+            "name": "new_otp_session_id",
+            "type": "character varying"
+          },
+          {
+            "name": "old_email_verified",
+            "type": "boolean"
+          },
+          {
+            "name": "old_otp_session_id",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 0
+      },
+      "instructor_applications": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "additional_notes",
+            "type": "text"
+          },
+          {
+            "name": "application_form_path",
+            "type": "character varying"
+          },
+          {
+            "name": "bank_account_number",
+            "type": "character varying"
+          },
+          {
+            "name": "bank_details_path",
+            "type": "character varying"
+          },
+          {
+            "name": "bank_ifsc",
+            "type": "character varying"
+          },
+          {
+            "name": "bank_name",
+            "type": "character varying"
+          },
+          {
+            "name": "demo_lecture_ppt_path",
+            "type": "character varying"
+          },
+          {
+            "name": "demo_lecture_recording_path",
+            "type": "character varying"
+          },
+          {
+            "name": "educational_certificates_path",
+            "type": "character varying"
+          },
+          {
+            "name": "experience_letter_path",
+            "type": "character varying"
+          },
+          {
+            "name": "government_id_proof_path",
+            "type": "character varying"
+          },
+          {
+            "name": "internship_certificate_path",
+            "type": "character varying"
+          },
+          {
+            "name": "pan_document_path",
+            "type": "character varying"
+          },
+          {
+            "name": "pan_number",
+            "type": "character varying"
+          },
+          {
+            "name": "passport_photo_path",
+            "type": "character varying"
+          },
+          {
+            "name": "portfolio_path",
+            "type": "character varying"
+          },
+          {
+            "name": "projects_path",
+            "type": "character varying"
+          },
+          {
+            "name": "rejection_reason",
+            "type": "character varying"
+          },
+          {
+            "name": "resume_path",
+            "type": "character varying"
+          },
+          {
+            "name": "reviewed_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "reviewed_by",
+            "type": "character varying"
+          },
+          {
+            "name": "skill_certificates_path",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "submitted_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          },
+          {
+            "name": "subject",
+            "type": "character varying"
+          },
+          {
+            "name": "specialization",
+            "type": "character varying"
+          },
+          {
+            "name": "experience",
+            "type": "character varying"
+          },
+          {
+            "name": "bio",
+            "type": "text"
+          },
+          {
+            "name": "phone",
+            "type": "character varying"
+          },
+          {
+            "name": "linkedin_url",
+            "type": "character varying"
+          },
+          {
+            "name": "website_url",
+            "type": "character varying"
+          },
+          {
+            "name": "admin_notes",
+            "type": "text"
+          },
+          {
+            "name": "requested_info",
+            "type": "text"
+          }
+        ],
+        "rowCount": 20
+      },
+      "password_histories": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "password_hash",
+            "type": "character varying"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 0
+      },
+      "password_otps": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "attempts",
+            "type": "integer"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "expiry_time",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "new_password_hash",
+            "type": "character varying"
+          },
+          {
+            "name": "otp_hash",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 0
+      },
+      "user_sessions": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "access_token",
+            "type": "text"
+          },
+          {
+            "name": "browser",
+            "type": "character varying"
+          },
+          {
+            "name": "city",
+            "type": "character varying"
+          },
+          {
+            "name": "country",
+            "type": "character varying"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "device_id",
+            "type": "character varying"
+          },
+          {
+            "name": "device_info",
+            "type": "character varying"
+          },
+          {
+            "name": "device_name",
+            "type": "character varying"
+          },
+          {
+            "name": "device_type",
+            "type": "character varying"
+          },
+          {
+            "name": "expires_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "ip_address",
+            "type": "character varying"
+          },
+          {
+            "name": "latitude",
+            "type": "double precision"
+          },
+          {
+            "name": "longitude",
+            "type": "double precision"
+          },
+          {
+            "name": "operating_system",
+            "type": "character varying"
+          },
+          {
+            "name": "refresh_token",
+            "type": "text"
+          },
+          {
+            "name": "token",
+            "type": "text"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 265
+      },
+      "users": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "application_status",
+            "type": "character varying"
+          },
+          {
+            "name": "applied_role",
+            "type": "character varying"
+          },
+          {
+            "name": "browser",
+            "type": "character varying"
+          },
+          {
+            "name": "city",
+            "type": "character varying"
+          },
+          {
+            "name": "country",
+            "type": "character varying"
+          },
+          {
+            "name": "country_code",
+            "type": "character varying"
+          },
+          {
+            "name": "cover_photo",
+            "type": "character varying"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "device",
+            "type": "character varying"
+          },
+          {
+            "name": "dob",
+            "type": "character varying"
+          },
+          {
+            "name": "email",
+            "type": "character varying"
+          },
+          {
+            "name": "failed_login_attempts",
+            "type": "integer"
+          },
+          {
+            "name": "field_of_study",
+            "type": "character varying"
+          },
+          {
+            "name": "first_name",
+            "type": "character varying"
+          },
+          {
+            "name": "gender",
+            "type": "character varying"
+          },
+          {
+            "name": "highest_qualification",
+            "type": "character varying"
+          },
+          {
+            "name": "ip_address",
+            "type": "character varying"
+          },
+          {
+            "name": "is_instructor_approved",
+            "type": "boolean"
+          },
+          {
+            "name": "last_device",
+            "type": "character varying"
+          },
+          {
+            "name": "last_login",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "last_name",
+            "type": "character varying"
+          },
+          {
+            "name": "locked_until",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "mobile",
+            "type": "character varying"
+          },
+          {
+            "name": "mobile_hash",
+            "type": "character varying"
+          },
+          {
+            "name": "organization",
+            "type": "character varying"
+          },
+          {
+            "name": "os",
+            "type": "character varying"
+          },
+          {
+            "name": "password",
+            "type": "character varying"
+          },
+          {
+            "name": "preferred_language",
+            "type": "character varying"
+          },
+          {
+            "name": "profile_photo",
+            "type": "character varying"
+          },
+          {
+            "name": "provider",
+            "type": "character varying"
+          },
+          {
+            "name": "provider_id",
+            "type": "character varying"
+          },
+          {
+            "name": "reset_token",
+            "type": "character varying"
+          },
+          {
+            "name": "reset_token_expiry",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "role",
+            "type": "character varying"
+          },
+          {
+            "name": "skills",
+            "type": "character varying"
+          },
+          {
+            "name": "state",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "user_agent",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 161
+      }
+    },
+    "totalRows": 521
+  },
+  "lms_order_db": {
+    "tables": {
+      "order_item": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "order_id",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 282
+      },
+      "orders": {
+        "columns": [
+          {
+            "name": "order_id",
+            "type": "character varying"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "total_amount",
+            "type": "double precision"
+          },
+          {
+            "name": "user_id",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 149
+      },
+      "refund": {
+        "columns": [
+          {
+            "name": "refund_id",
+            "type": "character varying"
+          },
+          {
+            "name": "amount",
+            "type": "double precision"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "order_id",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 0
+      }
+    },
+    "totalRows": 431
+  },
+  "lms_coupon_db": {
+    "tables": {
+      "campaign": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "character varying"
+          },
+          {
+            "name": "description",
+            "type": "character varying"
+          },
+          {
+            "name": "end_date",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "is_active",
+            "type": "boolean"
+          },
+          {
+            "name": "name",
+            "type": "character varying"
+          },
+          {
+            "name": "start_date",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 0
+      },
+      "coupon_courses": {
+        "columns": [
+          {
+            "name": "coupon_id",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 0
+      },
+      "coupon_usage_history": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "character varying"
+          },
+          {
+            "name": "coupon_code",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "used_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "user_id",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 2
+      },
+      "coupons": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "character varying"
+          },
+          {
+            "name": "applicable_to",
+            "type": "character varying"
+          },
+          {
+            "name": "assigned_user_id",
+            "type": "character varying"
+          },
+          {
+            "name": "campaign_id",
+            "type": "character varying"
+          },
+          {
+            "name": "code",
+            "type": "character varying"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "created_by_id",
+            "type": "character varying"
+          },
+          {
+            "name": "created_by_role",
+            "type": "character varying"
+          },
+          {
+            "name": "description",
+            "type": "character varying"
+          },
+          {
+            "name": "discount_type",
+            "type": "character varying"
+          },
+          {
+            "name": "discount_value",
+            "type": "double precision"
+          },
+          {
+            "name": "end_time",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "expiry_date",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "is_active",
+            "type": "boolean"
+          },
+          {
+            "name": "maximum_discount_amount",
+            "type": "double precision"
+          },
+          {
+            "name": "min_purchase",
+            "type": "double precision"
+          },
+          {
+            "name": "minimum_order_amount",
+            "type": "double precision"
+          },
+          {
+            "name": "per_user_limit",
+            "type": "integer"
+          },
+          {
+            "name": "stackable",
+            "type": "boolean"
+          },
+          {
+            "name": "start_time",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "usage_limit",
+            "type": "integer"
+          },
+          {
+            "name": "used_count",
+            "type": "integer"
+          }
+        ],
+        "rowCount": 25
+      }
+    },
+    "totalRows": 27
+  },
+  "lms_review_db": {
+    "tables": {
+      "reviews": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "comment",
+            "type": "text"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "rating",
+            "type": "integer"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          },
+          {
+            "name": "review_uuid",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 256
+      }
+    },
+    "totalRows": 256
+  },
+  "lms_instructor_db": {
+    "tables": {
+      "announcement": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "message",
+            "type": "text"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 0
+      },
+      "content": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "duration",
+            "type": "integer"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "type",
+            "type": "character varying"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "instructor_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 3
+      },
+      "course": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "archived_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "category",
+            "type": "character varying"
+          },
+          {
+            "name": "course_service_id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "description",
+            "type": "character varying"
+          },
+          {
+            "name": "language",
+            "type": "character varying"
+          },
+          {
+            "name": "level",
+            "type": "character varying"
+          },
+          {
+            "name": "preview_video_url",
+            "type": "character varying"
+          },
+          {
+            "name": "price",
+            "type": "double precision"
+          },
+          {
+            "name": "published_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "slug",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "subtitle",
+            "type": "character varying"
+          },
+          {
+            "name": "sync_status",
+            "type": "character varying"
+          },
+          {
+            "name": "thumbnail_url",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "instructor_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 132
+      },
+      "course_message": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "message",
+            "type": "text"
+          },
+          {
+            "name": "sent_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "subject",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 0
+      },
+      "course_tags": {
+        "columns": [
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "tags",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 0
+      },
+      "enrollment": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "active",
+            "type": "boolean"
+          },
+          {
+            "name": "completion_rate",
+            "type": "double precision"
+          },
+          {
+            "name": "enrolled_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "grade",
+            "type": "double precision"
+          },
+          {
+            "name": "last_activity_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "student_id",
+            "type": "uuid"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 0
+      },
+      "instructor": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "email",
+            "type": "character varying"
+          },
+          {
+            "name": "headline",
+            "type": "character varying"
+          },
+          {
+            "name": "name",
+            "type": "character varying"
+          },
+          {
+            "name": "rating",
+            "type": "double precision"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          },
+          {
+            "name": "verified",
+            "type": "boolean"
+          }
+        ],
+        "rowCount": 29
+      },
+      "modules": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "description",
+            "type": "character varying"
+          },
+          {
+            "name": "module_order",
+            "type": "integer"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 3
+      },
+      "payment": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "amount",
+            "type": "double precision"
+          },
+          {
+            "name": "paid_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "student_id",
+            "type": "uuid"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 0
+      },
+      "resources": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "file_name",
+            "type": "character varying"
+          },
+          {
+            "name": "file_size",
+            "type": "bigint"
+          },
+          {
+            "name": "file_type",
+            "type": "character varying"
+          },
+          {
+            "name": "file_url",
+            "type": "character varying"
+          },
+          {
+            "name": "content_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 3
+      },
+      "review": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "comment",
+            "type": "character varying"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "rating",
+            "type": "double precision"
+          },
+          {
+            "name": "student_id",
+            "type": "uuid"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          }
+        ],
+        "rowCount": 0
+      }
+    },
+    "totalRows": 170
+  },
+  "lms_notification_db": {
+    "tables": {
+      "announcement_channels": {
+        "columns": [
+          {
+            "name": "announcement_id",
+            "type": "uuid"
+          },
+          {
+            "name": "channel",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 0
+      },
+      "announcement_users": {
+        "columns": [
+          {
+            "name": "announcement_id",
+            "type": "uuid"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 0
+      },
+      "announcements": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "active",
+            "type": "boolean"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "created_by",
+            "type": "uuid"
+          },
+          {
+            "name": "message",
+            "type": "character varying"
+          },
+          {
+            "name": "priority",
+            "type": "character varying"
+          },
+          {
+            "name": "scheduled_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "send_to_all",
+            "type": "boolean"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          }
+        ],
+        "rowCount": 0
+      },
+      "certificate_channels": {
+        "columns": [
+          {
+            "name": "notification_id",
+            "type": "uuid"
+          },
+          {
+            "name": "channel",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 0
+      },
+      "certificate_delivery": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "attempted_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "channel",
+            "type": "character varying"
+          },
+          {
+            "name": "notification_id",
+            "type": "uuid"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 0
+      },
+      "certificate_notifications": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "certificate_id",
+            "type": "uuid"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "instructor_id",
+            "type": "uuid"
+          },
+          {
+            "name": "issued_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "message",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 0
+      },
+      "course_notification_channels": {
+        "columns": [
+          {
+            "name": "notification_id",
+            "type": "uuid"
+          },
+          {
+            "name": "channel",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 0
+      },
+      "course_notification_delivery": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "attempted_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "channel",
+            "type": "character varying"
+          },
+          {
+            "name": "notification_id",
+            "type": "uuid"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 0
+      },
+      "course_notifications": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "message",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 0
+      },
+      "device_tokens": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "character varying"
+          },
+          {
+            "name": "active",
+            "type": "boolean"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "device_id",
+            "type": "character varying"
+          },
+          {
+            "name": "device_type",
+            "type": "character varying"
+          },
+          {
+            "name": "token",
+            "type": "character varying"
+          },
+          {
+            "name": "user_id",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 1
+      },
+      "instructor_notification_channels": {
+        "columns": [
+          {
+            "name": "notification_id",
+            "type": "uuid"
+          },
+          {
+            "name": "channel",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 0
+      },
+      "instructor_notification_delivery": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "attempted_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "channel",
+            "type": "character varying"
+          },
+          {
+            "name": "notification_id",
+            "type": "uuid"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 0
+      },
+      "instructor_notifications": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "instructor_id",
+            "type": "uuid"
+          },
+          {
+            "name": "message",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 0
+      },
+      "notification_channels": {
+        "columns": [
+          {
+            "name": "notification_id",
+            "type": "uuid"
+          },
+          {
+            "name": "channel",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 243
+      },
+      "notification_users": {
+        "columns": [
+          {
+            "name": "notification_id",
+            "type": "uuid"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 243
+      },
+      "notifications": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "deleted_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "is_deleted",
+            "type": "boolean"
+          },
+          {
+            "name": "message",
+            "type": "character varying"
+          },
+          {
+            "name": "priority",
+            "type": "character varying"
+          },
+          {
+            "name": "status",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 243
+      },
+      "templates": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "character varying"
+          },
+          {
+            "name": "active",
+            "type": "boolean"
+          },
+          {
+            "name": "channel",
+            "type": "character varying"
+          },
+          {
+            "name": "content",
+            "type": "text"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "name",
+            "type": "character varying"
+          },
+          {
+            "name": "title",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 1
+      },
+      "user_preferences": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "email_enabled",
+            "type": "boolean"
+          },
+          {
+            "name": "in_app_enabled",
+            "type": "boolean"
+          },
+          {
+            "name": "push_enabled",
+            "type": "boolean"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "user_id",
+            "type": "uuid"
+          }
+        ],
+        "rowCount": 2
+      }
+    },
+    "totalRows": 733
+  },
+  "lms_cart_db": {
+    "tables": {
+      "cart_items": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "bigint"
+          },
+          {
+            "name": "coupon_code",
+            "type": "character varying"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "course_name",
+            "type": "character varying"
+          },
+          {
+            "name": "instructor_id",
+            "type": "character varying"
+          },
+          {
+            "name": "price",
+            "type": "double precision"
+          },
+          {
+            "name": "quantity",
+            "type": "integer"
+          },
+          {
+            "name": "user_id",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 96
+      }
+    },
+    "totalRows": 96
+  },
+  "lms_wishlist_db": {
+    "tables": {
+      "wishlist_items": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "uuid"
+          },
+          {
+            "name": "added_at",
+            "type": "timestamp without time zone"
+          },
+          {
+            "name": "course_id",
+            "type": "bigint"
+          },
+          {
+            "name": "user_id",
+            "type": "character varying"
+          }
+        ],
+        "rowCount": 253
+      }
+    },
+    "totalRows": 253
+  }
+}

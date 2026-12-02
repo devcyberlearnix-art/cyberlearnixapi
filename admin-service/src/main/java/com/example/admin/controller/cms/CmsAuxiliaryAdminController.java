@@ -22,6 +22,7 @@ public class CmsAuxiliaryAdminController {
 
     private final CmsAuxiliaryService auxiliaryService;
     private final CmsMediaService mediaService;
+    private final com.example.admin.service.cms.CmsMediaCleanupService mediaCleanupService;
 
     // ============================================================
     // TESTIMONIALS
@@ -139,6 +140,79 @@ public class CmsAuxiliaryAdminController {
     public ApiResponse<?> deleteMedia(@PathVariable UUID id) {
         mediaService.deleteMedia(id);
         return new ApiResponse<>(true, "Media asset deleted successfully", null, LocalDateTime.now().toString());
+    }
+
+    // ============================================================
+    // MEDIA ORPHAN CLEANUP
+    // ============================================================
+
+    @PostMapping("/media/cleanup")
+    public ApiResponse<Map<String, Object>> cleanupOrphanMedia(
+            @RequestParam(value = "dryRun", defaultValue = "true") boolean dryRun,
+            @RequestParam(value = "retentionHours", defaultValue = "24") int retentionHours) {
+        log.info("REST request for CMS media cleanup: dryRun={}, retentionHours={}", dryRun, retentionHours);
+        Map<String, Object> result = mediaCleanupService.cleanupOrphans(dryRun, retentionHours);
+        return new ApiResponse<>(true, "Media cleanup completed successfully", result, LocalDateTime.now().toString());
+    }
+
+    // ============================================================
+    // LEARNING PATHS (ADMIN)
+    // ============================================================
+
+    @GetMapping("/learning-paths")
+    public ApiResponse<List<CmsLearningPath>> getLearningPaths() {
+        return new ApiResponse<>(true, "Learning paths retrieved successfully", auxiliaryService.getAdminLearningPaths(), LocalDateTime.now().toString());
+    }
+
+    @PostMapping("/learning-paths")
+    public ApiResponse<CmsLearningPath> createLearningPath(@RequestBody CmsLearningPath path) {
+        return new ApiResponse<>(true, "Learning path created successfully", auxiliaryService.createLearningPath(path), LocalDateTime.now().toString());
+    }
+
+    @PutMapping("/learning-paths/{id}")
+    public ApiResponse<CmsLearningPath> updateLearningPath(@PathVariable Long id, @RequestBody CmsLearningPath path) {
+        return new ApiResponse<>(true, "Learning path updated successfully", auxiliaryService.updateLearningPath(id, path), LocalDateTime.now().toString());
+    }
+
+    @DeleteMapping("/learning-paths/{id}")
+    public ApiResponse<?> deleteLearningPath(@PathVariable Long id) {
+        auxiliaryService.deleteLearningPath(id);
+        return new ApiResponse<>(true, "Learning path deleted successfully", null, LocalDateTime.now().toString());
+    }
+
+    @PatchMapping("/learning-paths/{id}/publish")
+    public ApiResponse<CmsLearningPath> togglePublishLearningPath(@PathVariable Long id) {
+        return new ApiResponse<>(true, "Learning path publication status updated", auxiliaryService.togglePublishLearningPath(id), LocalDateTime.now().toString());
+    }
+
+    // ============================================================
+    // PLATFORM FAQS (ADMIN)
+    // ============================================================
+
+    @GetMapping("/faqs")
+    public ApiResponse<List<CmsFaq>> getFaqs(@RequestParam(value = "category", required = false) String category) {
+        return new ApiResponse<>(true, "Platform FAQs retrieved successfully", auxiliaryService.getAdminFaqs(category), LocalDateTime.now().toString());
+    }
+
+    @PostMapping("/faqs")
+    public ApiResponse<CmsFaq> createFaq(@RequestBody CmsFaq faq) {
+        return new ApiResponse<>(true, "Platform FAQ created successfully", auxiliaryService.createFaq(faq), LocalDateTime.now().toString());
+    }
+
+    @PutMapping("/faqs/{id}")
+    public ApiResponse<CmsFaq> updateFaq(@PathVariable Long id, @RequestBody CmsFaq faq) {
+        return new ApiResponse<>(true, "Platform FAQ updated successfully", auxiliaryService.updateFaq(id, faq), LocalDateTime.now().toString());
+    }
+
+    @DeleteMapping("/faqs/{id}")
+    public ApiResponse<?> deleteFaq(@PathVariable Long id) {
+        auxiliaryService.deleteFaq(id);
+        return new ApiResponse<>(true, "Platform FAQ deleted successfully", null, LocalDateTime.now().toString());
+    }
+
+    @PatchMapping("/faqs/{id}/publish")
+    public ApiResponse<CmsFaq> togglePublishFaq(@PathVariable Long id) {
+        return new ApiResponse<>(true, "Platform FAQ publication status updated", auxiliaryService.togglePublishFaq(id), LocalDateTime.now().toString());
     }
 }
 

@@ -1,13 +1,21 @@
 package com.example.admin.controller;
 
 import com.example.admin.client.AdminCourseServiceClient;
+import com.example.admin.dto.ApiResponse;
 import com.example.admin.dto.CourseListResponse;
+import com.example.admin.dto.ImageValidationResult;
+import com.example.admin.entity.cms.CmsMediaAsset;
+import com.example.admin.service.cms.CmsMediaService;
+import com.example.admin.service.storage.ImageValidationService;
+import com.example.admin.service.storage.StorageService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -21,9 +29,19 @@ import java.util.Map;
 public class AdminBannerController {
 
     private final AdminCourseServiceClient courseServiceClient;
+    private final StorageService storageService;
+    private final ImageValidationService imageValidationService;
+    private final CmsMediaService cmsMediaService;
 
-    public AdminBannerController(AdminCourseServiceClient courseServiceClient) {
+    public AdminBannerController(
+            AdminCourseServiceClient courseServiceClient,
+            StorageService storageService,
+            ImageValidationService imageValidationService,
+            CmsMediaService cmsMediaService) {
         this.courseServiceClient = courseServiceClient;
+        this.storageService = storageService;
+        this.imageValidationService = imageValidationService;
+        this.cmsMediaService = cmsMediaService;
     }
 
     /**
@@ -211,60 +229,53 @@ public class AdminBannerController {
      * Upload banner image
      */
     @PostMapping("/banners/upload-image")
-    public CourseListResponse uploadBannerImage(@RequestParam("file") MultipartFile file,
-                                                    @RequestParam(value = "imageType", defaultValue = "desktop") String imageType) {
-        try {
-            // For now, return a response indicating that image upload should be done directly via course service
-            // due to multipart complexity in service-to-service communication
-            return CourseListResponse.builder()
-                    .success(false)
-                    .message("Please upload images directly to Course Service at: " + courseServiceClient.getCourseServiceUrl() + "/api/v1/admin/banners/upload-image")
-                    .data(List.of(Map.of(
-                            "directUploadUrl", courseServiceClient.getCourseServiceUrl() + "/api/v1/admin/banners/upload-image",
-                            "useMultipart", true,
-                            "parameters", Map.of("file", "MultipartFile", "imageType", "String")
-                    )))
-                    .count(1)
-                    .timestamp(LocalDateTime.now().toString())
-                    .build();
-        } catch (Exception e) {
-            return CourseListResponse.builder()
-                    .success(false)
-                    .message("Image upload information: " + e.getMessage())
-                    .data(List.of())
-                    .count(0)
-                    .timestamp(LocalDateTime.now().toString())
-                    .build();
+    public ApiResponse<Map<String, Object>> uploadBannerImage(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(value = "imageType", defaultValue = "desktop") String imageType,
+            Authentication authentication) {
+        String adminUser = authentication != null ? authentication.getName() : "ADMIN";
+        ImageValidationResult valResult = imageValidationService.validateBannerImage(file);
+        if (!valResult.isValid()) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.BAD_REQUEST, valResult.getErrorMessage());
         }
+
+        CmsMediaAsset asset = cmsMediaService.uploadMedia(file, "Banner " + imageType + " image", adminUser);
+
+        Map<String, Object> data = new HashMap<>();
+        data.put("url", asset.getFileUrl());
+        data.put("imageUrl", asset.getFileUrl());
+        data.put("desktopImageUrl", asset.getFileUrl());
+        data.put("mobileImageUrl", asset.getFileUrl());
+        data.put("fileName", asset.getFileName());
+        data.put("fileSize", asset.getFileSize());
+        data.put("mimeType", asset.getMimeType());
+        data.put("width", valResult.getWidth());
+        data.put("height", valResult.getHeight());
+
+        return new ApiResponse<>(true, "Banner image uploaded successfully", data, LocalDateTime.now().toString());
     }
 
     /**
      * Validate banner image
      */
     @PostMapping("/banners/validate-image")
-    public CourseListResponse validateBannerImage(@RequestParam("file") MultipartFile file) {
-        try {
-            // For now, return a response indicating that image validation should be done directly via course service
-            return CourseListResponse.builder()
-                    .success(false)
-                    .message("Please validate images directly to Course Service at: " + courseServiceClient.getCourseServiceUrl() + "/api/v1/admin/banners/validate-image")
-                    .data(List.of(Map.of(
-                            "directValidationUrl", courseServiceClient.getCourseServiceUrl() + "/api/v1/admin/banners/validate-image",
-                            "useMultipart", true,
-                            "parameters", Map.of("file", "MultipartFile")
-                    )))
-                    .count(1)
-                    .timestamp(LocalDateTime.now().toString())
-                    .build();
-        } catch (Exception e) {
-            return CourseListResponse.builder()
-                    .success(false)
-                    .message("Image validation information: " + e.getMessage())
-                    .data(List.of())
-                    .count(0)
-                    .timestamp(LocalDateTime.now().toString())
-                    .build();
+    public ApiResponse<Map<String, Object>> validateBannerImage(@RequestParam("file") MultipartFile file) {
+        ImageValidationResult valResult = imageValidationService.validateBannerImage(file);
+        Map<String, Object> data = new HashMap<>();
+        data.put("valid", valResult.isValid());
+        if (!valResult.isValid()) {
+            data.put("errorMessage", valResult.getErrorMessage());
+            return new ApiResponse<>(false, valResult.getErrorMessage(), data, LocalDateTime.now().toString());
         }
+
+        data.put("width", valResult.getWidth());
+        data.put("height", valResult.getHeight());
+        data.put("aspectRatio", valResult.getAspectRatio());
+        data.put("mimeType", valResult.getMimeType());
+        data.put("fileSize", valResult.getFileSize());
+
+        return new ApiResponse<>(true, "Banner image is valid (16:9 aspect ratio)", data, LocalDateTime.now().toString());
     }
 
     /**

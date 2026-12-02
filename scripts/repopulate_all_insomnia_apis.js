@@ -409,3 +409,4 @@ fs.writeFileSync(docsExportPath, JSON.stringify(exportDoc, null, 2), 'utf8');
 fs.writeFileSync(rootLegacyExportPath, JSON.stringify(exportDoc, null, 2), 'utf8');
 
 console.log(`Generated export files successfully (${exportDoc.resources.length} resources).`);
+

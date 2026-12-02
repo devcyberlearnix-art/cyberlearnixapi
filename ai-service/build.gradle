@@ -1,0 +1,83 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.3.5'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.lms'
+version = '0.0.1-SNAPSHOT'
+description = 'Asivo AI Microservice - CyberLearnix'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+    implementation 'io.micrometer:micrometer-registry-prometheus'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // Spring Data JPA (Exclude Hibernate ORM completely)
+    implementation('org.springframework.boot:spring-boot-starter-data-jpa') {
+        exclude group: 'org.hibernate.orm', module: 'hibernate-core'
+    }
+
+    // EclipseLink Jakarta Persistence Provider (EclipseLink 4.0.4 for Jakarta Persistence 3.1)
+    implementation 'org.eclipse.persistence:org.eclipse.persistence.jpa:4.0.4'
+
+    // PostgreSQL JDBC Driver & pgvector
+    runtimeOnly "org.postgresql:postgresql:${postgresqlVersion}"
+    implementation 'com.pgvector:pgvector:0.1.6'
+
+    // iTextPDF for Course PDF Extraction & Ingestion
+    implementation "com.itextpdf:itext7-core:${itextpdfVersion}"
+
+    // Redis
+    implementation 'org.springframework.boot:spring-boot-starter-data-redis'
+    implementation 'org.springframework.boot:spring-boot-starter-cache'
+
+    // Resilience4j for circuit breaker & retry
+    implementation "io.github.resilience4j:resilience4j-spring-boot2:${resilience4jVersion}"
+    implementation "io.github.resilience4j:resilience4j-retry:${resilience4jVersion}"
+    implementation "io.github.resilience4j:resilience4j-circuitbreaker:${resilience4jVersion}"
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+
+    // Commonlibs for shared JWT validator, service auth, and error structures
+    implementation project(':commonlibs')
+
+    // JWT dependencies
+    implementation "io.jsonwebtoken:jjwt-api:${jjwtVersion}"
+    implementation "io.jsonwebtoken:jjwt-impl:${jjwtVersion}"
+    implementation "io.jsonwebtoken:jjwt-jackson:${jjwtVersion}"
+
+    // Jackson Datatype JSR310
+    implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
+    implementation "com.fasterxml.jackson.core:jackson-databind:${jacksonVersion}"
+
+    // Rate Limiting
+    implementation "com.bucket4j:bucket4j-core:${bucket4jVersion}"
+
+    // SpringDoc OpenAPI (compatible with Spring Boot 3)
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
+
+    compileOnly "org.projectlombok:lombok:${lombokVersion}"
+    annotationProcessor "org.projectlombok:lombok:${lombokVersion}"
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.springframework.security:spring-security-test'
+    testRuntimeOnly "com.h2database:h2:${h2Version}"
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
+

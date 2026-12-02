@@ -22,7 +22,8 @@ public class CourseSpecifications {
             return cb.or(
                 cb.like(cb.lower(root.get("title")), searchTerm),
                 cb.like(cb.lower(root.get("subtitle")), searchTerm),
-                cb.like(cb.lower(root.get("description")), searchTerm)
+                cb.like(cb.lower(root.get("description")), searchTerm),
+                cb.like(cb.lower(root.get("instructorName")), searchTerm)
             );
         };
     }

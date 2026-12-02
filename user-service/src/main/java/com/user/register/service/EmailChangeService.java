@@ -16,7 +16,7 @@ import com.user.register.repository.UserRepository;
 import com.user.register.repository.UserSessionRepository;
 import com.user.register.security.UnifiedJwtService;
 import jakarta.servlet.http.HttpServletRequest;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;

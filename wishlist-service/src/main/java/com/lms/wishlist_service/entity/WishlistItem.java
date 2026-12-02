@@ -30,6 +30,11 @@ public class WishlistItem {
 
     @PrePersist
     protected void onCreate() {
-        addedAt = LocalDateTime.now();
+        if (id == null) {
+            id = UUID.randomUUID();
+        }
+        if (addedAt == null) {
+            addedAt = LocalDateTime.now();
+        }
     }
 }

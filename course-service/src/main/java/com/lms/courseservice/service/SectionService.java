@@ -78,6 +78,10 @@ public class SectionService {
             section.setOrderIndex(updatedSection.getOrderIndex());
         }
 
+        if (updatedSection.getDescription() != null) {
+            section.setDescription(updatedSection.getDescription());
+        }
+
         Section savedSection = sectionRepository.save(section);
 
         // Evict cache for this course

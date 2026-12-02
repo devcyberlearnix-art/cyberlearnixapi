@@ -34,6 +34,7 @@ public class SectionController {
         CreateSectionResponse.SectionInfo info = new CreateSectionResponse.SectionInfo(
                 saved.getId(),
                 saved.getTitle(),
+                saved.getDescription(),
                 saved.getOrderIndex(),
                 saved.getCourse().getId(),
                 saved.getCourse().getTitle()

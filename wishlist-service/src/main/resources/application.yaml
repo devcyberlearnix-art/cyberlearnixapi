@@ -9,13 +9,14 @@ spring:
     driver-class-name: org.postgresql.Driver
 
   jpa:
-    open-in-view: false  # Professional: Disables the warning and improves performance
-    hibernate:
-      ddl-auto: update
-    show-sql: true
+    open-in-view: false
+    show-sql: false
     properties:
-      hibernate:
-        format_sql: true # Makes Hibernate logs easy to read in your terminal
+      eclipselink:
+        target-database: PostgreSQL
+        weaving: static
+        ddl-generation: none
+        logging.level: FINE
 
   autoconfigure:
     exclude:
@@ -24,6 +25,10 @@ spring:
 
   cache:
     type: none
+
+logging:
+  level:
+    org.eclipse.persistence: INFO
 
 # JWT (shared secret must match userservice/gateway)
 jwt:

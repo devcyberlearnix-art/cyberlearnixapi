@@ -69,4 +69,14 @@ public class Coupon {
 
     private String assignedUserId;
     private String campaignId;
+
+    @PrePersist
+    public void onPrePersist() {
+        if (this.id == null || this.id.isEmpty()) {
+            this.id = java.util.UUID.randomUUID().toString();
+        }
+        if (this.createdAt == null) {
+            this.createdAt = LocalDateTime.now();
+        }
+    }
 }

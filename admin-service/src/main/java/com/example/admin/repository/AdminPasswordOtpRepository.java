@@ -14,6 +14,12 @@ public interface AdminPasswordOtpRepository extends JpaRepository<AdminPasswordO
     Optional<AdminPasswordOtp> findByIdAndAdminId(UUID id, UUID adminId);
 
     @Modifying
-    @Query("UPDATE AdminPasswordOtp apo SET apo.status = 'EXPIRED' WHERE apo.adminId = :adminId AND apo.status = 'PENDING'")
-    int expirePendingOtpSessionsForAdmin(@Param("adminId") UUID adminId);
+    @Query("UPDATE AdminPasswordOtp apo SET apo.status = :expiredStatus WHERE apo.adminId = :adminId AND apo.status = :pendingStatus")
+    int expirePendingOtpSessionsForAdmin(@Param("adminId") UUID adminId,
+                                         @Param("expiredStatus") AdminPasswordOtp.Status expiredStatus,
+                                         @Param("pendingStatus") AdminPasswordOtp.Status pendingStatus);
+
+    default int expirePendingOtpSessionsForAdmin(UUID adminId) {
+        return expirePendingOtpSessionsForAdmin(adminId, AdminPasswordOtp.Status.EXPIRED, AdminPasswordOtp.Status.PENDING);
+    }
 }

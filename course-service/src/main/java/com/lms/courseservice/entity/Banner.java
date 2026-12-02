@@ -65,15 +65,19 @@ public class Banner {
     @Column(name = "target_type", length = 20, nullable = true)
     private BannerTargetType targetType;
 
+    @Convert(converter = com.lms.courseservice.config.SafeInstantConverter.class)
     @Column(name = "start_date")
     private Instant startDate;
 
+    @Convert(converter = com.lms.courseservice.config.SafeInstantConverter.class)
     @Column(name = "end_date")
     private Instant endDate;
 
+    @Convert(converter = com.lms.courseservice.config.SafeInstantConverter.class)
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
+    @Convert(converter = com.lms.courseservice.config.SafeInstantConverter.class)
     @Column(name = "updated_at")
     private Instant updatedAt;
 
@@ -83,6 +87,7 @@ public class Banner {
     @Column(name = "updated_by", length = 100)
     private String updatedBy;
 
+    @Convert(converter = com.lms.courseservice.config.SafeInstantConverter.class)
     @Column(name = "deleted_at")
     private Instant deletedAt;
 
@@ -101,9 +106,11 @@ public class Banner {
     @Builder.Default
     private Long conversions = 0L;
 
+    @Convert(converter = com.lms.courseservice.config.SafeInstantConverter.class)
     @Column(name = "last_impression_at")
     private Instant lastImpressionAt;
 
+    @Convert(converter = com.lms.courseservice.config.SafeInstantConverter.class)
     @Column(name = "last_click_at")
     private Instant lastClickAt;
 

@@ -29,4 +29,14 @@ public class CouponUsage {
 
     @Column(nullable = false)
     private LocalDateTime usedAt;
+
+    @PrePersist
+    public void onPrePersist() {
+        if (this.id == null || this.id.isEmpty()) {
+            this.id = java.util.UUID.randomUUID().toString();
+        }
+        if (this.usedAt == null) {
+            this.usedAt = LocalDateTime.now();
+        }
+    }
 }

@@ -70,3 +70,4 @@ if (!fs.existsSync(outDir)) fs.mkdirSync(outDir, { recursive: true });
 
 fs.writeFileSync(path.join(outDir, 'frontend_endpoints.json'), JSON.stringify(uniqueList, null, 2), 'utf8');
 console.log(`Saved unique frontend API inventory to ${path.join(outDir, 'frontend_endpoints.json')}`);
+

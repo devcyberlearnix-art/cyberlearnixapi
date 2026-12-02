@@ -8,7 +8,7 @@ import com.example.instructorservice.repository.ContentRepository;
 import com.example.instructorservice.repository.CourseRepository;
 import com.example.instructorservice.repository.InstructorRepository;
 import com.example.instructorservice.exeception.NotFoundException;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

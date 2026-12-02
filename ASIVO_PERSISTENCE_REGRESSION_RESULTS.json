@@ -1,0 +1,215 @@
+{
+  "suiteTimestamp": "2026-11-06T18:09:27.885Z",
+  "gatewayBaseUrl": "http://localhost:8079",
+  "databaseHost": "cyberlearnix-postgres (15432:5432)",
+  "summary": {
+    "totalTests": 14,
+    "passed": 14,
+    "failed": 0,
+    "status": "ALL_TESTS_PASSED"
+  },
+  "tests": [
+    {
+      "id": "AUTH-01",
+      "name": "Main Admin Authentication via Gateway",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 232,
+      "passed": true,
+      "evidence": {
+        "userEmail": "dev.cyberlearnix@gmail.com",
+        "role": "MAIN_ADMIN"
+      }
+    },
+    {
+      "id": "AUTH-02",
+      "name": "Instructor Authentication via Gateway",
+      "method": "POST",
+      "url": "/api/v1/auth/login",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 617,
+      "passed": true,
+      "evidence": {
+        "userEmail": "instructor04@cyberlearnix.test",
+        "role": "INSTRUCTOR"
+      }
+    },
+    {
+      "id": "HERO-01",
+      "name": "PUT /api/v1/admin/landing-page/hero (Draft Persistence)",
+      "method": "PUT",
+      "url": "/api/v1/admin/landing-page/hero",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 146,
+      "passed": true,
+      "evidence": {
+        "draftHeading": "Engineered for Real Microservices Resilience"
+      }
+    },
+    {
+      "id": "HERO-02",
+      "name": "POST /api/v1/admin/landing-page/publish (PostgreSQL Snapshot Incremented)",
+      "method": "POST",
+      "url": "/api/v1/admin/landing-page/publish",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 287,
+      "passed": true,
+      "evidence": {
+        "publishedAt": "2026-11-06T23:39:29.103367753"
+      }
+    },
+    {
+      "id": "HERO-03",
+      "name": "GET /api/v1/public/landing-page/hero (PostgreSQL Authoritative Source)",
+      "method": "GET",
+      "url": "/api/v1/public/landing-page/hero",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 153,
+      "passed": true,
+      "evidence": {
+        "publicHeading": "Engineered for Real Microservices Resilience",
+        "dbAuthoritativeHeading": "Engineered for Real Microservices Resilience"
+      }
+    },
+    {
+      "id": "COURSE-01",
+      "name": "POST /api/v1/courses (Authoritative Creation in PostgreSQL)",
+      "method": "POST",
+      "url": "/api/v1/courses",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 65,
+      "passed": true,
+      "evidence": {
+        "createdCourseId": 326,
+        "dbTitleMatch": true
+      }
+    },
+    {
+      "id": "SECTION-01",
+      "name": "POST /api/v1/courses/{id}/sections (With description column)",
+      "method": "POST",
+      "url": "/api/v1/courses/326/sections",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 47,
+      "passed": true,
+      "evidence": {
+        "sectionId": 2781,
+        "dbDescription": "Mathematical proof and network simulation of Paxos and Raft under 33% packet drop."
+      }
+    },
+    {
+      "id": "SECTION-02",
+      "name": "GET /api/v1/courses/{id}/sections (Description Returned in DTO)",
+      "method": "GET",
+      "url": "/api/v1/courses/326/sections",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 50,
+      "passed": true,
+      "evidence": {
+        "sectionsCount": 1,
+        "firstSectionDescription": "Mathematical proof and network simulation of Paxos and Raft under 33% packet drop."
+      }
+    },
+    {
+      "id": "MEDIA-01",
+      "name": "POST /api/v1/admin/media/upload (Durable Host Disk Binding)",
+      "method": "POST",
+      "url": "/api/v1/admin/media/upload",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 76,
+      "passed": true,
+      "evidence": {
+        "mediaUrl": "/api/v1/public/media/536c0171-c326-4ef1-81ea-b2c7d81c74a3_durability_check.gif",
+        "hostFilePath": "C:\\Users\\SHIVASAI\\OneDrive\\Desktop\\LMS\\uploads\\cms\\536c0171-c326-4ef1-81ea-b2c7d81c74a3_durability_check.gif",
+        "fileExistsOnHost": true
+      }
+    },
+    {
+      "id": "MEDIA-02",
+      "name": "GET /api/v1/public/media/{fileName} (Streamed from Host Volume)",
+      "method": "GET",
+      "url": "/api/v1/public/media/536c0171-c326-4ef1-81ea-b2c7d81c74a3_durability_check.gif",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 25,
+      "passed": true,
+      "evidence": {
+        "contentType": "image/gif",
+        "contentLength": "48"
+      }
+    },
+    {
+      "id": "SETTINGS-01",
+      "name": "Admin Platform Settings GET/PUT Persistence in cms_site_settings",
+      "method": "PUT/GET",
+      "url": "/api/v1/admin/settings/platform",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 259,
+      "passed": true,
+      "evidence": {
+        "siteName": "Asivo Learning Ecosystem - Production Certified",
+        "maxUsers": 95000,
+        "dbAuthoritativeValue": "95000"
+      }
+    },
+    {
+      "id": "SETTINGS-02",
+      "name": "Admin Payment Settings GET/PUT Persistence in cms_site_settings",
+      "method": "PUT/GET",
+      "url": "/api/v1/admin/settings/payment",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 292,
+      "passed": true,
+      "evidence": {
+        "gateway": "PayU",
+        "dbAuthoritativeValue": "PayU"
+      }
+    },
+    {
+      "id": "SETTINGS-03",
+      "name": "Admin Notification Settings GET/PUT Persistence in cms_site_settings",
+      "method": "PUT/GET",
+      "url": "/api/v1/admin/settings/notifications",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 176,
+      "passed": true,
+      "evidence": {
+        "digestFrequency": "daily",
+        "dbAuthoritativeValue": "daily"
+      }
+    },
+    {
+      "id": "FACULTY-01",
+      "name": "Public Course Catalog Real Instructor Linkage",
+      "method": "GET",
+      "url": "/api/v1/courses",
+      "expectedStatus": 200,
+      "actualStatus": 200,
+      "durationMs": 66,
+      "passed": true,
+      "evidence": {
+        "verifiedInstructorsCount": 5,
+        "sampleInstructors": [
+          "Mateo Silva",
+          "Ananya Rao",
+          "Jordan Kim",
+          "Priya Nair",
+          "Samira Okafor"
+        ]
+      }
+    }
+  ]
+}

@@ -21,4 +21,11 @@ public class Campaign {
     private LocalDateTime startDate;
     private LocalDateTime endDate;
     private boolean isActive;
+
+    @PrePersist
+    public void onPrePersist() {
+        if (this.id == null || this.id.isEmpty()) {
+            this.id = java.util.UUID.randomUUID().toString();
+        }
+    }
 }

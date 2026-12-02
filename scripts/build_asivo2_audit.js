@@ -428,3 +428,4 @@ fs.writeFileSync(rootLegacyExportPath, JSON.stringify(exportDoc, null, 2), 'utf8
 
 console.log(`Generated Insomnia Collection Export:\n- ${rootExportPath}\n- ${docsExportPath}`);
 console.log(`Total Resources in Export: ${exportResources.length}`);
+

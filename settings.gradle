@@ -14,5 +14,6 @@ include 'instructor-service'
 include 'review-service'
 include 'notification-service'
 include 'dataset-seeder'
+include 'ai-service'
 
 project(':payment-service').projectDir = file('payment-service')

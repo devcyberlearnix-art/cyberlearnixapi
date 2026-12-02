@@ -20,10 +20,8 @@ public class DatabaseIndexConfig implements CommandLineRunner {
     @Transactional
     public void run(String... args) {
         // Skip PostgreSQL-specific index creation for H2/localtest
-        String dialect = entityManager.getEntityManagerFactory().getProperties()
-                .get("hibernate.dialect").toString();
-        
-        if (dialect.contains("H2")) {
+        Object dialect = entityManager.getEntityManagerFactory().getProperties().get("hibernate.dialect");
+        if (dialect != null && dialect.toString().contains("H2")) {
             log.info("Skipping PostgreSQL-specific index creation for H2 database");
             return;
         }

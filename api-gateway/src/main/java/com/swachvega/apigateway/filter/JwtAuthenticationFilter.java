@@ -50,6 +50,10 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
     // actual security rules in the user-service and other downstream services.
 
     private static final List<String> PUBLIC_PATHS = List.of(
+            // AI service public health & readiness
+            "/api/v1/ai/health",
+            "/api/v1/ai/ready",
+
             // Public CMS Landing Page endpoints
             "/api/v1/public/**",
             "/adminservice/api/v1/public/**",
@@ -107,6 +111,9 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
             "/api/v1/courses/*/preview",
             "/api/v1/courses/*/students",
             "/api/v1/courses/*/impressions",
+            "/api/v1/courses/*/discussions",
+            "/api/v1/courses/*/discussions/**",
+            "/api/v1/courses/discussions/**",
 
             // Public banners
             "/api/v1/banners",
@@ -131,6 +138,9 @@ public class JwtAuthenticationFilter implements GlobalFilter, Ordered {
             "/actuator/**",
 
             "/health/**",
+
+            // Real-time WebSocket endpoints
+            "/ws/**",
 
             // Swagger / OpenAPI docs
 

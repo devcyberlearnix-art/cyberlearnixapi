@@ -67,13 +67,19 @@ spring:
           eviction-interval: 10s
 
       routes:
-        # ── Course Service - Admin Banners ────────────────────────
-        # Banner admin operations should go to course service, not admin service
-        # This route must come before the general admin service route
-        - id: courseservice-banners-admin
+        # ── AI Service ─────────────────────────────────────────────
+        - id: aiservice
+          uri: ${AISERVICE_URL:http://localhost:8095}
+          predicates:
+            - Path=/api/v1/ai/**
+          filters:
+            - StripPrefix=0
+
+        # ── Course Service - WebSocket Discussions ────────────────
+        - id: courseservice-ws-discussions
           uri: ${COURSESERVICE_URL:http://localhost:8083}
           predicates:
-            - Path=/api/v1/admin/banners/**
+            - Path=/ws/discussions, /ws/discussions/**
           filters:
             - StripPrefix=0
 

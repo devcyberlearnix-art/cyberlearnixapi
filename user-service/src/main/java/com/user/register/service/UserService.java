@@ -36,7 +36,7 @@ import java.util.HashMap;
 
 import java.util.Map;
 
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 
 import org.springframework.stereotype.Service;
 

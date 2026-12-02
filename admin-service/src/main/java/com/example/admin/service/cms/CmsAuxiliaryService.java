@@ -19,6 +19,8 @@ public class CmsAuxiliaryService {
     private final CmsFooterLinkRepository footerLinkRepository;
     private final CmsSiteSettingRepository siteSettingRepository;
     private final CmsSeoMetadataRepository seoMetadataRepository;
+    private final CmsLearningPathRepository learningPathRepository;
+    private final CmsFaqRepository faqRepository;
 
     // ============================================================
     // TESTIMONIALS
@@ -195,6 +197,141 @@ public class CmsAuxiliaryService {
         if (data.getRobotsDirective() != null) seo.setRobotsDirective(data.getRobotsDirective());
 
         return seoMetadataRepository.save(seo);
+    }
+
+    // ============================================================
+    // LEARNING PATHS
+    // ============================================================
+
+    public List<Map<String, Object>> getPublicLearningPaths() {
+        List<CmsLearningPath> paths = learningPathRepository.findByIsPublishedTrueOrderByDisplayOrderAsc();
+        List<Map<String, Object>> result = new ArrayList<>();
+        for (CmsLearningPath p : paths) {
+            Map<String, Object> map = new LinkedHashMap<>();
+            map.put("id", p.getSlug() != null ? p.getSlug() : String.valueOf(p.getId()));
+            map.put("dbId", p.getId());
+            map.put("title", p.getTitle());
+            map.put("tagline", p.getTagline());
+            map.put("description", p.getDescription());
+            map.put("skills", p.getSkillsParsed());
+            map.put("duration", p.getDuration());
+            map.put("coursesCount", p.getCoursesCount());
+            map.put("salary", p.getSalary());
+            map.put("destination", p.getDestination());
+            map.put("icon", p.getIcon());
+            map.put("displayOrder", p.getDisplayOrder());
+            result.add(map);
+        }
+        return result;
+    }
+
+    public List<CmsLearningPath> getAdminLearningPaths() {
+        return learningPathRepository.findAllByOrderByDisplayOrderAsc();
+    }
+
+    @Transactional
+    public CmsLearningPath createLearningPath(CmsLearningPath path) {
+        if (path.getSlug() == null || path.getSlug().isBlank()) {
+            path.setSlug("path-" + System.currentTimeMillis());
+        }
+        if (learningPathRepository.existsBySlug(path.getSlug())) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                    org.springframework.http.HttpStatus.CONFLICT, "Learning path slug already exists: " + path.getSlug());
+        }
+        if (path.getDisplayOrder() == null) {
+            path.setDisplayOrder((int) learningPathRepository.count() + 1);
+        }
+        return learningPathRepository.save(path);
+    }
+
+    @Transactional
+    public CmsLearningPath updateLearningPath(Long id, CmsLearningPath path) {
+        CmsLearningPath existing = learningPathRepository.findById(id)
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.NOT_FOUND, "Learning path not found: " + id));
+
+        if (path.getTitle() != null) existing.setTitle(path.getTitle());
+        if (path.getTagline() != null) existing.setTagline(path.getTagline());
+        if (path.getDescription() != null) existing.setDescription(path.getDescription());
+        if (path.getSkills() != null) existing.setSkills(path.getSkills());
+        if (path.getDuration() != null) existing.setDuration(path.getDuration());
+        if (path.getCoursesCount() != null) existing.setCoursesCount(path.getCoursesCount());
+        if (path.getSalary() != null) existing.setSalary(path.getSalary());
+        if (path.getDestination() != null) existing.setDestination(path.getDestination());
+        if (path.getIcon() != null) existing.setIcon(path.getIcon());
+        if (path.getDisplayOrder() != null) existing.setDisplayOrder(path.getDisplayOrder());
+        if (path.getIsPublished() != null) existing.setIsPublished(path.getIsPublished());
+
+        return learningPathRepository.save(existing);
+    }
+
+    @Transactional
+    public void deleteLearningPath(Long id) {
+        learningPathRepository.deleteById(id);
+    }
+
+    @Transactional
+    public CmsLearningPath togglePublishLearningPath(Long id) {
+        CmsLearningPath existing = learningPathRepository.findById(id)
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.NOT_FOUND, "Learning path not found: " + id));
+        existing.setIsPublished(!Boolean.TRUE.equals(existing.getIsPublished()));
+        return learningPathRepository.save(existing);
+    }
+
+    // ============================================================
+    // PLATFORM FAQS
+    // ============================================================
+
+    public List<CmsFaq> getPublicFaqs(String category) {
+        if (category != null && !category.isBlank() && !"ALL".equalsIgnoreCase(category)) {
+            return faqRepository.findByCategoryIgnoreCaseAndIsPublishedTrueOrderByDisplayOrderAsc(category);
+        }
+        return faqRepository.findByIsPublishedTrueOrderByDisplayOrderAsc();
+    }
+
+    public List<CmsFaq> getAdminFaqs(String category) {
+        if (category != null && !category.isBlank() && !"ALL".equalsIgnoreCase(category)) {
+            return faqRepository.findByCategoryIgnoreCaseOrderByDisplayOrderAsc(category);
+        }
+        return faqRepository.findAllByOrderByDisplayOrderAsc();
+    }
+
+    @Transactional
+    public CmsFaq createFaq(CmsFaq faq) {
+        if (faq.getDisplayOrder() == null) {
+            faq.setDisplayOrder((int) faqRepository.count() + 1);
+        }
+        return faqRepository.save(faq);
+    }
+
+    @Transactional
+    public CmsFaq updateFaq(Long id, CmsFaq faq) {
+        CmsFaq existing = faqRepository.findById(id)
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.NOT_FOUND, "FAQ not found: " + id));
+
+        if (faq.getCategory() != null) existing.setCategory(faq.getCategory().toUpperCase());
+        if (faq.getQuestion() != null) existing.setQuestion(faq.getQuestion());
+        if (faq.getAnswer() != null) existing.setAnswer(faq.getAnswer());
+        if (faq.getDisplayOrder() != null) existing.setDisplayOrder(faq.getDisplayOrder());
+        if (faq.getIsPublished() != null) existing.setIsPublished(faq.getIsPublished());
+
+        return faqRepository.save(existing);
+    }
+
+    @Transactional
+    public void deleteFaq(Long id) {
+        faqRepository.deleteById(id);
+    }
+
+    @Transactional
+    public CmsFaq togglePublishFaq(Long id) {
+        CmsFaq existing = faqRepository.findById(id)
+                .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
+                        org.springframework.http.HttpStatus.NOT_FOUND, "FAQ not found: " + id));
+        existing.setIsPublished(!Boolean.TRUE.equals(existing.getIsPublished()));
+        return faqRepository.save(existing);
     }
 }
 

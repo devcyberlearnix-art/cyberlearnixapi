@@ -3,6 +3,7 @@ package com.example.admin.controller.cms;
 import com.example.admin.client.AdminCourseServiceClient;
 import com.example.admin.dto.ApiResponse;
 import com.example.admin.dto.cms.HeroDto;
+import com.example.admin.dto.cms.HomepageHeroResponse;
 import com.example.admin.service.cms.*;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -28,6 +29,7 @@ public class CmsPublicController {
 
     private final CmsLandingPageService landingPageService;
     private final CmsHeroService heroService;
+    private final HomepageHeroService homepageHeroService;
     private final CmsNavigationService navigationService;
     private final CmsSectionService sectionService;
     private final CmsAuxiliaryService auxiliaryService;
@@ -39,6 +41,14 @@ public class CmsPublicController {
     @GetMapping("/landing-page")
     public ApiResponse<Map<String, Object>> getLandingPage() {
         Map<String, Object> page = landingPageService.getPublishedLandingPage();
+        try {
+            HomepageHeroResponse activeHero = homepageHeroService.getActivePublishedHeroResponse();
+            if (activeHero != null) {
+                page.put("hero", activeHero);
+            }
+        } catch (Exception e) {
+            log.warn("Failed to attach active homepage hero to landing page: {}", e.getMessage());
+        }
         return new ApiResponse<>(true, "Published landing page retrieved successfully", page, LocalDateTime.now().toString());
     }
 
@@ -46,8 +56,8 @@ public class CmsPublicController {
      * Get published hero configuration.
      */
     @GetMapping("/landing-page/hero")
-    public ApiResponse<HeroDto> getHero() {
-        HeroDto hero = heroService.getHero();
+    public ApiResponse<HomepageHeroResponse> getHero() {
+        HomepageHeroResponse hero = homepageHeroService.getActivePublishedHeroResponse();
         return new ApiResponse<>(true, "Published hero retrieved successfully", hero, LocalDateTime.now().toString());
     }
 
@@ -128,6 +138,22 @@ public class CmsPublicController {
     }
 
     /**
+     * Get published architectural learning paths.
+     */
+    @GetMapping("/learning-paths")
+    public ApiResponse<List<Map<String, Object>>> getLearningPaths() {
+        return new ApiResponse<>(true, "Learning paths retrieved successfully", auxiliaryService.getPublicLearningPaths(), LocalDateTime.now().toString());
+    }
+
+    /**
+     * Get published platform FAQs.
+     */
+    @GetMapping("/faqs")
+    public ApiResponse<List<?>> getFaqs(@RequestParam(value = "category", required = false) String category) {
+        return new ApiResponse<>(true, "Platform FAQs retrieved successfully", auxiliaryService.getPublicFaqs(category), LocalDateTime.now().toString());
+    }
+
+    /**
      * Serve uploaded media files publicly.
      */
     @GetMapping("/media/{fileName}")
@@ -141,7 +167,14 @@ public class CmsPublicController {
             Path filePath = Paths.get("uploads/cms").resolve(fileName).normalize();
             File file = filePath.toFile();
             if (!file.exists()) {
-                return ResponseEntity.notFound().build();
+                // Fallback check root uploads directory
+                Path altPath = Paths.get("uploads").resolve(fileName).normalize();
+                if (altPath.toFile().exists()) {
+                    filePath = altPath;
+                    file = altPath.toFile();
+                } else {
+                    return ResponseEntity.notFound().build();
+                }
             }
 
             String contentType = Files.probeContentType(filePath);

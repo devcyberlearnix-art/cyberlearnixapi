@@ -21,7 +21,8 @@ public class AuditLog {
     @JoinColumn(name = "user_id")
     private User user;
 
-    @Column(name = "user_id_snapshot")
+    @Convert(converter = com.user.register.config.SafeUuidConverter.class)
+    @Column(name = "user_id_snapshot", columnDefinition = "uuid")
     private UUID userIdSnapshot;
 
     private String action;
@@ -32,4 +33,14 @@ public class AuditLog {
 
     @Builder.Default
     private LocalDateTime createdAt = LocalDateTime.now();
+
+    @PrePersist
+    public void prePersist() {
+        if (userIdSnapshot == null && user != null) {
+            userIdSnapshot = user.getId();
+        }
+        if (createdAt == null) {
+            createdAt = LocalDateTime.now();
+        }
+    }
 }

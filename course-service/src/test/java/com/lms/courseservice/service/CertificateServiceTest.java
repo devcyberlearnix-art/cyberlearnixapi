@@ -61,6 +61,9 @@ class CertificateServiceTest {
     @Mock
     private GoogleDriveService googleDriveService;
 
+    @Mock
+    private org.springframework.core.env.Environment environment;
+
     @InjectMocks
     private CertificateService certificateService;
 
@@ -151,6 +154,30 @@ class CertificateServiceTest {
         assertEquals("John Doe", response.getStudentName());
         assertEquals("Java Programming", response.getCourseTitle());
         verify(certificateRepository).save(any(Certificate.class));
+    }
+
+    @Test
+    void generateCertificate_CloudUploadFailsInProduction_ThrowsException() {
+        when(enrollmentRepository.findByStudentIdAndCourseId(studentId, courseId))
+                .thenReturn(Optional.of(enrollment));
+        when(courseService.getCourseById(courseId)).thenReturn(course);
+        when(lectureProgressRepository.countByStudentIdAndCourseIdAndStatus(
+                studentId, courseId, LectureProgress.LectureStatus.COMPLETED))
+                .thenReturn(2L);
+        when(certificateRepository.findByStudentIdAndCourseIdAndStatus(
+                studentId, courseId, Certificate.CertificateStatus.ACTIVE))
+                .thenReturn(Optional.empty());
+        when(certificateSequenceRepository.findByYear(anyInt())).thenReturn(Optional.empty());
+        when(certificateSequenceRepository.save(any(CertificateSequence.class))).thenAnswer(invocation -> invocation.getArgument(0));
+        when(googleDriveService.uploadBytes(any(byte[].class), anyString(), anyString()))
+                .thenThrow(new RuntimeException("Production Google Drive timeout"));
+        when(environment.matchesProfiles("production", "prod")).thenReturn(true);
+
+        CertificateException exception = assertThrows(CertificateException.class,
+                () -> certificateService.generateCertificate(studentId, courseId));
+
+        assertTrue(exception.getMessage().contains("Failed to upload certificate to cloud storage in production"));
+        verify(certificateRepository, never()).save(any(Certificate.class));
     }
 
     @Test
