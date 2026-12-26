@@ -8,7 +8,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 @JsonInclude(JsonInclude.Include.NON_NULL)
-
 @Entity
 @Table(name = "course") // 🔥 add this
 @Getter
@@ -20,6 +19,7 @@ public class Course {
 
     public enum CourseStatus {
         DRAFT,
+        PENDING_REVIEW,
         PUBLISHED,
         ARCHIVED
     }
@@ -27,14 +27,17 @@ public class Course {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     private String slug;
+    @Column(length = 1000)
     private String thumbnailUrl;
+    @Column(length = 1000)
     private String previewVideoUrl;
     private String title;
+    @Column(length = 2000)
     private String description;
     private Double price;
     private String category;
+    @Column(length = 500)
     private String subtitle;
     @Column(length = 50)
     private String language;  // e.g., "en"

@@ -1,5 +1,7 @@
 package com.lms.courseservice.service;
 
+import com.google.api.client.auth.oauth2.TokenResponseException;
+import com.google.api.client.http.HttpResponseException;
 import com.google.api.client.http.InputStreamContent;
 import com.google.api.client.googleapis.media.MediaHttpUploader;
 import com.google.api.services.drive.Drive;
@@ -80,6 +82,17 @@ public class GoogleDriveService {
             setPublicReadPermission(fileId);
 
             return getFileUrl(fileId);
+        } catch (TokenResponseException e) {
+            String oauthErr = e.getDetails() != null ? e.getDetails().getError() : "token_error";
+            log.error("❌ Google Drive OAuth token exchange failed (status={}, error={})",
+                    e.getStatusCode(), oauthErr);
+            throw new IllegalStateException(
+                    "Media storage authentication expired or misconfigured (" + oauthErr + "). Please contact the administrator.",
+                    e
+            );
+        } catch (HttpResponseException e) {
+            log.error("❌ Google Drive API HTTP error (status={})", e.getStatusCode());
+            throw new RuntimeException("Media storage service returned an error (HTTP " + e.getStatusCode() + ").", e);
         } catch (IOException e) {
             log.error("❌ Google Drive upload failed for '{}': {}", fileName, e.getMessage(), e);
             throw new RuntimeException("Google Drive upload failed: " + e.getMessage(), e);
